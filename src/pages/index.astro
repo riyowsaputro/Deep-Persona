@@ -1,11 +1,48 @@
 ---
-import Welcome from '../components/Welcome.astro';
 import Layout from '../layouts/Layout.astro';
+import TopBar from '../components/TopBar.astro';
+import InputWorkbench from '../components/InputWorkbench.astro';
+import PromptStudio from '../components/PromptStudio.astro';
+import OutputArchive from '../components/OutputArchive.astro';
 
-// Welcome to Astro! Wondering what to do next? Check out the Astro documentation at https://docs.astro.build
-// Don't want to use any of this? Delete everything in this file, the `assets`, `components`, and `layouts` directories, and start fresh.
+export const prerender = false;
+
+const hasServerGeminiKey = Boolean(process.env.GEMINI_API_KEY);
 ---
 
-<Layout>
-	<Welcome />
+<Layout title="Deep Persona | Generator Peta Karakter, Numerologi & Bazi Surya">
+  <TopBar hasServerGeminiKey={hasServerGeminiKey} />
+
+  <main id="main-content" class="container main-content" tabindex="-1">
+    <section class="hero-band" aria-labelledby="page-title">
+      <div class="hero-grid">
+        <div>
+          <h1 id="page-title">
+            Generator Laporan <mark class="editorial-mark">Deep Persona</mark>
+          </h1>
+          <p class="hero-deck">
+            Hitung Numerologi Pythagoras, Bazi 3-Pilar Surya, Zodiak Barat, dan Shio Surya secara eksak, lalu hasilkan laporan HTML editorial mandiri atau salin prompt terstruktur untuk dijalankan di Gemini.
+          </p>
+        </div>
+
+        <div class="hero-note">
+          <p class="hero-note-title">Dua jalur eksekusi siap pakai</p>
+          <p class="hero-note-body">
+            Mode Gemini menyusun narasi lengkap langsung ke file HTML di folder output/. Mode Offline tetap menghitung seluruh metrik eksak, grafik elemen, serta membungkus prompt siap salin.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <InputWorkbench hasServerGeminiKey={hasServerGeminiKey} />
+    <PromptStudio />
+    <OutputArchive />
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>Deep Persona Workbench: Numerologi Pythagoras, Bazi Surya &amp; Laporan HTML Mandiri.</span>
+      <a href="#top" class="footer-back">Kembali ke atas</a>
+    </div>
+  </footer>
 </Layout>

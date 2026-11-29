@@ -1,0 +1,822 @@
+---
+interface Props {
+  hasServerGeminiKey: boolean;
+}
+
+const { hasServerGeminiKey } = Astro.props;
+---
+
+<section id="workbench" class="section-block section-block--first" aria-labelledby="workbench-heading">
+  <div class="section-header">
+    <div>
+      <div class="section-heading-wrap">
+        <span class="section-index">01</span>
+        <h2 id="workbench-heading">Workbench Input &amp; Antrean</h2>
+      </div>
+      <p class="section-desc">
+        Masukkan satu atau banyak subjek secara manual atau lewat file Excel (.xlsx), lalu jalankan pembuatan laporan secara berurutan.
+      </p>
+    </div>
+  </div>
+
+  <div class="workbench-grid">
+    <div class="panel">
+      <div class="tablist" role="tablist" aria-label="Metode input data subjek">
+        <button
+          type="button"
+          role="tab"
+          id="tab-manual"
+          class="tab-btn"
+          aria-selected="true"
+          aria-controls="panel-manual"
+        >
+          Input Manual
+        </button>
+        <button
+          type="button"
+          role="tab"
+          id="tab-excel"
+          class="tab-btn"
+          aria-selected="false"
+          aria-controls="panel-excel"
+          tabindex="-1"
+        >
+          Excel (.xlsx)
+        </button>
+      </div>
+
+      <div id="panel-manual" class="tabpanel" role="tabpanel" aria-labelledby="tab-manual">
+        <div class="btn-row" style="margin-bottom: 14px;">
+          <button type="button" id="btn-add-row" class="btn btn-sm">+ Tambah Baris</button>
+          <button type="button" id="btn-fill-sample" class="btn btn-sm btn-amber">
+            Isi Contoh Solahudin
+          </button>
+        </div>
+
+        <div id="manual-rows-container" class="manual-rows"></div>
+
+        <div id="manual-status" class="status-box" data-tone="info" aria-live="polite" hidden></div>
+      </div>
+
+      <div id="panel-excel" class="tabpanel" role="tabpanel" aria-labelledby="tab-excel" hidden>
+        <div class="btn-row" style="margin-bottom: 16px;">
+          <a
+            href="/api/template.xlsx"
+            download="deep-persona-template.xlsx"
+            class="btn btn-sm"
+          >
+            Unduh Template .xlsx
+          </a>
+        </div>
+
+        <div class="field">
+          <label for="excel-file-input" class="field-label">Unggah File Excel (.xlsx)</label>
+          <input
+            id="excel-file-input"
+            type="file"
+            accept=".xlsx,.xls"
+            class="input"
+          />
+          <p class="field-hint">
+            Sheet "Inputs" membaca kolom Name, BirthDate (YYYY-MM-DD atau tanggal Excel), Tone, dan FocusNotes.
+          </p>
+        </div>
+
+        <div id="excel-state-box" class="status-box" data-tone="info" aria-live="polite">
+          Belum ada file Excel diunggah. Unduh template resmi, isi daftar nama dan tanggal lahir, lalu pilih file di atas.
+        </div>
+
+        <div id="excel-preview-wrap" class="table-wrap" style="margin-top: 16px;" hidden>
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th scope="col">Baris</th>
+                <th scope="col">Nama</th>
+                <th scope="col">Tanggal Lahir</th>
+                <th scope="col">Nada</th>
+                <th scope="col">Status</th>
+                <th scope="col">Aksi</th>
+              </tr>
+            </thead>
+            <tbody id="excel-preview-body"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <aside class="panel panel--accent-top" aria-label="Kontrol eksekusi laporan">
+      <h3>Kontrol Eksekusi</h3>
+
+      <div class="field">
+        <label for="run-mode" class="field-label">Mode Generasi</label>
+        <select id="run-mode" class="select">
+          <option value="auto" selected>
+            {hasServerGeminiKey
+              ? 'Auto (Pakai Gemini Server/Sesi, fallback Offline)'
+              : 'Auto (Gemini jika kunci diisi, atau Offline)'}
+          </option>
+          <option value="gemini">Gemini API (Wajib kunci valid)</option>
+          <option value="offline">Offline Blueprint + Prompt</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label for="run-model" class="field-label">Model Gemini</label>
+        <select id="run-model" class="select">
+          <option value="gemini-4-hydrogen" selected>gemini-4-hydrogen</option>
+          <option value="gemini-4-neon">gemini-4-neon</option>
+          <option value="gemini-4-argon">gemini-4-argon</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label for="run-tone" class="field-label">Nada Penulisan Laporan</label>
+        <select id="run-tone" class="select">
+          <option value="santai" selected>Santai Teman (Jujur &amp; Natural)</option>
+          <option value="blak-blakan">Ekstra Blak-blakan</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label for="run-api-key" class="field-label">Kunci API Gemini Sesi Ini (Opsional)</label>
+        <div class="input-group">
+          <input
+            id="run-api-key"
+            type="password"
+            class="input"
+            autocomplete="off"
+            spellcheck="false"
+            placeholder="Kosongkan jika memakai kunci server"
+          />
+          <button
+            type="button"
+            id="toggle-api-key"
+            class="btn btn-sm"
+            aria-pressed="false"
+            aria-label="Tampilkan atau sembunyikan kunci API"
+          >
+            Lihat
+          </button>
+        </div>
+        <p class="field-hint">
+          Disimpan hanya di memori tab browser saat ini, tidak disimpan ke disk atau localStorage.
+        </p>
+      </div>
+
+      <div class="btn-row">
+        <button type="button" id="btn-generate-all" class="btn btn-primary">
+          Generate Semua
+        </button>
+        <button type="button" id="btn-preview-active" class="btn">
+          Pratinjau Prompt Aktif
+        </button>
+      </div>
+
+      <div class="queue-progress" aria-live="polite">
+        <div id="queue-summary" class="status-box" data-tone="info" style="margin-top: 0;">
+          Antrean siap. Isi baris manual atau unggah Excel, lalu klik Generate Semua.
+        </div>
+        <div
+          id="queue-progress-track"
+          class="progress-track"
+          role="progressbar"
+          aria-valuemin="0"
+          aria-valuemax="100"
+          aria-valuenow="0"
+          aria-label="Progres antrean pembuatan laporan"
+          hidden
+        >
+          <div id="queue-progress-fill" class="progress-fill"></div>
+        </div>
+        <ul id="queue-list" class="queue-list"></ul>
+      </div>
+    </aside>
+  </div>
+</section>
+
+<script>
+  interface EntryRow {
+    id: string;
+    name: string;
+    birthDate: string;
+    tone?: string;
+    notes?: string;
+  }
+
+  interface ExcelErrorRow {
+    row: number;
+    message: string;
+  }
+
+  (function initWorkbench() {
+    const tabManual = document.getElementById('tab-manual') as HTMLButtonElement | null;
+    const tabExcel = document.getElementById('tab-excel') as HTMLButtonElement | null;
+    const panelManual = document.getElementById('panel-manual');
+    const panelExcel = document.getElementById('panel-excel');
+
+    const rowsContainer = document.getElementById('manual-rows-container');
+    const manualStatus = document.getElementById('manual-status');
+    const btnAddRow = document.getElementById('btn-add-row');
+    const btnFillSample = document.getElementById('btn-fill-sample');
+
+    const excelInput = document.getElementById('excel-file-input') as HTMLInputElement | null;
+    const excelStateBox = document.getElementById('excel-state-box');
+    const excelPreviewWrap = document.getElementById('excel-preview-wrap');
+    const excelPreviewBody = document.getElementById('excel-preview-body');
+
+    const modeSelect = document.getElementById('run-mode') as HTMLSelectElement | null;
+    const modelSelect = document.getElementById('run-model') as HTMLSelectElement | null;
+    const toneSelect = document.getElementById('run-tone') as HTMLSelectElement | null;
+    const apiKeyInput = document.getElementById('run-api-key') as HTMLInputElement | null;
+    const toggleApiKeyBtn = document.getElementById('toggle-api-key') as HTMLButtonElement | null;
+
+    const btnGenerateAll = document.getElementById('btn-generate-all') as HTMLButtonElement | null;
+    const btnPreviewActive = document.getElementById('btn-preview-active') as HTMLButtonElement | null;
+
+    const queueSummary = document.getElementById('queue-summary');
+    const queueTrack = document.getElementById('queue-progress-track');
+    const queueFill = document.getElementById('queue-progress-fill');
+    const queueList = document.getElementById('queue-list');
+
+    if (
+      !tabManual ||
+      !tabExcel ||
+      !panelManual ||
+      !panelExcel ||
+      !rowsContainer ||
+      !manualStatus ||
+      !excelStateBox ||
+      !excelPreviewWrap ||
+      !excelPreviewBody ||
+      !modeSelect ||
+      !modelSelect ||
+      !toneSelect ||
+      !apiKeyInput ||
+      !toggleApiKeyBtn ||
+      !btnGenerateAll ||
+      !btnPreviewActive ||
+      !queueSummary ||
+      !queueTrack ||
+      !queueFill ||
+      !queueList
+    ) {
+      return;
+    }
+
+    let activeTab: 'manual' | 'excel' = 'manual';
+    let rowCounter = 1;
+    let manualRows: EntryRow[] = [{ id: 'row-1', name: '', birthDate: '' }];
+    let activeManualId = 'row-1';
+    let excelRows: EntryRow[] = [];
+    let excelErrors: ExcelErrorRow[] = [];
+    let isRunningQueue = false;
+
+    function createRowId(): string {
+      rowCounter += 1;
+      return `row-${rowCounter}`;
+    }
+
+    function isValidDateText(val: string): boolean {
+      if (!/^\d{4}-\d{2}-\d{2}$/.test(val)) return false;
+      const [y, m, d] = val.split('-').map(Number);
+      const dt = new Date(Date.UTC(y, m - 1, d));
+      return (
+        dt.getUTCFullYear() === y &&
+        dt.getUTCMonth() === m - 1 &&
+        dt.getUTCDate() === d
+      );
+    }
+
+    function showManualStatus(tone: 'info' | 'error' | 'success', msg: string) {
+      manualStatus.dataset.tone = tone;
+      manualStatus.textContent = msg;
+      manualStatus.hidden = !msg;
+    }
+
+    function emitActiveSubject(row: EntryRow | undefined) {
+      if (!row) return;
+      window.dispatchEvent(
+        new CustomEvent('dp:active-row-changed', {
+          detail: {
+            name: row.name.trim(),
+            birthDate: row.birthDate.trim(),
+            tone: row.tone || toneSelect.value,
+            notes: row.notes || '',
+          },
+        }),
+      );
+    }
+
+    function triggerPromptPreview(row: EntryRow) {
+      const name = row.name.trim();
+      const birthDate = row.birthDate.trim();
+      if (!name || !isValidDateText(birthDate)) {
+        showManualStatus('error', 'Isi Nama Lengkap dan Tanggal Lahir valid (YYYY-MM-DD) sebelum pratinjau prompt.');
+        return;
+      }
+      showManualStatus('info', '');
+      window.dispatchEvent(
+        new CustomEvent('dp:request-prompt-preview', {
+          detail: {
+            name,
+            birthDate,
+            tone: row.tone || toneSelect.value,
+            notes: row.notes || '',
+          },
+        }),
+      );
+    }
+
+    function renderManualRows() {
+      rowsContainer.innerHTML = '';
+
+      manualRows.forEach((row, index) => {
+        const wrapper = document.createElement('div');
+        wrapper.className = 'manual-row';
+        wrapper.dataset.active = String(row.id === activeManualId);
+
+        const nameField = document.createElement('div');
+        nameField.className = 'field';
+        const nameId = `manual-name-${row.id}`;
+        const nameLabel = document.createElement('label');
+        nameLabel.className = 'field-label';
+        nameLabel.htmlFor = nameId;
+        nameLabel.textContent = `Nama Lengkap #${index + 1}`;
+        const nameInput = document.createElement('input');
+        nameInput.id = nameId;
+        nameInput.type = 'text';
+        nameInput.className = 'input';
+        nameInput.placeholder = 'Contoh: Solahudin';
+        nameInput.value = row.name;
+        nameInput.addEventListener('input', () => {
+          row.name = nameInput.value;
+          if (row.id === activeManualId) emitActiveSubject(row);
+        });
+        nameInput.addEventListener('focus', () => {
+          if (activeManualId !== row.id) {
+            activeManualId = row.id;
+            rowsContainer.querySelectorAll('.manual-row').forEach((el, idx) => {
+              (el as HTMLElement).dataset.active = String(manualRows[idx]?.id === activeManualId);
+            });
+            emitActiveSubject(row);
+          }
+        });
+        nameField.append(nameLabel, nameInput);
+
+        const dateField = document.createElement('div');
+        dateField.className = 'field';
+        const dateId = `manual-date-${row.id}`;
+        const dateLabel = document.createElement('label');
+        dateLabel.className = 'field-label';
+        dateLabel.htmlFor = dateId;
+        dateLabel.textContent = 'Tanggal Lahir';
+        const dateInput = document.createElement('input');
+        dateInput.id = dateId;
+        dateInput.type = 'date';
+        dateInput.className = 'input';
+        dateInput.value = row.birthDate;
+        dateInput.addEventListener('input', () => {
+          row.birthDate = dateInput.value;
+          if (row.id === activeManualId) emitActiveSubject(row);
+        });
+        dateInput.addEventListener('focus', () => {
+          if (activeManualId !== row.id) {
+            activeManualId = row.id;
+            rowsContainer.querySelectorAll('.manual-row').forEach((el, idx) => {
+              (el as HTMLElement).dataset.active = String(manualRows[idx]?.id === activeManualId);
+            });
+            emitActiveSubject(row);
+          }
+        });
+        dateField.append(dateLabel, dateInput);
+
+        const actions = document.createElement('div');
+        actions.className = 'row-actions';
+
+        const previewBtn = document.createElement('button');
+        previewBtn.type = 'button';
+        previewBtn.className = 'btn btn-sm';
+        previewBtn.textContent = 'Prompt';
+        previewBtn.setAttribute('aria-label', `Pratinjau prompt untuk baris ${index + 1}`);
+        previewBtn.addEventListener('click', () => {
+          activeManualId = row.id;
+          renderManualRows();
+          emitActiveSubject(row);
+          triggerPromptPreview(row);
+        });
+
+        const removeBtn = document.createElement('button');
+        removeBtn.type = 'button';
+        removeBtn.className = 'btn btn-sm btn-danger';
+        removeBtn.textContent = 'Hapus';
+        removeBtn.setAttribute('aria-label', `Hapus baris ${index + 1}`);
+        removeBtn.disabled = manualRows.length <= 1;
+        removeBtn.addEventListener('click', () => {
+          if (manualRows.length <= 1) return;
+          manualRows = manualRows.filter((item) => item.id !== row.id);
+          if (activeManualId === row.id) {
+            activeManualId = manualRows[0].id;
+          }
+          renderManualRows();
+          emitActiveSubject(manualRows.find((r) => r.id === activeManualId));
+        });
+
+        actions.append(previewBtn, removeBtn);
+        wrapper.append(nameField, dateField, actions);
+        rowsContainer.appendChild(wrapper);
+      });
+    }
+
+    function switchTab(nextTab: 'manual' | 'excel', moveFocus = false) {
+      activeTab = nextTab;
+      const isManual = nextTab === 'manual';
+
+      tabManual.setAttribute('aria-selected', String(isManual));
+      tabManual.tabIndex = isManual ? 0 : -1;
+      panelManual.hidden = !isManual;
+
+      tabExcel.setAttribute('aria-selected', String(!isManual));
+      tabExcel.tabIndex = !isManual ? 0 : -1;
+      panelExcel.hidden = isManual;
+
+      if (moveFocus) {
+        (isManual ? tabManual : tabExcel).focus();
+      }
+    }
+
+    tabManual.addEventListener('click', () => switchTab('manual'));
+    tabExcel.addEventListener('click', () => switchTab('excel'));
+
+    [tabManual, tabExcel].forEach((tabEl) => {
+      tabEl.addEventListener('keydown', (e) => {
+        if (e.key === 'ArrowRight' || e.key === 'ArrowLeft' || e.key === 'Home' || e.key === 'End') {
+          e.preventDefault();
+          if (e.key === 'Home') return switchTab('manual', true);
+          if (e.key === 'End') return switchTab('excel', true);
+          switchTab(activeTab === 'manual' ? 'excel' : 'manual', true);
+        }
+      });
+    });
+
+    btnAddRow?.addEventListener('click', () => {
+      const id = createRowId();
+      manualRows.push({ id, name: '', birthDate: '' });
+      activeManualId = id;
+      showManualStatus('info', '');
+      renderManualRows();
+      const input = document.getElementById(`manual-name-${id}`);
+      if (input instanceof HTMLInputElement) input.focus();
+    });
+
+    btnFillSample?.addEventListener('click', () => {
+      const first = manualRows[0];
+      if (first) {
+        first.name = 'Solahudin';
+        first.birthDate = '1987-11-20';
+        activeManualId = first.id;
+      } else {
+        const id = createRowId();
+        manualRows = [{ id, name: 'Solahudin', birthDate: '1987-11-20' }];
+        activeManualId = id;
+      }
+      showManualStatus('success', 'Contoh data Solahudin (1987-11-20) diisikan ke baris 1.');
+      renderManualRows();
+      const activeRow = manualRows.find((r) => r.id === activeManualId);
+      emitActiveSubject(activeRow);
+      if (activeRow) triggerPromptPreview(activeRow);
+    });
+
+    function renderExcelPreview() {
+      excelPreviewBody.innerHTML = '';
+
+      if (excelRows.length === 0 && excelErrors.length === 0) {
+        excelPreviewWrap.hidden = true;
+        return;
+      }
+
+      excelPreviewWrap.hidden = false;
+
+      excelRows.forEach((row, idx) => {
+        const tr = document.createElement('tr');
+
+        const tdIdx = document.createElement('td');
+        tdIdx.textContent = String(idx + 1);
+
+        const tdName = document.createElement('td');
+        tdName.textContent = row.name;
+
+        const tdDate = document.createElement('td');
+        tdDate.textContent = row.birthDate;
+
+        const tdTone = document.createElement('td');
+        tdTone.textContent = row.tone || toneSelect.value;
+
+        const tdStatus = document.createElement('td');
+        tdStatus.textContent = 'Valid';
+        tdStatus.style.color = 'var(--ok)';
+        tdStatus.style.fontWeight = '700';
+
+        const tdAction = document.createElement('td');
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'btn btn-sm';
+        btn.textContent = 'Prompt';
+        btn.addEventListener('click', () => {
+          emitActiveSubject(row);
+          triggerPromptPreview(row);
+        });
+        tdAction.appendChild(btn);
+
+        tr.append(tdIdx, tdName, tdDate, tdTone, tdStatus, tdAction);
+        excelPreviewBody.appendChild(tr);
+      });
+
+      excelErrors.forEach((err) => {
+        const tr = document.createElement('tr');
+
+        const tdRow = document.createElement('td');
+        tdRow.textContent = String(err.row);
+
+        const tdName = document.createElement('td');
+        tdName.textContent = '-';
+
+        const tdDate = document.createElement('td');
+        tdDate.textContent = '-';
+
+        const tdTone = document.createElement('td');
+        tdTone.textContent = '-';
+
+        const tdStatus = document.createElement('td');
+        tdStatus.textContent = err.message;
+        tdStatus.style.color = 'var(--err)';
+        tdStatus.style.fontWeight = '700';
+
+        const tdAction = document.createElement('td');
+        tdAction.textContent = 'Lewati';
+
+        tr.append(tdRow, tdName, tdDate, tdTone, tdStatus, tdAction);
+        excelPreviewBody.appendChild(tr);
+      });
+    }
+
+    excelInput.addEventListener('change', async () => {
+      const file = excelInput.files?.[0];
+      if (!file) return;
+
+      excelStateBox.dataset.tone = 'loading';
+      excelStateBox.textContent = `Membaca file ${file.name} dan memvalidasi baris...`;
+      excelRows = [];
+      excelErrors = [];
+      renderExcelPreview();
+
+      try {
+        const formData = new FormData();
+        formData.append('file', file);
+
+        const res = await fetch('/api/parse-excel', {
+          method: 'POST',
+          body: formData,
+        });
+        const isJson = res.headers.get('content-type')?.includes('application/json');
+        const data = isJson ? await res.json() : null;
+
+        if (!res.ok || !data?.ok) {
+          excelStateBox.dataset.tone = 'error';
+          excelStateBox.textContent = data?.error || `Gagal membaca file Excel (HTTP ${res.status}).`;
+          return;
+        }
+
+        const parsedRows = Array.isArray(data.rows) ? data.rows : [];
+        excelRows = parsedRows.map((r: any) => ({
+          id: createRowId(),
+          name: String(r.name ?? ''),
+          birthDate: String(r.birthDate ?? ''),
+          tone: r.tone ? String(r.tone) : undefined,
+          notes: r.notes ? String(r.notes) : undefined,
+        }));
+        excelErrors = Array.isArray(data.errors) ? data.errors : [];
+
+        if (excelRows.length === 0 && excelErrors.length === 0) {
+          excelStateBox.dataset.tone = 'warning';
+          excelStateBox.textContent = 'File Excel terbaca, tetapi belum ada baris data di sheet Inputs.';
+        } else if (excelErrors.length > 0 && excelRows.length === 0) {
+          excelStateBox.dataset.tone = 'error';
+          excelStateBox.textContent = `Ditemukan ${excelErrors.length} baris tidak valid dan 0 baris valid.`;
+        } else if (excelErrors.length > 0) {
+          excelStateBox.dataset.tone = 'warning';
+          excelStateBox.textContent = `${excelRows.length} baris valid siap diproses, ${excelErrors.length} baris dilewati karena error validasi.`;
+        } else {
+          excelStateBox.dataset.tone = 'success';
+          excelStateBox.textContent = `${excelRows.length} baris valid berhasil dimuat dari ${file.name}.`;
+        }
+
+        renderExcelPreview();
+        if (excelRows[0]) {
+          emitActiveSubject(excelRows[0]);
+        }
+      } catch (err) {
+        excelStateBox.dataset.tone = 'error';
+        excelStateBox.textContent =
+          err instanceof Error ? err.message : 'Terjadi kesalahan jaringan saat mengunggah Excel.';
+      }
+    });
+
+    toggleApiKeyBtn.addEventListener('click', () => {
+      const showing = apiKeyInput.type === 'text';
+      apiKeyInput.type = showing ? 'password' : 'text';
+      toggleApiKeyBtn.setAttribute('aria-pressed', String(!showing));
+      toggleApiKeyBtn.textContent = showing ? 'Lihat' : 'Tutup';
+    });
+
+    toneSelect.addEventListener('change', () => {
+      window.dispatchEvent(
+        new CustomEvent('dp:tone-changed', {
+          detail: { tone: toneSelect.value },
+        }),
+      );
+    });
+
+    btnPreviewActive.addEventListener('click', () => {
+      const targetRow =
+        activeTab === 'manual'
+          ? manualRows.find((r) => r.id === activeManualId) || manualRows[0]
+          : excelRows[0];
+
+      if (!targetRow) {
+        queueSummary.dataset.tone = 'error';
+        queueSummary.textContent = 'Belum ada baris data yang dipilih untuk pratinjau prompt.';
+        return;
+      }
+
+      triggerPromptPreview(targetRow);
+      document.getElementById('prompt-studio')?.scrollIntoView({ behavior: 'smooth' });
+    });
+
+    function getCustomPromptValue(): string {
+      const el = document.getElementById('custom-prompt-input');
+      return el instanceof HTMLTextAreaElement ? el.value.trim() : '';
+    }
+
+    btnGenerateAll.addEventListener('click', async () => {
+      if (isRunningQueue) return;
+
+      const sourceRows = activeTab === 'manual' ? manualRows : excelRows;
+      const validRows = sourceRows.filter(
+        (r) => r.name.trim().length > 0 && isValidDateText(r.birthDate.trim()),
+      );
+
+      if (validRows.length === 0) {
+        queueSummary.dataset.tone = 'error';
+        queueSummary.textContent =
+          activeTab === 'manual'
+            ? 'Isi minimal satu baris dengan Nama Lengkap dan Tanggal Lahir valid sebelum menjalankan Generate Semua.'
+            : 'Belum ada baris Excel valid. Unggah file .xlsx terlebih dahulu.';
+        return;
+      }
+
+      isRunningQueue = true;
+      btnGenerateAll.disabled = true;
+      btnPreviewActive.disabled = true;
+
+      queueTrack.hidden = false;
+      queueTrack.setAttribute('aria-valuenow', '0');
+      queueFill.style.width = '0%';
+      queueList.innerHTML = '';
+
+      const itemNodes: Array<{ li: HTMLLIElement; statusSpan: HTMLSpanElement }> = validRows.map(
+        (row, idx) => {
+          const li = document.createElement('li');
+          li.className = 'queue-item';
+          li.dataset.state = 'waiting';
+
+          const labelSpan = document.createElement('span');
+          labelSpan.textContent = `${idx + 1}. ${row.name.trim()} (${row.birthDate.trim()})`;
+
+          const statusSpan = document.createElement('span');
+          statusSpan.className = 'queue-item-status';
+          statusSpan.textContent = 'Menunggu';
+
+          li.append(labelSpan, statusSpan);
+          queueList.appendChild(li);
+          return { li, statusSpan };
+        },
+      );
+
+      let completed = 0;
+      let failed = 0;
+      let lastSuccessData: any = null;
+
+      for (let i = 0; i < validRows.length; i += 1) {
+        const row = validRows[i];
+        const node = itemNodes[i];
+
+        node.li.dataset.state = 'running';
+        node.statusSpan.textContent = 'Memproses...';
+
+        queueSummary.dataset.tone = 'loading';
+        queueSummary.textContent = `Memproses ${i + 1} dari ${validRows.length}: ${row.name.trim()}...`;
+
+        try {
+          const customPrompt = [row.notes, getCustomPromptValue()].filter(Boolean).join('\n');
+          const res = await fetch('/api/generate', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              name: row.name.trim(),
+              birthDate: row.birthDate.trim(),
+              mode: modeSelect.value,
+              model: modelSelect.value,
+              apiKey: apiKeyInput.value.trim() || undefined,
+              tone: row.tone || toneSelect.value,
+              customPrompt: customPrompt || undefined,
+            }),
+          });
+
+          const isJson = res.headers.get('content-type')?.includes('application/json');
+          const data = isJson ? await res.json() : null;
+          if (!res.ok || !data?.ok) {
+            throw new Error(data?.error || `Endpoint /api/generate merespons HTTP ${res.status}`);
+          }
+
+          node.li.dataset.state = 'done';
+          const modeLabel = data.modeUsed === 'gemini' ? 'Gemini' : 'Offline';
+          node.statusSpan.textContent = `Selesai (${modeLabel})`;
+
+          const openBtn = document.createElement('button');
+          openBtn.type = 'button';
+          openBtn.className = 'btn btn-sm';
+          openBtn.textContent = 'Buka';
+          openBtn.addEventListener('click', () => {
+            window.dispatchEvent(
+              new CustomEvent('dp:select-output', {
+                detail: { filename: data.filename },
+              }),
+            );
+            document.getElementById('archive')?.scrollIntoView({ behavior: 'smooth' });
+          });
+          node.li.appendChild(openBtn);
+
+          completed += 1;
+          lastSuccessData = data;
+
+          if (data.promptText) {
+            window.dispatchEvent(
+              new CustomEvent('dp:prompt-populated', {
+                detail: {
+                  name: row.name.trim(),
+                  birthDate: row.birthDate.trim(),
+                  promptText: data.promptText,
+                  profile: data.profile,
+                },
+              }),
+            );
+          }
+
+          window.dispatchEvent(
+            new CustomEvent('dp:output-created', {
+              detail: {
+                filename: data.filename,
+                previewUrl: data.previewUrl,
+                downloadUrl: data.downloadUrl,
+              },
+            }),
+          );
+        } catch (err) {
+          failed += 1;
+          node.li.dataset.state = 'error';
+          node.statusSpan.textContent =
+            err instanceof Error ? `Gagal: ${err.message}` : 'Gagal membuat laporan';
+        }
+
+        const pct = Math.round(((i + 1) / validRows.length) * 100);
+        queueTrack.setAttribute('aria-valuenow', String(pct));
+        queueFill.style.width = `${pct}%`;
+      }
+
+      if (failed === 0) {
+        queueSummary.dataset.tone = 'success';
+        queueSummary.textContent = `Selesai: ${completed} laporan berhasil dibuat dan disimpan ke folder output/.`;
+      } else if (completed > 0) {
+        queueSummary.dataset.tone = 'warning';
+        queueSummary.textContent = `Selesai sebagian: ${completed} berhasil, ${failed} gagal.`;
+      } else {
+        queueSummary.dataset.tone = 'error';
+        queueSummary.textContent = `Semua ${failed} antrean gagal diproses. Periksa input atau kunci API.`;
+      }
+
+      if (lastSuccessData?.filename) {
+        window.dispatchEvent(
+          new CustomEvent('dp:select-output', {
+            detail: { filename: lastSuccessData.filename },
+          }),
+        );
+      }
+
+      isRunningQueue = false;
+      btnGenerateAll.disabled = false;
+      btnPreviewActive.disabled = false;
+    });
+
+    renderManualRows();
+  })();
+</script>

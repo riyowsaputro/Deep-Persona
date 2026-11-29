@@ -1,0 +1,287 @@
+---
+---
+
+<section id="prompt-studio" class="section-block" aria-labelledby="prompt-heading">
+  <div class="section-header">
+    <div>
+      <div class="section-heading-wrap">
+        <span class="section-index">02</span>
+        <h2 id="prompt-heading">Prompt Studio &amp; Cetak Biru</h2>
+      </div>
+      <p class="section-desc">
+        Menampilkan prompt terstruktur hasil perbaikan dengan seluruh angka Numerologi dan Bazi yang sudah dihitung mesin, siap disalin atau disesuaikan.
+      </p>
+    </div>
+
+    <div id="prompt-subject-badge" class="key-status" data-ready="false">
+      <span>Subjek Aktif: Belum dipilih</span>
+    </div>
+  </div>
+
+  <div id="blueprint-strip" class="blueprint-strip" aria-live="polite" hidden>
+    <div>
+      <p class="blueprint-cell-label">Life Path</p>
+      <p id="bp-lifepath" class="blueprint-cell-value">-</p>
+    </div>
+    <div>
+      <p class="blueprint-cell-label">Day Master Bazi</p>
+      <p id="bp-daymaster" class="blueprint-cell-value">-</p>
+    </div>
+    <div>
+      <p class="blueprint-cell-label">Zodiak Barat</p>
+      <p id="bp-western" class="blueprint-cell-value">-</p>
+    </div>
+    <div>
+      <p class="blueprint-cell-label">Shio Surya</p>
+      <p id="bp-chinese" class="blueprint-cell-value">-</p>
+    </div>
+  </div>
+
+  <div class="prompt-grid">
+    <div class="panel">
+      <div class="field">
+        <label for="custom-prompt-input" class="field-label">
+          Instruksi Tambahan Kustom (Opsional)
+        </label>
+        <textarea
+          id="custom-prompt-input"
+          class="textarea"
+          placeholder="Contoh: Fokuskan analisis pada transisi karier, gaya komunikasi dengan tim, dan rekomendasi olahraga yang ramah sendi."
+        ></textarea>
+        <p class="field-hint">
+          Instruksi ini otomatis digabungkan ke prompt pratinjau maupun saat menekan Generate Semua.
+        </p>
+      </div>
+
+      <div class="btn-row">
+        <button type="button" id="btn-refresh-prompt" class="btn">
+          Perbarui Prompt
+        </button>
+      </div>
+
+      <div id="prompt-status" class="status-box" data-tone="info" aria-live="polite">
+        Belum ada subjek aktif. Klik tombol Prompt pada salah satu baris di Workbench untuk menyusun prompt lengkap.
+      </div>
+    </div>
+
+    <div class="panel panel--accent-top">
+      <div class="preview-toolbar">
+        <span class="preview-filename">Prompt Terstruktur Siap Pakai</span>
+        <button type="button" id="btn-copy-prompt" class="btn btn-amber" disabled>
+          Salin Prompt
+        </button>
+      </div>
+
+      <label for="prompt-output-area" class="sr-only">Teks prompt terstruktur</label>
+      <textarea
+        id="prompt-output-area"
+        class="prompt-output"
+        readonly
+        placeholder="Prompt lengkap berisi data Numerologi, Pilar Bazi, Zodiak, dan struktur laporan HTML akan tampil di sini."
+      ></textarea>
+    </div>
+  </div>
+</section>
+
+<script>
+  (function initPromptStudio() {
+    const subjectBadge = document.getElementById('prompt-subject-badge');
+    const blueprintStrip = document.getElementById('blueprint-strip');
+    const bpLifePath = document.getElementById('bp-lifepath');
+    const bpDayMaster = document.getElementById('bp-daymaster');
+    const bpWestern = document.getElementById('bp-western');
+    const bpChinese = document.getElementById('bp-chinese');
+
+    const customInput = document.getElementById('custom-prompt-input') as HTMLTextAreaElement | null;
+    const btnRefresh = document.getElementById('btn-refresh-prompt') as HTMLButtonElement | null;
+    const promptStatus = document.getElementById('prompt-status');
+    const btnCopy = document.getElementById('btn-copy-prompt') as HTMLButtonElement | null;
+    const promptOutput = document.getElementById('prompt-output-area') as HTMLTextAreaElement | null;
+
+    if (
+      !subjectBadge ||
+      !blueprintStrip ||
+      !bpLifePath ||
+      !bpDayMaster ||
+      !bpWestern ||
+      !bpChinese ||
+      !customInput ||
+      !btnRefresh ||
+      !promptStatus ||
+      !btnCopy ||
+      !promptOutput
+    ) {
+      return;
+    }
+
+    let currentSubject: { name: string; birthDate: string; tone?: string; notes?: string } = {
+      name: '',
+      birthDate: '',
+      tone: 'santai',
+      notes: '',
+    };
+
+    function updateBlueprint(profile: any) {
+      if (!profile) {
+        blueprintStrip.hidden = true;
+        return;
+      }
+
+      const lifePath = profile.numerology?.lifePath?.display || '-';
+      const dm = profile.bazi?.dayMaster;
+      const dayMasterText = dm
+        ? `${dm.stem || ''} ${dm.hanzi || ''} (${dm.elementId || dm.element || ''}, ${dm.polarity || ''})`.trim()
+        : profile.bazi?.dayPillar?.display || '-';
+      const western = profile.zodiac?.western?.sign
+        ? `${profile.zodiac.western.sign} (${profile.zodiac.western.element || ''})`.replace(/\(\)$/, '').trim()
+        : '-';
+      const chinese = profile.zodiac?.chinese?.display || profile.zodiac?.chinese?.animalId || '-';
+
+      bpLifePath.textContent = String(lifePath);
+      bpDayMaster.textContent = String(dayMasterText);
+      bpWestern.textContent = String(western);
+      bpChinese.textContent = String(chinese);
+      blueprintStrip.hidden = false;
+    }
+
+    function setSubjectBadge(name: string, birthDate: string) {
+      const span = subjectBadge.querySelector('span');
+      if (!span) return;
+      if (name && birthDate) {
+        span.textContent = `Subjek Aktif: ${name} (${birthDate})`;
+        subjectBadge.setAttribute('data-ready', 'true');
+      } else {
+        span.textContent = 'Subjek Aktif: Belum dipilih';
+        subjectBadge.setAttribute('data-ready', 'false');
+      }
+    }
+
+    async function fetchPreviewPrompt(subject: {
+      name: string;
+      birthDate: string;
+      tone?: string;
+      notes?: string;
+    }) {
+      if (!subject.name || !subject.birthDate) {
+        promptStatus.dataset.tone = 'error';
+        promptStatus.textContent = 'Isi Nama Lengkap dan Tanggal Lahir yang valid terlebih dahulu di Workbench.';
+        return;
+      }
+
+      promptStatus.dataset.tone = 'loading';
+      promptStatus.textContent = `Menghitung Numerologi dan Bazi untuk ${subject.name}...`;
+      btnRefresh.disabled = true;
+
+      try {
+        const combinedCustom = [subject.notes, customInput.value.trim()]
+          .filter(Boolean)
+          .join('\n');
+
+        const res = await fetch('/api/preview-prompt', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            name: subject.name,
+            birthDate: subject.birthDate,
+            tone: subject.tone || 'santai',
+            customPrompt: combinedCustom || undefined,
+          }),
+        });
+
+        const isJson = res.headers.get('content-type')?.includes('application/json');
+        const data = isJson ? await res.json() : null;
+        if (!res.ok || !data?.ok) {
+          throw new Error(data?.error || `Endpoint /api/preview-prompt merespons HTTP ${res.status}`);
+        }
+
+        promptOutput.value = data.promptText || '';
+        btnCopy.disabled = !promptOutput.value;
+        setSubjectBadge(subject.name, subject.birthDate);
+        updateBlueprint(data.profile);
+
+        promptStatus.dataset.tone = 'success';
+        promptStatus.textContent = `Prompt berhasil disusun untuk ${subject.name} (${subject.birthDate}).`;
+      } catch (err) {
+        promptStatus.dataset.tone = 'error';
+        promptStatus.textContent =
+          err instanceof Error ? err.message : 'Gagal menyusun pratinjau prompt.';
+      } finally {
+        btnRefresh.disabled = false;
+      }
+    }
+
+    window.addEventListener('dp:active-row-changed', (ev: Event) => {
+      const detail = (ev as CustomEvent).detail;
+      if (!detail) return;
+      currentSubject = {
+        name: detail.name || '',
+        birthDate: detail.birthDate || '',
+        tone: detail.tone || currentSubject.tone || 'santai',
+        notes: detail.notes || '',
+      };
+      setSubjectBadge(currentSubject.name, currentSubject.birthDate);
+    });
+
+    window.addEventListener('dp:tone-changed', (ev: Event) => {
+      const detail = (ev as CustomEvent).detail;
+      if (detail?.tone) {
+        currentSubject.tone = detail.tone;
+      }
+    });
+
+    window.addEventListener('dp:request-prompt-preview', (ev: Event) => {
+      const detail = (ev as CustomEvent).detail;
+      if (!detail) return;
+      currentSubject = {
+        name: detail.name || '',
+        birthDate: detail.birthDate || '',
+        tone: detail.tone || 'santai',
+        notes: detail.notes || '',
+      };
+      fetchPreviewPrompt(currentSubject);
+    });
+
+    window.addEventListener('dp:prompt-populated', (ev: Event) => {
+      const detail = (ev as CustomEvent).detail;
+      if (!detail) return;
+      currentSubject.name = detail.name || currentSubject.name;
+      currentSubject.birthDate = detail.birthDate || currentSubject.birthDate;
+      if (detail.promptText) {
+        promptOutput.value = detail.promptText;
+        btnCopy.disabled = false;
+      }
+      setSubjectBadge(currentSubject.name, currentSubject.birthDate);
+      if (detail.profile) updateBlueprint(detail.profile);
+      promptStatus.dataset.tone = 'success';
+      promptStatus.textContent = `Prompt diperbarui dari hasil generate untuk ${currentSubject.name}.`;
+    });
+
+    btnRefresh.addEventListener('click', () => {
+      fetchPreviewPrompt(currentSubject);
+    });
+
+    let copyResetTimer: number | undefined;
+    btnCopy.addEventListener('click', async () => {
+      const text = promptOutput.value;
+      if (!text) return;
+
+      try {
+        await navigator.clipboard.writeText(text);
+        btnCopy.textContent = 'Tersalin!';
+        promptStatus.dataset.tone = 'success';
+        promptStatus.textContent = 'Prompt berhasil disalin ke clipboard.';
+      } catch (_err) {
+        promptOutput.select();
+        document.execCommand('copy');
+        btnCopy.textContent = 'Tersalin!';
+        promptStatus.dataset.tone = 'success';
+        promptStatus.textContent = 'Prompt diseleksi dan disalin.';
+      }
+
+      if (copyResetTimer) window.clearTimeout(copyResetTimer);
+      copyResetTimer = window.setTimeout(() => {
+        btnCopy.textContent = 'Salin Prompt';
+      }, 2200);
+    });
+  })();
+</script>
