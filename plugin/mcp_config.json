@@ -1,0 +1,11 @@
+{
+  "mcpServers": {
+    "studio": {
+      "command": "node",
+      "args": [
+        "${PLUGIN_ROOT}/bin/deep-persona-mcp.mjs",
+        "--workspace=c:\\Users\\Rio Saputro\\OneDrive\\Apps\\Deep Persona"
+      ]
+    }
+  }
+}

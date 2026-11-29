@@ -10,13 +10,21 @@
     "dev": "astro dev",
     "build": "astro build",
     "preview": "astro preview",
-    "astro": "astro"
+    "astro": "astro",
+    "build:mcp": "node scripts/build-mcp.mjs",
+    "sync:plugin": "node scripts/sync-plugin.mjs"
   },
   "dependencies": {
     "@astrojs/node": "^11.1.14",
     "@google/genai": "^3.6.1",
+    "@modelcontextprotocol/ext-apps": "^2.0.4",
+    "@modelcontextprotocol/sdk": "^1.32.2",
     "astro": "^7.4.13",
     "developer-icons": "^7.1.0",
-    "exceljs": "^4.4.0"
+    "exceljs": "^4.4.0",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "esbuild": "^0.28.2"
   }
 }

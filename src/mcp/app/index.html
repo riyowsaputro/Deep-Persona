@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="light">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Deep Persona - Studio Numerologi &amp; Bazi Surya</title>
+    <style>/*__INLINE_CSS__*/</style>
+  </head>
+  <body>
+    <div id="app-shell" class="app-shell">
+      <header class="app-header">
+        <div class="brand-wrap">
+          <span class="brand-mark" aria-hidden="true"></span>
+          <div class="brand-text">
+            <h1 class="brand-title">Deep Persona</h1>
+            <p class="brand-subtitle">Numerologi &amp; Bazi Surya</p>
+          </div>
+        </div>
+
+        <nav class="tablist" role="tablist" aria-label="Navigasi studio Deep Persona">
+          <button
+            type="button"
+            role="tab"
+            id="tab-input"
+            class="tab-btn"
+            aria-selected="true"
+            aria-controls="panel-input"
+            tabindex="0"
+          >
+            Input
+          </button>
+          <button
+            type="button"
+            role="tab"
+            id="tab-prompt"
+            class="tab-btn"
+            aria-selected="false"
+            aria-controls="panel-prompt"
+            tabindex="-1"
+          >
+            Prompt
+          </button>
+          <button
+            type="button"
+            role="tab"
+            id="tab-arsip"
+            class="tab-btn"
+            aria-selected="false"
+            aria-controls="panel-arsip"
+            tabindex="-1"
+          >
+            Arsip
+          </button>
+        </nav>
+      </header>
+
+      <main class="app-main">
+        <!-- TAB 1: INPUT -->
+        <section
+          id="panel-input"
+          class="tabpanel"
+          role="tabpanel"
+          aria-labelledby="tab-input"
+        >
+          <div class="section-bar">
+            <h2 class="section-title">Antrean subjek</h2>
+            <div class="toolbar-actions">
+              <button type="button" id="btn-add-row" class="btn btn-sm">
+                + Tambah baris
+              </button>
+              <button type="button" id="btn-fill-sample" class="btn btn-sm btn-amber">
+                Isi contoh Solahudin
+              </button>
+              <button type="button" id="btn-download-template" class="btn btn-sm">
+                Template .xlsx
+              </button>
+              <button type="button" id="btn-import-excel" class="btn btn-sm">
+                Impor .xlsx
+              </button>
+              <input
+                id="excel-file-input"
+                type="file"
+                accept=".xlsx,.xls"
+                class="sr-only"
+                tabindex="-1"
+                aria-label="Pilih file Excel untuk diimpor"
+              />
+            </div>
+          </div>
+
+          <div id="rows-empty-state" class="state-box" data-tone="info" hidden>
+            <p class="state-title">Antrean subjek masih kosong</p>
+            <p class="state-body">
+              Tambahkan baris subjek baru, gunakan data contoh Solahudin, atau impor daftar dari file Excel (.xlsx).
+            </p>
+            <div class="toolbar-actions">
+              <button type="button" id="btn-empty-add" class="btn btn-sm">
+                + Tambah baris
+              </button>
+              <button type="button" id="btn-empty-sample" class="btn btn-sm btn-amber">
+                Isi contoh Solahudin
+              </button>
+            </div>
+          </div>
+
+          <div id="subject-rows" class="subject-rows" aria-label="Daftar baris input subjek"></div>
+
+          <div id="excel-feedback" class="state-box" data-tone="info" role="status" aria-live="polite" hidden></div>
+
+          <section class="execution-box" aria-labelledby="exec-heading">
+            <div class="exec-header">
+              <h2 id="exec-heading" class="section-title">Eksekusi laporan</h2>
+              <span id="server-key-note" class="key-note">Status kunci Gemini: memeriksa...</span>
+            </div>
+
+            <div class="exec-controls">
+              <div class="field">
+                <label for="gen-mode" class="field-label">Mode generasi</label>
+                <select id="gen-mode" class="select">
+                  <option value="antigravity">Antigravity Inline (Chat)</option>
+                  <option value="offline">Offline Blueprint</option>
+                  <option value="gemini">Gemini API</option>
+                </select>
+              </div>
+
+              <div class="field">
+                <label for="gen-tone" class="field-label">Nada penulisan</label>
+                <select id="gen-tone" class="select">
+                  <option value="santai" selected>Santai teman (jujur &amp; natural)</option>
+                  <option value="blak-blakan">Ekstra blak-blakan</option>
+                </select>
+              </div>
+            </div>
+
+            <div id="gemini-fields" class="exec-controls exec-controls--gemini" hidden>
+              <div class="field">
+                <label for="gemini-model" class="field-label">Model Gemini</label>
+                <select id="gemini-model" class="select">
+                  <option value="gemini-4-hydrogen" selected>gemini-4-hydrogen</option>
+                  <option value="gemini-4-neon">gemini-4-neon</option>
+                  <option value="gemini-4-argon">gemini-4-argon</option>
+                </select>
+              </div>
+
+              <div class="field">
+                <label for="gemini-api-key" class="field-label">Kunci API sesi (opsional)</label>
+                <input
+                  id="gemini-api-key"
+                  type="password"
+                  class="input"
+                  autocomplete="off"
+                  spellcheck="false"
+                  placeholder="Kosongkan jika memakai kunci server"
+                />
+              </div>
+            </div>
+
+            <div class="exec-actions">
+              <button type="button" id="btn-run-generate" class="btn btn-primary">
+                Generate via Antigravity
+              </button>
+              <button
+                type="button"
+                id="btn-send-antigravity"
+                class="btn btn-amber"
+                hidden
+              >
+                Kirim ke chat sekarang
+              </button>
+            </div>
+
+            <div
+              id="run-status"
+              class="state-box"
+              data-tone="info"
+              role="status"
+              aria-live="polite"
+              hidden
+            ></div>
+
+            <ul id="run-results" class="results-list" aria-label="Hasil generasi laporan" hidden></ul>
+          </section>
+        </section>
+
+        <!-- TAB 2: PROMPT -->
+        <section
+          id="panel-prompt"
+          class="tabpanel"
+          role="tabpanel"
+          aria-labelledby="tab-prompt"
+          hidden
+        >
+          <div class="section-bar">
+            <h2 class="section-title">Metrik &amp; prompt terstruktur</h2>
+            <div class="toolbar-actions">
+              <button type="button" id="btn-refresh-prompt" class="btn btn-sm">
+                Hitung ulang
+              </button>
+              <button type="button" id="btn-copy-prompt" class="btn btn-sm btn-amber" disabled>
+                Salin Prompt
+              </button>
+              <button
+                type="button"
+                id="btn-attach-context"
+                class="btn btn-sm btn-primary"
+                disabled
+                hidden
+              >
+                Lampirkan ke Chat
+              </button>
+            </div>
+          </div>
+
+          <div
+            id="prompt-state-box"
+            class="state-box"
+            data-tone="info"
+            role="status"
+            aria-live="polite"
+          >
+            Belum ada subjek dihitung. Isi nama dan tanggal lahir pada tab Input lalu tekan Pratinjau atau Hitung ulang.
+          </div>
+
+          <div id="metrics-grid" class="metrics-grid" hidden>
+            <div class="metric-cell">
+              <span class="metric-label">Life Path</span>
+              <strong id="metric-lifepath" class="metric-value">-</strong>
+            </div>
+            <div class="metric-cell">
+              <span class="metric-label">Destiny (Expression)</span>
+              <strong id="metric-destiny" class="metric-value">-</strong>
+            </div>
+            <div class="metric-cell">
+              <span class="metric-label">Day Master Bazi</span>
+              <strong id="metric-daymaster" class="metric-value">-</strong>
+            </div>
+            <div class="metric-cell">
+              <span class="metric-label">Fase Pinnacle aktif</span>
+              <strong id="metric-pinnacle" class="metric-value">-</strong>
+            </div>
+          </div>
+
+          <div class="prompt-fields">
+            <div class="field">
+              <label for="custom-prompt-input" class="field-label">
+                Instruksi tambahan kustom (opsional)
+              </label>
+              <textarea
+                id="custom-prompt-input"
+                class="textarea textarea--compact"
+                rows="2"
+                placeholder="Contoh: Fokuskan analisis pada transisi karier, dinamika tim, dan saran olahraga ramah sendi."
+              ></textarea>
+            </div>
+
+            <div class="field">
+              <label for="prompt-preview-text" class="field-label">
+                Pratinjau prompt siap pakai
+              </label>
+              <textarea
+                id="prompt-preview-text"
+                class="textarea prompt-output"
+                rows="8"
+                readonly
+                placeholder="Prompt lengkap berisi angka Numerologi, 3 Pilar Bazi, Zodiak, dan Pinnacle akan tampil di sini."
+              ></textarea>
+            </div>
+          </div>
+        </section>
+
+        <!-- TAB 3: ARSIP -->
+        <section
+          id="panel-arsip"
+          class="tabpanel"
+          role="tabpanel"
+          aria-labelledby="tab-arsip"
+          hidden
+        >
+          <div class="section-bar">
+            <h2 class="section-title">Arsip laporan (output/*.html)</h2>
+            <div class="toolbar-actions">
+              <span id="archive-count" class="count-label"></span>
+              <button type="button" id="btn-refresh-archive" class="btn btn-sm">
+                Muat ulang
+              </button>
+            </div>
+          </div>
+
+          <div
+            id="archive-state-box"
+            class="state-box"
+            data-tone="info"
+            role="status"
+            aria-live="polite"
+          >
+            Buka tab Arsip atau tekan Muat ulang untuk memeriksa file HTML di folder output/.
+          </div>
+
+          <div id="archive-layout" class="archive-layout" hidden>
+            <ul id="archive-list" class="archive-list" aria-label="Daftar laporan HTML tersimpan"></ul>
+
+            <article id="archive-reader" class="archive-reader" aria-label="Pratinjau ringkasan laporan">
+              <div class="reader-toolbar">
+                <div class="reader-meta">
+                  <strong id="reader-title" class="reader-title">Pilih salah satu laporan</strong>
+                  <span id="reader-subtitle" class="reader-subtitle">Klik item di daftar untuk membaca ringkasannya.</span>
+                </div>
+                <button
+                  type="button"
+                  id="btn-open-ide-pane"
+                  class="btn btn-sm btn-primary"
+                  disabled
+                >
+                  Buka di IDE Pane
+                </button>
+              </div>
+
+              <div
+                id="reader-state-box"
+                class="state-box"
+                data-tone="info"
+                role="status"
+                aria-live="polite"
+                hidden
+              ></div>
+
+              <pre id="reader-excerpt" class="reader-excerpt" tabindex="0" hidden></pre>
+            </article>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <script type="module">/*__INLINE_JS__*/</script>
+  </body>
+</html>

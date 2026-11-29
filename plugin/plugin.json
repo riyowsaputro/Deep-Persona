@@ -1,0 +1,12 @@
+{
+  "name": "deep-persona",
+  "displayName": "Deep Persona",
+  "version": "1.0.0",
+  "description": "Inline Numerology, Bazi, Zodiac, and brutal Indonesian persona blueprint studio for Antigravity.",
+  "logo": "assets/logo.svg",
+  "suggestedPrompts": [
+    "Open Deep Persona inline workbench",
+    "Analyze Solahudin born 1987-11-20 with Deep Persona",
+    "Generate a Deep Persona report from my Excel list"
+  ]
+}
