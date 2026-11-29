@@ -13,7 +13,10 @@
     "astro": "astro"
   },
   "dependencies": {
+    "@astrojs/node": "^11.1.14",
+    "@google/genai": "^3.6.1",
     "astro": "^7.4.13",
-    "developer-icons": "^7.1.0"
+    "developer-icons": "^7.1.0",
+    "exceljs": "^4.4.0"
   }
 }
