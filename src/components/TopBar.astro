@@ -1,76 +1,20 @@
 ---
-interface Props {
-  hasServerGeminiKey: boolean;
-}
-
-const { hasServerGeminiKey } = Astro.props;
 ---
 
 <header class="topbar">
   <div class="container topbar-inner">
     <a href="#top" class="brand-link">
-      <span class="brand-mark" aria-hidden="true"></span>
-      <span class="brand-name">Deep Persona</span>
-      <span class="brand-sub">Numerologi &amp; Bazi Surya</span>
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="24" height="24" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect x="2" y="2" width="20" height="20" rx="6" fill="#3338E8" />
+          <circle cx="12" cy="12" r="4.5" stroke="#FFFFFF" stroke-width="2" />
+          <circle cx="12" cy="12" r="1.5" fill="#EEF0FD" />
+        </svg>
+      </span>
+      <span class="brand-text">
+        <span class="brand-name">Deep Persona</span>
+        <span class="brand-sub">Numerologi &amp; Bazi Surya</span>
+      </span>
     </a>
-
-    <nav class="topbar-nav" aria-label="Navigasi bagian utama">
-      <a class="nav-link" href="#workbench">Workbench</a>
-      <a class="nav-link" href="#prompt-studio">Prompt Studio</a>
-      <a class="nav-link" href="#archive">Arsip Laporan</a>
-    </nav>
-
-    <div class="topbar-tools">
-      <div
-        class="key-status"
-        data-ready={String(hasServerGeminiKey)}
-        title={hasServerGeminiKey
-          ? 'Environment variable GEMINI_API_KEY terdeteksi di server.'
-          : 'GEMINI_API_KEY belum terpasang di server. Gunakan input kunci sesi atau mode Offline.'}
-      >
-        <span class="key-status-square" aria-hidden="true"></span>
-        <span>
-          {hasServerGeminiKey ? 'Kunci Gemini Server: Aktif' : 'Kunci Gemini Server: Belum Ada'}
-        </span>
-      </div>
-
-      <button
-        type="button"
-        id="theme-toggle"
-        class="btn btn-sm"
-        aria-pressed="false"
-        aria-label="Ubah tema tampilan antara terang dan gelap"
-      >
-        Tema: Terang
-      </button>
-    </div>
   </div>
 </header>
-
-<script>
-  (function initThemeToggle() {
-    const btn = document.getElementById('theme-toggle');
-    if (!(btn instanceof HTMLButtonElement)) return;
-
-    function syncButton(theme: string) {
-      const isDark = theme === 'dark';
-      btn.setAttribute('aria-pressed', String(isDark));
-      btn.textContent = isDark ? 'Tema: Gelap' : 'Tema: Terang';
-    }
-
-    const current = document.documentElement.getAttribute('data-theme') || 'light';
-    syncButton(current);
-
-    btn.addEventListener('click', () => {
-      const active = document.documentElement.getAttribute('data-theme') || 'light';
-      const next = active === 'dark' ? 'light' : 'dark';
-      document.documentElement.setAttribute('data-theme', next);
-      try {
-        localStorage.setItem('dp-theme', next);
-      } catch (_err) {
-        // Ignore storage access errors in restricted contexts
-      }
-      syncButton(next);
-    });
-  })();
-</script>

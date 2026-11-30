@@ -158442,6 +158442,7 @@ function computePersonaProfile(name, birthDate, referenceDate = /* @__PURE__ */ 
 }
 
 // src/lib/prompt-builder.ts
+var CORE_PROMPT_DIRECTIVE = "Detail of Law of vibration, life path, Numerology, Bazi personal characteristics, zodiac sign and tell me the dark side and weakness for Date with name Name in bahasa Indonesia non formal terasa seperti teman. Then continue with Detail of Pinnacle Cycles, Vocational Leadership Archetype, Cognitive, Creative Blueprint, Healthiness, Sports, Eats, Sense, Feeling, Love and Relationship. Every explanation need to be as detail as possible and brutality honest. After that create the short story novel style based on the explanation with fun theme. Create a professional in html format ready to export using calibri font and sentence wording not only upper case and highlights important words or sentence, make more humanizes wording easy to read.";
 var ELEMENT_ORDER = ["water", "metal", "wood", "fire", "earth"];
 function formatFactsBlock(profile) {
   const { numerology, pinnacles, zodiac, bazi } = profile;
@@ -158460,12 +158461,12 @@ function formatFactsBlock(profile) {
   const dominantText = bazi.dominantElements.map((el) => bazi.elementDetails[el].labelId).join(", ");
   const weakText = bazi.weakOrMissingElements.length > 0 ? bazi.weakOrMissingElements.map((el) => `${bazi.elementDetails[el].labelId} (${bazi.elementDetails[el].status})`).join(", ") : "Tidak ada elemen yang benar-benar lemah";
   return [
-    `IDENTITAS SUBJEK:`,
+    `Identitas subjek:`,
     `- Nama Lengkap: ${profile.name}`,
     `- Tanggal Lahir: ${profile.formattedBirthDate} (${profile.birthDate})`,
     `- Usia Saat Ini: ${profile.age} tahun`,
     ``,
-    `NUMEROLOGY PYTHAGORAS (ANGKA SUDAH DIHITUNG PASTI, JANGAN DIUBAH):`,
+    `Numerology Pythagoras (angka sudah dihitung pasti, jangan diubah):`,
     `- Life Path Number: ${numerology.lifePath.display} (jumlah digit = ${numerology.lifePath.raw}, langkah: ${numerology.lifePath.steps.join(" -> ")})`,
     `- Birthday Number: ${numerology.birthday.display}`,
     `- Expression / Destiny Number: ${numerology.expression.display} (rincian huruf: ${letterSummary} = ${numerology.expression.raw})`,
@@ -158475,14 +158476,14 @@ function formatFactsBlock(profile) {
     `- Karmic Lessons (Angka Hilang): ${karmicLessonsText}`,
     `- Karmic Debts: ${karmicDebtsText}`,
     ``,
-    `PINNACLE CYCLES & CHALLENGES:`,
+    `Pinnacle Cycles dan Challenges:`,
     pinnacleLines,
     ``,
-    `ZODIAC (BARAT & SHIO SOLAR):`,
+    `Zodiac (Barat dan Shio Solar):`,
     `- Western Zodiac: ${zodiac.western.sign} (${zodiac.western.element}, ${zodiac.western.modality}, rentang ${zodiac.western.dateRange})${zodiac.western.cuspNote ? ` | Catatan Cusp: ${zodiac.western.cuspNote}` : ""}`,
     `- Chinese Zodiac (batas Lichun): ${zodiac.chinese.display} [${zodiac.chinese.hanzi}]`,
     ``,
-    `BAZI 3 PILAR (TANPA JAM LAHIR):`,
+    `Bazi 3 Pilar (tanpa jam lahir):`,
     `- Day Pillar (Day Master / Inti Diri): ${bazi.dayPillar.display} (${bazi.dayPillar.hanzi}) | ${bazi.dayMaster.metaphorId} (${bazi.dayMaster.elementId} ${bazi.dayMaster.polarity})`,
     `- Month Pillar (Karier & Sosial): ${bazi.monthPillar.display} (${bazi.monthPillar.hanzi}) | ${bazi.monthPillar.fullLabel}`,
     `- Year Pillar (Akar & Publik): ${bazi.yearPillar.display} (${bazi.yearPillar.hanzi}) | ${bazi.yearPillar.fullLabel}`,
@@ -158503,22 +158504,27 @@ function buildImprovedPrompt(profile, options = {}) {
   const factsBlock = formatFactsBlock(profile);
   const toneGuide = describeTone(options.tone);
   const customBlock = options.customInstructions?.trim() ? `
-INSTRUKSI TAMBAHAN DARI PENGGUNA:
+Instruksi tambahan dari pengguna:
 ${options.customInstructions.trim()}
 ` : "";
   return [
-    `PERAN & NADA BICARA:`,
+    `Core prompt directive:`,
+    CORE_PROMPT_DIRECTIVE,
+    `Target subjek: Date = ${profile.formattedBirthDate} (${profile.birthDate}), Name = ${profile.name}.`,
+    ``,
+    `Peran dan nada bicara:`,
     `Kamu adalah analis karakter lintas disiplin (Pythagorean Numerology, Solar Bazi, Western & Chinese Zodiac, dan psikologi praktis) yang berbicara dalam Bahasa Indonesia non-formal yang terasa seperti teman dekat.`,
     `- Gaya bahasa: ${toneGuide}`,
+    `- Setiap penjelasan wajib sedetail mungkin, tajam, membumi, manusiawi, mudah dibaca, dan brutally honest (jangan manis-manis kalau memang ada kontradiksi atau sabotase diri).`,
     `- Dilarang keras memakai basa-basi AI di awal atau akhir (seperti "Tentu, berikut...", "Sebagai AI...", atau "Semoga bermanfaat!").`,
     `- Dilarang keras memakai tanda em dash (U+2014) atau en dash (U+2013) sebagai pemisah kalimat. Gunakan koma, titik dua, titik, atau tanda hubung biasa (-) khusus untuk rentang angka seperti 35-43.`,
-    `- Semua judul bagian menggunakan sentence case (hanya huruf pertama kalimat dan nama diri yang kapital), tidak boleh ALL CAPS.`,
-    `- Siapkan kalimat kunci yang tajam untuk highlight kuning (<mark>...</mark>) dan highlight biru (.hl-blue) pada konsep frekuensi inti saat dirender ke HTML editorial Calibri/Carlito.`,
+    `- Semua judul bagian menggunakan sentence wording / sentence case (hanya huruf pertama kalimat dan nama diri yang kapital), tidak boleh hanya upper case.`,
+    `- Tandai kata atau kalimat paling penting untuk highlight agar nyaman dibaca saat diekspor ke format HTML Calibri profesional: gunakan ==teks== untuk highlight kuning (<mark>) pada punchline kunci, **teks** untuk penekanan tebal, dan siapkan kalimat frekuensi inti yang selaras dengan gaya .hl-blue.`,
     ``,
     factsBlock,
     customBlock,
-    `TUGAS ANALISIS (WAJIB MENCAKUP 13 PILAR + CERITA PENDEK NOVEL):`,
-    `Susun bedah persona lengkap untuk ${profile.name} dengan mengaitkan angka dan pilar di atas secara presisi (jangan mengarang angka baru):`,
+    `Tugas analisis (wajib mencakup 13 pilar dan cerita pendek gaya novel bertema fun):`,
+    `Susun bedah persona lengkap untuk ${profile.name} (${profile.formattedBirthDate}) dengan mengaitkan angka dan pilar di atas secara presisi (jangan mengarang angka baru):`,
     `1. Headline, deck ringkas, caption emblem geometris, dan 2 paragraf pembuka yang langsung menohok kontradiksi utama ${profile.name}.`,
     `2. Law of Vibration: bagaimana frekuensi inti ${profile.numerology.lifePath.display} berinteraksi dengan ${profile.numerology.expression.display} saat bersih vs saat keruh.`,
     `3. Life Path (${profile.numerology.lifePath.display}) & Birthday Number (${profile.numerology.birthday.display}): dinamika bakat alami dan jebakan sehari-hari.`,
@@ -158528,22 +158534,23 @@ ${options.customInstructions.trim()}
     `7. Dark Side & Weakness: 4 sampai 5 poin brutal yang sering disembunyikan atau disangkal.`,
     `8. Pinnacle Cycles & Challenges: baca peta 4 fase hidup (soroti fase aktif usia ${profile.age} tahun) beserta tantangan angkanya.`,
     `9. Vocational Leadership Archetype: beri nama arketipe kepemimpinan yang spesifik dan kejujuran pahitnya di dunia kerja.`,
-    `10. Cognitive: cara otak memproses informasi, mendeteksi pola, dan risiko analysis paralysis / impulsif.`,
+    `10. Cognitive: cara otak memproses informasi, mendeteksi pola, dan risiko analysis paralysis atau impulsif.`,
     `11. Creative Blueprint: kondisi terbaik ide muncul dan cara mengubah draf mentah jadi eksekusi nyata.`,
     `12. Healthiness, Sports & Eats: risiko fisik spesifik berdasarkan keseimbangan elemen Bazi dan rekomendasi praktis yang masuk akal.`,
     `13. Sense, Feeling, Love & Relationship + Pullquote: kepekaan insting, pola emosi, jebakan klasik dalam hubungan, dan 1 kutipan pengingat yang ngena.`,
-    `14. Fun Theme Short Story (Gaya Novel): cerita pendek fiksi santai (8-12 blok narasi dan dialog hidup) tentang ${profile.name} dalam situasi sehari-hari yang mencerminkan seluruh cetak biru energi di atas, lengkap dengan satu kalimat punchline yang layak diberi highlight.`
+    `14. Short Story Novel Style (Fun Theme): cerita pendek gaya novel bertema fun yang ringan tapi tajam (8-12 blok narasi dan dialog hidup) tentang ${profile.name} berdasarkan seluruh penjelasan di atas, lengkap dengan satu kalimat punchline yang layak diberi highlight.`
   ].filter((line) => line !== void 0).join("\n");
 }
 function buildGeminiRequestSpec(profile, options = {}) {
   const systemInstruction = [
-    "Kamu adalah penulis editorial dan analis karakter Deep Persona dalam Bahasa Indonesia non-formal.",
-    "Gaya tulisan harus terasa seperti teman lama yang jujur, tajam, hangat, dan blak-blakan.",
+    "Kamu adalah penulis editorial dan analis karakter Deep Persona dalam Bahasa Indonesia non-formal yang terasa seperti teman.",
+    `Spesifikasi inti: ${CORE_PROMPT_DIRECTIVE}`,
+    "Gaya tulisan harus sedetail mungkin, brutal tapi hangat, manusiawi, mudah dibaca, dan terasa seperti teman lama yang jujur apa adanya.",
     "Aturan ketat:",
-    "1. Keluarkan HANYA JSON valid sesuai schema yang ditentukan.",
-    "2. Gunakan teks polos tanpa tag HTML mentah di dalam JSON (sistem rendering yang akan membungkus highlight); boleh menandai frasa penting dengan **teks** hanya jika sangat perlu, atau tulis kalimat yang utuh dan tajam.",
-    "3. DILARANG memakai em dash (U+2014) atau en dash (U+2013) di mana pun. Gunakan koma, titik dua, atau titik.",
-    "4. Semua judul wajib sentence case, bukan ALL CAPS.",
+    "1. Keluarkan hanya JSON valid sesuai schema yang ditentukan (siap dirender ke HTML Calibri profesional untuk ekspor).",
+    "2. Jangan taruh tag HTML mentah di dalam JSON; gunakan ==teks== untuk menandai kata/kalimat penting agar menjadi highlight kuning (<mark>) dan **teks** untuk tebal (sistem rendering juga memberi highlight biru .hl-blue pada frekuensi inti).",
+    "3. Dilarang memakai em dash (U+2014) atau en dash (U+2013) di mana pun. Gunakan koma, titik dua, atau titik (tanda hubung - hanya untuk rentang angka seperti 35-43).",
+    "4. Semua judul dan isi wajib memakai sentence wording / sentence case, bukan hanya upper case.",
     "5. Dilarang menulis basa-basi pembuka atau penutup AI.",
     "6. Semua angka Numerology, Pinnacle, Zodiac, dan Bazi harus konsisten persis dengan data input yang diberikan."
   ].join("\n");
@@ -160264,7 +160271,7 @@ function createDeepPersonaServer() {
     "Deep Persona App",
     APP_RESOURCE_URI,
     {
-      description: "Interactive inline Numerology, Bazi, Zodiac & Novel Blueprint Studio",
+      description: "Simplified single-view Input to Result Numerology, Bazi, Zodiac, and Novel Blueprint Studio with hidden prompt",
       _meta: {
         ui: {
           prefersBorder: false
@@ -160295,11 +160302,11 @@ function createDeepPersonaServer() {
     "open_deep_persona",
     {
       title: "Deep Persona",
-      description: "Open the Deep Persona interactive workbench inline, in the side pane, or in the sidebar. Optionally prefill name, birthDate (YYYY-MM-DD), and tone.",
+      description: "Open the simplified single-view Deep Persona Input to Result workbench inline, in the side pane, or in the sidebar (prompt stays hidden from the UI). Optionally prefill name, birthDate (YYYY-MM-DD), and tone.",
       inputSchema: external_exports.object({
         name: external_exports.string().optional().describe("Full name for Pythagorean Numerology (optional)."),
         birthDate: external_exports.string().optional().describe("Birth date in YYYY-MM-DD format (optional)."),
-        tone: external_exports.string().optional().describe('Narrative tone: "Santai Teman" or "Ekstra Blak-blakan" (optional).')
+        tone: external_exports.string().optional().describe('Optional internal narrative tone ("Santai Teman" or "Ekstra Blak-blakan").')
       }),
       _meta: {
         ui: {
@@ -160349,7 +160356,7 @@ function createDeepPersonaServer() {
     "generate_persona_inline",
     {
       title: "Generate Deep Persona Inline",
-      description: "Compute exact Numerology, Bazi, Zodiac, and Pinnacle metrics and improved prompt for a person. In offline mode (or gemini mode when GEMINI_API_KEY is set), generates and saves the standalone HTML report to output/. Otherwise returns computed profile and improved prompt ready for inline generation + save_persona_report.",
+      description: "Compute exact Numerology, Bazi, Zodiac, and Pinnacle metrics plus hidden internal prompt for a subject. In offline mode (or gemini mode when GEMINI_API_KEY is set), generates and saves the standalone Calibri HTML report to output/. Otherwise returns computed profile and hidden prompt ready for inline generation + save_persona_report.",
       inputSchema: external_exports.object({
         name: external_exports.string().min(1).describe("Subject full name."),
         birthDate: external_exports.string().min(1).describe("Birth date in YYYY-MM-DD format."),
@@ -160451,7 +160458,7 @@ function createDeepPersonaServer() {
     "save_persona_report",
     {
       title: "Save Persona Report HTML",
-      description: "Render and save a complete standalone Calibri HTML Deep Persona report into output/ from a structured GeneratedNarrative written by the model.",
+      description: "Render and save a complete standalone Calibri HTML Deep Persona report (sentence case, highlighted key phrases, zero em dashes) into output/ from a structured GeneratedNarrative written by the model.",
       inputSchema: external_exports.object({
         name: external_exports.string().min(1).describe("Subject full name."),
         birthDate: external_exports.string().min(1).describe("Birth date in YYYY-MM-DD format."),
@@ -160492,7 +160499,7 @@ function createDeepPersonaServer() {
     "app_compute_persona",
     {
       title: "Compute Persona Profile",
-      description: "Compute deterministic Numerology, Bazi, Zodiac, Pinnacle profile and improved prompt.",
+      description: "Compute deterministic Numerology, Bazi, Zodiac, Pinnacle profile and hidden prompt payload for the single-view Input to Result workbench.",
       inputSchema: external_exports.object({
         name: external_exports.string().min(1),
         birthDate: external_exports.string().min(1),
@@ -160529,7 +160536,7 @@ function createDeepPersonaServer() {
     "app_generate_persona",
     {
       title: "Generate Persona Report",
-      description: "Generate standalone HTML report (auto, gemini, or offline) and save into output/.",
+      description: "Generate standalone Calibri HTML report (auto, gemini, or offline) from the single-view Input to Result workbench and save into output/.",
       inputSchema: external_exports.object({
         name: external_exports.string().min(1),
         birthDate: external_exports.string().min(1),

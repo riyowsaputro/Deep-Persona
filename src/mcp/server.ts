@@ -376,7 +376,8 @@ export function createDeepPersonaServer(): McpServer {
     'Deep Persona App',
     APP_RESOURCE_URI,
     {
-      description: 'Interactive inline Numerology, Bazi, Zodiac & Novel Blueprint Studio',
+      description:
+        'Simplified single-view Input to Result Numerology, Bazi, Zodiac, and Novel Blueprint Studio with hidden prompt',
       _meta: {
         ui: {
           prefersBorder: false,
@@ -410,7 +411,7 @@ export function createDeepPersonaServer(): McpServer {
     {
       title: 'Deep Persona',
       description:
-        'Open the Deep Persona interactive workbench inline, in the side pane, or in the sidebar. Optionally prefill name, birthDate (YYYY-MM-DD), and tone.',
+        'Open the simplified single-view Deep Persona Input to Result workbench inline, in the side pane, or in the sidebar (prompt stays hidden from the UI). Optionally prefill name, birthDate (YYYY-MM-DD), and tone.',
       inputSchema: z.object({
         name: z.string().optional().describe('Full name for Pythagorean Numerology (optional).'),
         birthDate: z
@@ -420,7 +421,7 @@ export function createDeepPersonaServer(): McpServer {
         tone: z
           .string()
           .optional()
-          .describe('Narrative tone: "Santai Teman" or "Ekstra Blak-blakan" (optional).'),
+          .describe('Optional internal narrative tone ("Santai Teman" or "Ekstra Blak-blakan").'),
       }),
       _meta: {
         ui: {
@@ -479,7 +480,7 @@ export function createDeepPersonaServer(): McpServer {
     {
       title: 'Generate Deep Persona Inline',
       description:
-        'Compute exact Numerology, Bazi, Zodiac, and Pinnacle metrics and improved prompt for a person. In offline mode (or gemini mode when GEMINI_API_KEY is set), generates and saves the standalone HTML report to output/. Otherwise returns computed profile and improved prompt ready for inline generation + save_persona_report.',
+        'Compute exact Numerology, Bazi, Zodiac, and Pinnacle metrics plus hidden internal prompt for a subject. In offline mode (or gemini mode when GEMINI_API_KEY is set), generates and saves the standalone Calibri HTML report to output/. Otherwise returns computed profile and hidden prompt ready for inline generation + save_persona_report.',
       inputSchema: z.object({
         name: z.string().min(1).describe('Subject full name.'),
         birthDate: z.string().min(1).describe('Birth date in YYYY-MM-DD format.'),
@@ -590,7 +591,7 @@ export function createDeepPersonaServer(): McpServer {
     {
       title: 'Save Persona Report HTML',
       description:
-        'Render and save a complete standalone Calibri HTML Deep Persona report into output/ from a structured GeneratedNarrative written by the model.',
+        'Render and save a complete standalone Calibri HTML Deep Persona report (sentence case, highlighted key phrases, zero em dashes) into output/ from a structured GeneratedNarrative written by the model.',
       inputSchema: z.object({
         name: z.string().min(1).describe('Subject full name.'),
         birthDate: z.string().min(1).describe('Birth date in YYYY-MM-DD format.'),
@@ -634,7 +635,8 @@ export function createDeepPersonaServer(): McpServer {
     'app_compute_persona',
     {
       title: 'Compute Persona Profile',
-      description: 'Compute deterministic Numerology, Bazi, Zodiac, Pinnacle profile and improved prompt.',
+      description:
+        'Compute deterministic Numerology, Bazi, Zodiac, Pinnacle profile and hidden prompt payload for the single-view Input to Result workbench.',
       inputSchema: z.object({
         name: z.string().min(1),
         birthDate: z.string().min(1),
@@ -673,7 +675,8 @@ export function createDeepPersonaServer(): McpServer {
     'app_generate_persona',
     {
       title: 'Generate Persona Report',
-      description: 'Generate standalone HTML report (auto, gemini, or offline) and save into output/.',
+      description:
+        'Generate standalone Calibri HTML report (auto, gemini, or offline) from the single-view Input to Result workbench and save into output/.',
       inputSchema: z.object({
         name: z.string().min(1),
         birthDate: z.string().min(1),
