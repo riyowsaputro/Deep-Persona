@@ -6851,22 +6851,22 @@ var init_from = __esm({
     init_file();
     init_fetch_blob();
     ({ stat } = fs);
-    blobFromSync = (path3, type) => fromBlob(statSync(path3), path3, type);
-    blobFrom = (path3, type) => stat(path3).then((stat3) => fromBlob(stat3, path3, type));
-    fileFrom = (path3, type) => stat(path3).then((stat3) => fromFile(stat3, path3, type));
-    fileFromSync = (path3, type) => fromFile(statSync(path3), path3, type);
-    fromBlob = (stat3, path3, type = "") => new fetch_blob_default([new BlobDataItem({
-      path: path3,
+    blobFromSync = (path5, type) => fromBlob(statSync(path5), path5, type);
+    blobFrom = (path5, type) => stat(path5).then((stat3) => fromBlob(stat3, path5, type));
+    fileFrom = (path5, type) => stat(path5).then((stat3) => fromFile(stat3, path5, type));
+    fileFromSync = (path5, type) => fromFile(statSync(path5), path5, type);
+    fromBlob = (stat3, path5, type = "") => new fetch_blob_default([new BlobDataItem({
+      path: path5,
       size: stat3.size,
       lastModified: stat3.mtimeMs,
       start: 0
     })], { type });
-    fromFile = (stat3, path3, type = "") => new file_default([new BlobDataItem({
-      path: path3,
+    fromFile = (stat3, path5, type = "") => new file_default([new BlobDataItem({
+      path: path5,
       size: stat3.size,
       lastModified: stat3.mtimeMs,
       start: 0
-    })], basename(path3), { type, lastModified: stat3.mtimeMs });
+    })], basename(path5), { type, lastModified: stat3.mtimeMs });
     BlobDataItem = class _BlobDataItem {
       #path;
       #start;
@@ -12045,9 +12045,9 @@ var require_util2 = __commonJS({
     exports2.removeUndefinedValuesInObject = removeUndefinedValuesInObject;
     exports2.isValidFile = isValidFile;
     exports2.getWellKnownCertificateConfigFileLocation = getWellKnownCertificateConfigFileLocation;
-    var fs4 = __require("fs");
+    var fs6 = __require("fs");
     var os = __require("os");
-    var path3 = __require("path");
+    var path5 = __require("path");
     var WELL_KNOWN_CERTIFICATE_CONFIG_FILE = "certificate_config.json";
     var CLOUDSDK_CONFIG_DIRECTORY = "gcloud";
     function snakeToCamel(str) {
@@ -12133,15 +12133,15 @@ var require_util2 = __commonJS({
     }
     async function isValidFile(filePath) {
       try {
-        const stats = await fs4.promises.lstat(filePath);
+        const stats = await fs6.promises.lstat(filePath);
         return stats.isFile();
       } catch (e2) {
         return false;
       }
     }
     function getWellKnownCertificateConfigFileLocation() {
-      const configDir = process.env.CLOUDSDK_CONFIG || (_isWindows() ? path3.join(process.env.APPDATA || "", CLOUDSDK_CONFIG_DIRECTORY) : path3.join(process.env.HOME || "", ".config", CLOUDSDK_CONFIG_DIRECTORY));
-      return path3.join(configDir, WELL_KNOWN_CERTIFICATE_CONFIG_FILE);
+      const configDir = process.env.CLOUDSDK_CONFIG || (_isWindows() ? path5.join(process.env.APPDATA || "", CLOUDSDK_CONFIG_DIRECTORY) : path5.join(process.env.HOME || "", ".config", CLOUDSDK_CONFIG_DIRECTORY));
+      return path5.join(configDir, WELL_KNOWN_CERTIFICATE_CONFIG_FILE);
     }
     function _isWindows() {
       return os.platform().startsWith("win");
@@ -14087,11 +14087,11 @@ var require_getCredentials = __commonJS({
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: true });
     exports2.getCredentials = getCredentials;
-    var path3 = __require("path");
-    var fs4 = __require("fs");
+    var path5 = __require("path");
+    var fs6 = __require("fs");
     var util_1 = __require("util");
     var errorWithCode_1 = require_errorWithCode();
-    var readFile = fs4.readFile ? (0, util_1.promisify)(fs4.readFile) : async () => {
+    var readFile = fs6.readFile ? (0, util_1.promisify)(fs6.readFile) : async () => {
       throw new errorWithCode_1.ErrorWithCode("use key rather than keyFile.", "MISSING_CREDENTIALS");
     };
     var ExtensionFiles;
@@ -14159,7 +14159,7 @@ var require_getCredentials = __commonJS({
        * @returns An instance of a class that implements ICredentialsProvider.
        */
       static create(keyFilePath) {
-        const keyFileExtension = path3.extname(keyFilePath);
+        const keyFileExtension = path5.extname(keyFilePath);
         switch (keyFileExtension) {
           case ExtensionFiles.JSON:
             return new JsonCredentialsProvider(keyFilePath);
@@ -15768,12 +15768,12 @@ var require_filesubjecttokensupplier = __commonJS({
     Object.defineProperty(exports2, "__esModule", { value: true });
     exports2.FileSubjectTokenSupplier = void 0;
     var util_1 = __require("util");
-    var fs4 = __require("fs");
-    var readFile = (0, util_1.promisify)(fs4.readFile ?? (() => {
+    var fs6 = __require("fs");
+    var readFile = (0, util_1.promisify)(fs6.readFile ?? (() => {
     }));
-    var realpath = (0, util_1.promisify)(fs4.realpath ?? (() => {
+    var realpath = (0, util_1.promisify)(fs6.realpath ?? (() => {
     }));
-    var lstat = (0, util_1.promisify)(fs4.lstat ?? (() => {
+    var lstat = (0, util_1.promisify)(fs6.lstat ?? (() => {
     }));
     var FileSubjectTokenSupplier = class {
       filePath;
@@ -15891,7 +15891,7 @@ var require_certificatesubjecttokensupplier = __commonJS({
     Object.defineProperty(exports2, "__esModule", { value: true });
     exports2.CertificateSubjectTokenSupplier = exports2.InvalidConfigurationError = exports2.CertificateSourceUnavailableError = exports2.CERTIFICATE_CONFIGURATION_ENV_VARIABLE = void 0;
     var util_1 = require_util2();
-    var fs4 = __require("fs");
+    var fs6 = __require("fs");
     var crypto_1 = __require("crypto");
     var https2 = __require("https");
     exports2.CERTIFICATE_CONFIGURATION_ENV_VARIABLE = "GOOGLE_API_CERTIFICATE_CONFIG";
@@ -15985,7 +15985,7 @@ var require_certificatesubjecttokensupplier = __commonJS({
         const configPath = this.certificateConfigPath;
         let fileContents;
         try {
-          fileContents = await fs4.promises.readFile(configPath, "utf8");
+          fileContents = await fs6.promises.readFile(configPath, "utf8");
         } catch (err) {
           throw new CertificateSourceUnavailableError(`Failed to read certificate config file at: ${configPath}`);
         }
@@ -16010,14 +16010,14 @@ var require_certificatesubjecttokensupplier = __commonJS({
       async #getKeyAndCert(certPath, keyPath) {
         let cert, key;
         try {
-          cert = await fs4.promises.readFile(certPath);
+          cert = await fs6.promises.readFile(certPath);
           new crypto_1.X509Certificate(cert);
         } catch (err) {
           const message = err instanceof Error ? err.message : String(err);
           throw new CertificateSourceUnavailableError(`Failed to read certificate file at ${certPath}: ${message}`);
         }
         try {
-          key = await fs4.promises.readFile(keyPath);
+          key = await fs6.promises.readFile(keyPath);
           (0, crypto_1.createPrivateKey)(key);
         } catch (err) {
           const message = err instanceof Error ? err.message : String(err);
@@ -16036,7 +16036,7 @@ var require_certificatesubjecttokensupplier = __commonJS({
           return JSON.stringify([leafCert.raw.toString("base64")]);
         }
         try {
-          const chainPems = await fs4.promises.readFile(this.trustChainPath, "utf8");
+          const chainPems = await fs6.promises.readFile(this.trustChainPath, "utf8");
           const pemBlocks = chainPems.match(/-----BEGIN CERTIFICATE-----[^-]+-----END CERTIFICATE-----/g) ?? [];
           const chainCerts = pemBlocks.map((pem, index) => {
             try {
@@ -16738,7 +16738,7 @@ var require_pluggable_auth_handler = __commonJS({
     exports2.PluggableAuthHandler = exports2.ExecutableError = void 0;
     var executable_response_1 = require_executable_response();
     var childProcess = __require("child_process");
-    var fs4 = __require("fs");
+    var fs6 = __require("fs");
     var ExecutableError = class extends Error {
       /**
        * The exit code returned by the executable.
@@ -16823,14 +16823,14 @@ var require_pluggable_auth_handler = __commonJS({
         }
         let filePath;
         try {
-          filePath = await fs4.promises.realpath(this.outputFile);
+          filePath = await fs6.promises.realpath(this.outputFile);
         } catch {
           return void 0;
         }
-        if (!(await fs4.promises.lstat(filePath)).isFile()) {
+        if (!(await fs6.promises.lstat(filePath)).isFile()) {
           return void 0;
         }
-        const responseString = await fs4.promises.readFile(filePath, {
+        const responseString = await fs6.promises.readFile(filePath, {
           encoding: "utf8"
         });
         if (responseString === "") {
@@ -17241,7 +17241,7 @@ var require_gdchclient = __commonJS({
     Object.defineProperty(exports2, "__esModule", { value: true });
     exports2.GdchClient = exports2.GDCH_SERVICE_ACCOUNT_TYPE = void 0;
     var crypto5 = __require("crypto");
-    var fs4 = __require("fs");
+    var fs6 = __require("fs");
     var https2 = __require("https");
     var oauth2client_1 = require_oauth2client();
     var DEFAULT_LIFETIME_IN_SECONDS = 3600;
@@ -17464,7 +17464,7 @@ var require_gdchclient = __commonJS({
         const currentPath = this.caCertPath;
         this.caAgentPromise = (async () => {
           try {
-            const ca = await fs4.promises.readFile(currentPath);
+            const ca = await fs6.promises.readFile(currentPath);
             return new https2.Agent({ ca });
           } catch (err) {
             if (this.cachedCaCertPath === currentPath) {
@@ -17524,11 +17524,11 @@ var require_googleauth = __commonJS({
     Object.defineProperty(exports2, "__esModule", { value: true });
     exports2.GoogleAuth = exports2.GoogleAuthExceptionMessages = void 0;
     var child_process_1 = __require("child_process");
-    var fs4 = __require("fs");
+    var fs6 = __require("fs");
     var gaxios_1 = require_src2();
     var gcpMetadata = require_src4();
     var os = __require("os");
-    var path3 = __require("path");
+    var path5 = __require("path");
     var crypto_1 = require_crypto3();
     var computeclient_1 = require_computeclient();
     var idtokenclient_1 = require_idtokenclient();
@@ -17813,20 +17813,20 @@ var require_googleauth = __commonJS({
         if (!configDir) {
           if (this._isWindows()) {
             if (process.env["APPDATA"]) {
-              configDir = path3.join(process.env["APPDATA"], "gcloud");
+              configDir = path5.join(process.env["APPDATA"], "gcloud");
             }
           } else {
             const home = process.env["HOME"];
             if (home) {
-              configDir = path3.join(home, ".config", "gcloud");
+              configDir = path5.join(home, ".config", "gcloud");
             }
           }
         }
         if (!configDir) {
           return null;
         }
-        const location = path3.join(configDir, "application_default_credentials.json");
-        if (!fs4.existsSync(location)) {
+        const location = path5.join(configDir, "application_default_credentials.json");
+        if (!fs6.existsSync(location)) {
           return null;
         }
         const client = await this._getApplicationCredentialsFromFilePath(location, options);
@@ -17843,8 +17843,8 @@ var require_googleauth = __commonJS({
           throw new Error("The file path is invalid.");
         }
         try {
-          filePath = fs4.realpathSync(filePath);
-          if (!fs4.lstatSync(filePath).isFile()) {
+          filePath = fs6.realpathSync(filePath);
+          if (!fs6.lstatSync(filePath).isFile()) {
             throw new Error();
           }
         } catch (err) {
@@ -17853,7 +17853,7 @@ var require_googleauth = __commonJS({
           }
           throw err;
         }
-        const readStream = fs4.createReadStream(filePath);
+        const readStream = fs6.createReadStream(filePath);
         return this.fromStream(readStream, options);
       }
       /**
@@ -18180,8 +18180,8 @@ var require_googleauth = __commonJS({
         if (this.jsonContent) {
           return this._cacheClientFromJSON(this.jsonContent, this.clientOptions);
         } else if (this.keyFilename) {
-          const filePath = path3.resolve(this.keyFilename);
-          const stream = fs4.createReadStream(filePath);
+          const filePath = path5.resolve(this.keyFilename);
+          const stream = fs6.createReadStream(filePath);
           return await this.fromStreamAsync(stream, this.clientOptions);
         } else if (this.apiKey) {
           const client = await this.fromAPIKey(this.apiKey, this.clientOptions);
@@ -25701,8 +25701,8 @@ var require_utils = __commonJS({
       }
       return ind;
     }
-    function removeDotSegments(path3) {
-      let input2 = path3;
+    function removeDotSegments(path5) {
+      let input2 = path5;
       const output2 = [];
       let nextSlash = -1;
       let len = 0;
@@ -25776,11 +25776,11 @@ var require_utils = __commonJS({
       }
       return output2.join("");
     }
-    function removeDotSegmentsRelative(path3) {
-      if (path3 === "" || path3[0] === "/") {
-        return removeDotSegments(path3);
+    function removeDotSegmentsRelative(path5) {
+      if (path5 === "" || path5[0] === "/") {
+        return removeDotSegments(path5);
       }
-      const segments = path3.split("/");
+      const segments = path5.split("/");
       const last = segments.length - 1;
       const output2 = [];
       let trailingDirectory = false;
@@ -26143,8 +26143,8 @@ var require_schemes = __commonJS({
       }
       if (wsComponent.resourceName) {
         const queryIndex = wsComponent.resourceName.indexOf("?");
-        const path3 = queryIndex === -1 ? wsComponent.resourceName : wsComponent.resourceName.slice(0, queryIndex);
-        wsComponent.path = path3 && path3 !== "/" ? path3 : void 0;
+        const path5 = queryIndex === -1 ? wsComponent.resourceName : wsComponent.resourceName.slice(0, queryIndex);
+        wsComponent.path = path5 && path5 !== "/" ? path5 : void 0;
         wsComponent.query = queryIndex === -1 ? void 0 : wsComponent.resourceName.slice(queryIndex + 1);
         wsComponent.resourceName = void 0;
       }
@@ -29681,12 +29681,12 @@ var require_dist3 = __commonJS({
         throw new Error(`Unknown format "${name}"`);
       return f3;
     };
-    function addFormats(ajv, list, fs4, exportName) {
+    function addFormats(ajv, list, fs6, exportName) {
       var _a4;
       var _b;
       (_a4 = (_b = ajv.opts.code).formats) !== null && _a4 !== void 0 ? _a4 : _b.formats = (0, codegen_1._)`require("ajv-formats/dist/formats").${exportName}`;
       for (const f3 of list)
-        ajv.addFormat(f3, fs4[f3]);
+        ajv.addFormat(f3, fs6[f3]);
     }
     module2.exports = exports2 = formatsPlugin;
     Object.defineProperty(exports2, "__esModule", { value: true });
@@ -36567,8 +36567,8 @@ var require_utils2 = __commonJS({
       var result = transform2[inputType][outputType](input2);
       return result;
     };
-    exports2.resolve = function(path3) {
-      var parts = path3.split("/");
+    exports2.resolve = function(path5) {
+      var parts = path5.split("/");
       var result = [];
       for (var index = 0; index < parts.length; index++) {
         var part = parts[index];
@@ -42429,18 +42429,18 @@ var require_object = __commonJS({
       var object3 = new ZipObject(name, zipObjectContent, o);
       this.files[name] = object3;
     };
-    var parentFolder = function(path3) {
-      if (path3.slice(-1) === "/") {
-        path3 = path3.substring(0, path3.length - 1);
+    var parentFolder = function(path5) {
+      if (path5.slice(-1) === "/") {
+        path5 = path5.substring(0, path5.length - 1);
       }
-      var lastSlash = path3.lastIndexOf("/");
-      return lastSlash > 0 ? path3.substring(0, lastSlash) : "";
+      var lastSlash = path5.lastIndexOf("/");
+      return lastSlash > 0 ? path5.substring(0, lastSlash) : "";
     };
-    var forceTrailingSlash = function(path3) {
-      if (path3.slice(-1) !== "/") {
-        path3 += "/";
+    var forceTrailingSlash = function(path5) {
+      if (path5.slice(-1) !== "/") {
+        path5 += "/";
       }
-      return path3;
+      return path5;
     };
     var folderAdd = function(name, createFolders) {
       createFolders = typeof createFolders !== "undefined" ? createFolders : defaults.createFolders;
@@ -46058,7 +46058,7 @@ var require_readable2 = __commonJS({
 // node_modules/exceljs/lib/utils/utils.js
 var require_utils3 = __commonJS({
   "node_modules/exceljs/lib/utils/utils.js"(exports2, module2) {
-    var fs4 = __require("fs");
+    var fs6 = __require("fs");
     var inherits2 = function(cls, superCtor, statics, prototype) {
       cls.super_ = superCtor;
       if (!prototype) {
@@ -46118,8 +46118,8 @@ var require_utils3 = __commonJS({
         };
       },
       getRelsPath(filepath) {
-        const path3 = utils.parsePath(filepath);
-        return `${path3.path}/_rels/${path3.name}.rels`;
+        const path5 = utils.parsePath(filepath);
+        return `${path5.path}/_rels/${path5.name}.rels`;
       },
       xmlEncode(text) {
         const regexResult = xmlDecodeRegex.exec(text);
@@ -46196,9 +46196,9 @@ var require_utils3 = __commonJS({
         return result;
       },
       fs: {
-        exists(path3) {
+        exists(path5) {
           return new Promise((resolve) => {
-            fs4.access(path3, fs4.constants.F_OK, (err) => {
+            fs6.access(path5, fs6.constants.F_OK, (err) => {
               resolve(!err);
             });
           });
@@ -58279,7 +58279,7 @@ var require_theme1 = __commonJS({
 // node_modules/exceljs/lib/xlsx/xlsx.js
 var require_xlsx = __commonJS({
   "node_modules/exceljs/lib/xlsx/xlsx.js"(exports2, module2) {
-    var fs4 = __require("fs");
+    var fs6 = __require("fs");
     var JSZip = require_lib3();
     var { PassThrough: PassThrough3 } = require_readable2();
     var ZipStream = require_zip_stream();
@@ -58302,7 +58302,7 @@ var require_xlsx = __commonJS({
     var theme1Xml = require_theme1();
     function fsReadFileAsync(filename, options) {
       return new Promise((resolve, reject) => {
-        fs4.readFile(filename, options, (error62, data) => {
+        fs6.readFile(filename, options, (error62, data) => {
           if (error62) {
             reject(error62);
           } else {
@@ -58323,7 +58323,7 @@ var require_xlsx = __commonJS({
         if (!await utils.fs.exists(filename)) {
           throw new Error(`File not found: ${filename}`);
         }
-        const stream = fs4.createReadStream(filename);
+        const stream = fs6.createReadStream(filename);
         try {
           const workbook = await this.read(stream, options);
           stream.close();
@@ -58406,11 +58406,11 @@ var require_xlsx = __commonJS({
         delete model.drawingRels;
         delete model.vmlDrawings;
       }
-      async _processWorksheetEntry(stream, model, sheetNo, options, path3) {
+      async _processWorksheetEntry(stream, model, sheetNo, options, path5) {
         const xform = new WorksheetXform(options);
         const worksheet = await xform.parseStream(stream);
         worksheet.sheetNo = sheetNo;
-        model.worksheetHash[path3] = worksheet;
+        model.worksheetHash[path5] = worksheet;
         model.worksheets.push(worksheet);
       }
       async _processCommentEntry(stream, model, name) {
@@ -58706,8 +58706,8 @@ var require_xlsx = __commonJS({
         const themes = model.themes || { theme1: theme1Xml };
         Object.keys(themes).forEach((name) => {
           const xml = themes[name];
-          const path3 = `xl/theme/${name}.xml`;
-          zip.append(xml, { name: path3 });
+          const path5 = `xl/theme/${name}.xml`;
+          zip.append(xml, { name: path5 });
         });
       }
       async addOfficeRels(zip) {
@@ -58845,7 +58845,7 @@ var require_xlsx = __commonJS({
         return this._finalize(zip);
       }
       writeFile(filename, options) {
-        const stream = fs4.createWriteStream(filename);
+        const stream = fs6.createWriteStream(filename);
         return new Promise((resolve, reject) => {
           stream.on("finish", () => {
             resolve();
@@ -60092,7 +60092,7 @@ var require_src6 = __commonJS({
     exports2.writeToPath = exports2.writeToString = exports2.writeToBuffer = exports2.writeToStream = exports2.write = exports2.format = exports2.FormatterOptions = exports2.CsvFormatterStream = void 0;
     var util_1 = __require("util");
     var stream_1 = __require("stream");
-    var fs4 = __importStar(__require("fs"));
+    var fs6 = __importStar(__require("fs"));
     var FormatterOptions_1 = require_FormatterOptions();
     var CsvFormatterStream_1 = require_CsvFormatterStream();
     __exportStar(require_types2(), exports2);
@@ -60130,8 +60130,8 @@ var require_src6 = __commonJS({
       });
     };
     exports2.writeToString = (rows, options) => exports2.writeToBuffer(rows, options).then((buffer) => buffer.toString());
-    exports2.writeToPath = (path3, rows, options) => {
-      const stream = fs4.createWriteStream(path3, { encoding: "utf8" });
+    exports2.writeToPath = (path5, rows, options) => {
+      const stream = fs6.createWriteStream(path5, { encoding: "utf8" });
       return exports2.write(rows, options).pipe(stream);
     };
   }
@@ -60989,11 +60989,11 @@ var require_lodash8 = __commonJS({
     function baseForOwn(object3, iteratee) {
       return object3 && baseFor(object3, iteratee, keys);
     }
-    function baseGet(object3, path3) {
-      path3 = isKey(path3, object3) ? [path3] : castPath(path3);
-      var index = 0, length = path3.length;
+    function baseGet(object3, path5) {
+      path5 = isKey(path5, object3) ? [path5] : castPath(path5);
+      var index = 0, length = path5.length;
       while (object3 != null && index < length) {
-        object3 = object3[toKey(path3[index++])];
+        object3 = object3[toKey(path5[index++])];
       }
       return index && index == length ? object3 : void 0;
     }
@@ -61115,18 +61115,18 @@ var require_lodash8 = __commonJS({
         return object3 === source || baseIsMatch(object3, source, matchData);
       };
     }
-    function baseMatchesProperty(path3, srcValue) {
-      if (isKey(path3) && isStrictComparable(srcValue)) {
-        return matchesStrictComparable(toKey(path3), srcValue);
+    function baseMatchesProperty(path5, srcValue) {
+      if (isKey(path5) && isStrictComparable(srcValue)) {
+        return matchesStrictComparable(toKey(path5), srcValue);
       }
       return function(object3) {
-        var objValue = get(object3, path3);
-        return objValue === void 0 && objValue === srcValue ? hasIn(object3, path3) : baseIsEqual(srcValue, objValue, void 0, UNORDERED_COMPARE_FLAG | PARTIAL_COMPARE_FLAG);
+        var objValue = get(object3, path5);
+        return objValue === void 0 && objValue === srcValue ? hasIn(object3, path5) : baseIsEqual(srcValue, objValue, void 0, UNORDERED_COMPARE_FLAG | PARTIAL_COMPARE_FLAG);
       };
     }
-    function basePropertyDeep(path3) {
+    function basePropertyDeep(path5) {
       return function(object3) {
-        return baseGet(object3, path3);
+        return baseGet(object3, path5);
       };
     }
     function baseToString(value) {
@@ -61344,11 +61344,11 @@ var require_lodash8 = __commonJS({
         return result;
       };
     }
-    function hasPath(object3, path3, hasFunc) {
-      path3 = isKey(path3, object3) ? [path3] : castPath(path3);
-      var result, index = -1, length = path3.length;
+    function hasPath(object3, path5, hasFunc) {
+      path5 = isKey(path5, object3) ? [path5] : castPath(path5);
+      var result, index = -1, length = path5.length;
       while (++index < length) {
-        var key = toKey(path3[index]);
+        var key = toKey(path5[index]);
         if (!(result = object3 != null && hasFunc(object3, key))) {
           break;
         }
@@ -61485,12 +61485,12 @@ var require_lodash8 = __commonJS({
     function toString(value) {
       return value == null ? "" : baseToString(value);
     }
-    function get(object3, path3, defaultValue) {
-      var result = object3 == null ? void 0 : baseGet(object3, path3);
+    function get(object3, path5, defaultValue) {
+      var result = object3 == null ? void 0 : baseGet(object3, path5);
       return result === void 0 ? defaultValue : result;
     }
-    function hasIn(object3, path3) {
-      return object3 != null && hasPath(object3, path3, baseHasIn);
+    function hasIn(object3, path5) {
+      return object3 != null && hasPath(object3, path5, baseHasIn);
     }
     function keys(object3) {
       return isArrayLike(object3) ? arrayLikeKeys(object3) : baseKeys(object3);
@@ -61498,8 +61498,8 @@ var require_lodash8 = __commonJS({
     function identity(value) {
       return value;
     }
-    function property(path3) {
-      return isKey(path3) ? baseProperty(toKey(path3)) : basePropertyDeep(path3);
+    function property(path5) {
+      return isKey(path5) ? baseProperty(toKey(path5)) : basePropertyDeep(path5);
     }
     module2.exports = groupBy;
   }
@@ -62371,7 +62371,7 @@ var require_src7 = __commonJS({
     };
     Object.defineProperty(exports2, "__esModule", { value: true });
     exports2.parseString = exports2.parseFile = exports2.parseStream = exports2.parse = exports2.ParserOptions = exports2.CsvParserStream = void 0;
-    var fs4 = __importStar(__require("fs"));
+    var fs6 = __importStar(__require("fs"));
     var stream_1 = __require("stream");
     var ParserOptions_1 = require_ParserOptions();
     var CsvParserStream_1 = require_CsvParserStream();
@@ -62386,7 +62386,7 @@ var require_src7 = __commonJS({
     } });
     exports2.parse = (args) => new CsvParserStream_1.CsvParserStream(new ParserOptions_1.ParserOptions(args));
     exports2.parseStream = (stream, options) => stream.pipe(new CsvParserStream_1.CsvParserStream(new ParserOptions_1.ParserOptions(options)));
-    exports2.parseFile = (location, options = {}) => fs4.createReadStream(location).pipe(new CsvParserStream_1.CsvParserStream(new ParserOptions_1.ParserOptions(options)));
+    exports2.parseFile = (location, options = {}) => fs6.createReadStream(location).pipe(new CsvParserStream_1.CsvParserStream(new ParserOptions_1.ParserOptions(options)));
     exports2.parseString = (string4, options) => {
       const rs = new stream_1.Readable();
       rs.push(string4);
@@ -62936,7 +62936,7 @@ var require_dayjs_min = __commonJS({
 // node_modules/exceljs/lib/csv/csv.js
 var require_csv = __commonJS({
   "node_modules/exceljs/lib/csv/csv.js"(exports2, module2) {
-    var fs4 = __require("fs");
+    var fs6 = __require("fs");
     var fastCsv = require_src8();
     var customParseFormat = require_customParseFormat();
     var utc = require_utc();
@@ -62966,7 +62966,7 @@ var require_csv = __commonJS({
         if (!await exists(filename)) {
           throw new Error(`File not found: ${filename}`);
         }
-        const stream = fs4.createReadStream(filename);
+        const stream = fs6.createReadStream(filename);
         const worksheet = await this.read(stream, options);
         stream.close();
         return worksheet;
@@ -63082,7 +63082,7 @@ var require_csv = __commonJS({
         const streamOptions = {
           encoding: options.encoding || "utf8"
         };
-        const stream = fs4.createWriteStream(filename, streamOptions);
+        const stream = fs6.createWriteStream(filename, streamOptions);
         return this.write(stream, options);
       }
       async writeBuffer(options) {
@@ -63774,8 +63774,8 @@ var require_minimatch = __commonJS({
       return new Minimatch(pattern, options).match(p);
     };
     module2.exports = minimatch;
-    var path3 = require_path();
-    minimatch.sep = path3.sep;
+    var path5 = require_path();
+    minimatch.sep = path5.sep;
     var GLOBSTAR = /* @__PURE__ */ Symbol("globstar **");
     minimatch.GLOBSTAR = GLOBSTAR;
     var expand = require_brace_expansion();
@@ -64381,8 +64381,8 @@ var require_minimatch = __commonJS({
         if (this.empty) return f3 === "";
         if (f3 === "/" && partial2) return true;
         const options = this.options;
-        if (path3.sep !== "/") {
-          f3 = f3.split(path3.sep).join("/");
+        if (path5.sep !== "/") {
+          f3 = f3.split(path5.sep).join("/");
         }
         f3 = f3.split(slashSplit);
         this.debug(this.pattern, "split", f3);
@@ -64420,13 +64420,13 @@ var require_minimatch = __commonJS({
 var require_readdir_glob = __commonJS({
   "node_modules/readdir-glob/index.js"(exports2, module2) {
     module2.exports = readdirGlob;
-    var fs4 = __require("fs");
+    var fs6 = __require("fs");
     var { EventEmitter } = __require("events");
     var { Minimatch } = require_minimatch();
     var { resolve } = __require("path");
     function readdir(dir, strict) {
       return new Promise((resolve2, reject) => {
-        fs4.readdir(dir, { withFileTypes: true }, (err, files) => {
+        fs6.readdir(dir, { withFileTypes: true }, (err, files) => {
           if (err) {
             switch (err.code) {
               case "ENOTDIR":
@@ -64459,7 +64459,7 @@ var require_readdir_glob = __commonJS({
     }
     function stat3(file2, followSymlinks) {
       return new Promise((resolve2, reject) => {
-        const statFunc = followSymlinks ? fs4.stat : fs4.lstat;
+        const statFunc = followSymlinks ? fs6.stat : fs6.lstat;
         statFunc(file2, (err, stats) => {
           if (err) {
             switch (err.code) {
@@ -64480,8 +64480,8 @@ var require_readdir_glob = __commonJS({
         });
       });
     }
-    async function* exploreWalkAsync(dir, path3, followSymlinks, useStat, shouldSkip, strict) {
-      let files = await readdir(path3 + dir, strict);
+    async function* exploreWalkAsync(dir, path5, followSymlinks, useStat, shouldSkip, strict) {
+      let files = await readdir(path5 + dir, strict);
       for (const file2 of files) {
         let name = file2.name;
         if (name === void 0) {
@@ -64490,7 +64490,7 @@ var require_readdir_glob = __commonJS({
         }
         const filename = dir + "/" + name;
         const relative = filename.slice(1);
-        const absolute = path3 + "/" + relative;
+        const absolute = path5 + "/" + relative;
         let stats = null;
         if (useStat || followSymlinks) {
           stats = await stat3(absolute, followSymlinks);
@@ -64504,15 +64504,15 @@ var require_readdir_glob = __commonJS({
         if (stats.isDirectory()) {
           if (!shouldSkip(relative)) {
             yield { relative, absolute, stats };
-            yield* exploreWalkAsync(filename, path3, followSymlinks, useStat, shouldSkip, false);
+            yield* exploreWalkAsync(filename, path5, followSymlinks, useStat, shouldSkip, false);
           }
         } else {
           yield { relative, absolute, stats };
         }
       }
     }
-    async function* explore(path3, followSymlinks, useStat, shouldSkip) {
-      yield* exploreWalkAsync("", path3, followSymlinks, useStat, shouldSkip, true);
+    async function* explore(path5, followSymlinks, useStat, shouldSkip) {
+      yield* exploreWalkAsync("", path5, followSymlinks, useStat, shouldSkip, true);
     }
     function readOptions(options) {
       return {
@@ -66524,54 +66524,54 @@ var require_polyfills = __commonJS({
     }
     var chdir;
     module2.exports = patch;
-    function patch(fs4) {
+    function patch(fs6) {
       if (constants.hasOwnProperty("O_SYMLINK") && process.version.match(/^v0\.6\.[0-2]|^v0\.5\./)) {
-        patchLchmod(fs4);
+        patchLchmod(fs6);
       }
-      if (!fs4.lutimes) {
-        patchLutimes(fs4);
+      if (!fs6.lutimes) {
+        patchLutimes(fs6);
       }
-      fs4.chown = chownFix(fs4.chown);
-      fs4.fchown = chownFix(fs4.fchown);
-      fs4.lchown = chownFix(fs4.lchown);
-      fs4.chmod = chmodFix(fs4.chmod);
-      fs4.fchmod = chmodFix(fs4.fchmod);
-      fs4.lchmod = chmodFix(fs4.lchmod);
-      fs4.chownSync = chownFixSync(fs4.chownSync);
-      fs4.fchownSync = chownFixSync(fs4.fchownSync);
-      fs4.lchownSync = chownFixSync(fs4.lchownSync);
-      fs4.chmodSync = chmodFixSync(fs4.chmodSync);
-      fs4.fchmodSync = chmodFixSync(fs4.fchmodSync);
-      fs4.lchmodSync = chmodFixSync(fs4.lchmodSync);
-      fs4.stat = statFix(fs4.stat);
-      fs4.fstat = statFix(fs4.fstat);
-      fs4.lstat = statFix(fs4.lstat);
-      fs4.statSync = statFixSync(fs4.statSync);
-      fs4.fstatSync = statFixSync(fs4.fstatSync);
-      fs4.lstatSync = statFixSync(fs4.lstatSync);
-      if (fs4.chmod && !fs4.lchmod) {
-        fs4.lchmod = function(path3, mode, cb) {
+      fs6.chown = chownFix(fs6.chown);
+      fs6.fchown = chownFix(fs6.fchown);
+      fs6.lchown = chownFix(fs6.lchown);
+      fs6.chmod = chmodFix(fs6.chmod);
+      fs6.fchmod = chmodFix(fs6.fchmod);
+      fs6.lchmod = chmodFix(fs6.lchmod);
+      fs6.chownSync = chownFixSync(fs6.chownSync);
+      fs6.fchownSync = chownFixSync(fs6.fchownSync);
+      fs6.lchownSync = chownFixSync(fs6.lchownSync);
+      fs6.chmodSync = chmodFixSync(fs6.chmodSync);
+      fs6.fchmodSync = chmodFixSync(fs6.fchmodSync);
+      fs6.lchmodSync = chmodFixSync(fs6.lchmodSync);
+      fs6.stat = statFix(fs6.stat);
+      fs6.fstat = statFix(fs6.fstat);
+      fs6.lstat = statFix(fs6.lstat);
+      fs6.statSync = statFixSync(fs6.statSync);
+      fs6.fstatSync = statFixSync(fs6.fstatSync);
+      fs6.lstatSync = statFixSync(fs6.lstatSync);
+      if (fs6.chmod && !fs6.lchmod) {
+        fs6.lchmod = function(path5, mode, cb) {
           if (cb) process.nextTick(cb);
         };
-        fs4.lchmodSync = function() {
+        fs6.lchmodSync = function() {
         };
       }
-      if (fs4.chown && !fs4.lchown) {
-        fs4.lchown = function(path3, uid, gid, cb) {
+      if (fs6.chown && !fs6.lchown) {
+        fs6.lchown = function(path5, uid, gid, cb) {
           if (cb) process.nextTick(cb);
         };
-        fs4.lchownSync = function() {
+        fs6.lchownSync = function() {
         };
       }
       if (platform === "win32") {
-        fs4.rename = typeof fs4.rename !== "function" ? fs4.rename : (function(fs$rename) {
+        fs6.rename = typeof fs6.rename !== "function" ? fs6.rename : (function(fs$rename) {
           function rename(from, to, cb) {
             var start = Date.now();
             var backoff = 0;
             fs$rename(from, to, function CB(er) {
               if (er && (er.code === "EACCES" || er.code === "EPERM" || er.code === "EBUSY") && Date.now() - start < 6e4) {
                 setTimeout(function() {
-                  fs4.stat(to, function(stater, st) {
+                  fs6.stat(to, function(stater, st) {
                     if (stater && stater.code === "ENOENT")
                       fs$rename(from, to, CB);
                     else
@@ -66587,9 +66587,9 @@ var require_polyfills = __commonJS({
           }
           if (Object.setPrototypeOf) Object.setPrototypeOf(rename, fs$rename);
           return rename;
-        })(fs4.rename);
+        })(fs6.rename);
       }
-      fs4.read = typeof fs4.read !== "function" ? fs4.read : (function(fs$read) {
+      fs6.read = typeof fs6.read !== "function" ? fs6.read : (function(fs$read) {
         function read(fd, buffer, offset, length, position, callback_) {
           var callback;
           if (callback_ && typeof callback_ === "function") {
@@ -66597,22 +66597,22 @@ var require_polyfills = __commonJS({
             callback = function(er, _2, __) {
               if (er && er.code === "EAGAIN" && eagCounter < 10) {
                 eagCounter++;
-                return fs$read.call(fs4, fd, buffer, offset, length, position, callback);
+                return fs$read.call(fs6, fd, buffer, offset, length, position, callback);
               }
               callback_.apply(this, arguments);
             };
           }
-          return fs$read.call(fs4, fd, buffer, offset, length, position, callback);
+          return fs$read.call(fs6, fd, buffer, offset, length, position, callback);
         }
         if (Object.setPrototypeOf) Object.setPrototypeOf(read, fs$read);
         return read;
-      })(fs4.read);
-      fs4.readSync = typeof fs4.readSync !== "function" ? fs4.readSync : /* @__PURE__ */ (function(fs$readSync) {
+      })(fs6.read);
+      fs6.readSync = typeof fs6.readSync !== "function" ? fs6.readSync : /* @__PURE__ */ (function(fs$readSync) {
         return function(fd, buffer, offset, length, position) {
           var eagCounter = 0;
           while (true) {
             try {
-              return fs$readSync.call(fs4, fd, buffer, offset, length, position);
+              return fs$readSync.call(fs6, fd, buffer, offset, length, position);
             } catch (er) {
               if (er.code === "EAGAIN" && eagCounter < 10) {
                 eagCounter++;
@@ -66622,11 +66622,11 @@ var require_polyfills = __commonJS({
             }
           }
         };
-      })(fs4.readSync);
-      function patchLchmod(fs5) {
-        fs5.lchmod = function(path3, mode, callback) {
-          fs5.open(
-            path3,
+      })(fs6.readSync);
+      function patchLchmod(fs7) {
+        fs7.lchmod = function(path5, mode, callback) {
+          fs7.open(
+            path5,
             constants.O_WRONLY | constants.O_SYMLINK,
             mode,
             function(err, fd) {
@@ -66634,80 +66634,80 @@ var require_polyfills = __commonJS({
                 if (callback) callback(err);
                 return;
               }
-              fs5.fchmod(fd, mode, function(err2) {
-                fs5.close(fd, function(err22) {
+              fs7.fchmod(fd, mode, function(err2) {
+                fs7.close(fd, function(err22) {
                   if (callback) callback(err2 || err22);
                 });
               });
             }
           );
         };
-        fs5.lchmodSync = function(path3, mode) {
-          var fd = fs5.openSync(path3, constants.O_WRONLY | constants.O_SYMLINK, mode);
+        fs7.lchmodSync = function(path5, mode) {
+          var fd = fs7.openSync(path5, constants.O_WRONLY | constants.O_SYMLINK, mode);
           var threw = true;
           var ret2;
           try {
-            ret2 = fs5.fchmodSync(fd, mode);
+            ret2 = fs7.fchmodSync(fd, mode);
             threw = false;
           } finally {
             if (threw) {
               try {
-                fs5.closeSync(fd);
+                fs7.closeSync(fd);
               } catch (er) {
               }
             } else {
-              fs5.closeSync(fd);
+              fs7.closeSync(fd);
             }
           }
           return ret2;
         };
       }
-      function patchLutimes(fs5) {
-        if (constants.hasOwnProperty("O_SYMLINK") && fs5.futimes) {
-          fs5.lutimes = function(path3, at, mt, cb) {
-            fs5.open(path3, constants.O_SYMLINK, function(er, fd) {
+      function patchLutimes(fs7) {
+        if (constants.hasOwnProperty("O_SYMLINK") && fs7.futimes) {
+          fs7.lutimes = function(path5, at, mt, cb) {
+            fs7.open(path5, constants.O_SYMLINK, function(er, fd) {
               if (er) {
                 if (cb) cb(er);
                 return;
               }
-              fs5.futimes(fd, at, mt, function(er2) {
-                fs5.close(fd, function(er22) {
+              fs7.futimes(fd, at, mt, function(er2) {
+                fs7.close(fd, function(er22) {
                   if (cb) cb(er2 || er22);
                 });
               });
             });
           };
-          fs5.lutimesSync = function(path3, at, mt) {
-            var fd = fs5.openSync(path3, constants.O_SYMLINK);
+          fs7.lutimesSync = function(path5, at, mt) {
+            var fd = fs7.openSync(path5, constants.O_SYMLINK);
             var ret2;
             var threw = true;
             try {
-              ret2 = fs5.futimesSync(fd, at, mt);
+              ret2 = fs7.futimesSync(fd, at, mt);
               threw = false;
             } finally {
               if (threw) {
                 try {
-                  fs5.closeSync(fd);
+                  fs7.closeSync(fd);
                 } catch (er) {
                 }
               } else {
-                fs5.closeSync(fd);
+                fs7.closeSync(fd);
               }
             }
             return ret2;
           };
-        } else if (fs5.futimes) {
-          fs5.lutimes = function(_a4, _b, _c, cb) {
+        } else if (fs7.futimes) {
+          fs7.lutimes = function(_a4, _b, _c, cb) {
             if (cb) process.nextTick(cb);
           };
-          fs5.lutimesSync = function() {
+          fs7.lutimesSync = function() {
           };
         }
       }
       function chmodFix(orig) {
         if (!orig) return orig;
         return function(target, mode, cb) {
-          return orig.call(fs4, target, mode, function(er) {
+          return orig.call(fs6, target, mode, function(er) {
             if (chownErOk(er)) er = null;
             if (cb) cb.apply(this, arguments);
           });
@@ -66717,7 +66717,7 @@ var require_polyfills = __commonJS({
         if (!orig) return orig;
         return function(target, mode) {
           try {
-            return orig.call(fs4, target, mode);
+            return orig.call(fs6, target, mode);
           } catch (er) {
             if (!chownErOk(er)) throw er;
           }
@@ -66726,7 +66726,7 @@ var require_polyfills = __commonJS({
       function chownFix(orig) {
         if (!orig) return orig;
         return function(target, uid, gid, cb) {
-          return orig.call(fs4, target, uid, gid, function(er) {
+          return orig.call(fs6, target, uid, gid, function(er) {
             if (chownErOk(er)) er = null;
             if (cb) cb.apply(this, arguments);
           });
@@ -66736,7 +66736,7 @@ var require_polyfills = __commonJS({
         if (!orig) return orig;
         return function(target, uid, gid) {
           try {
-            return orig.call(fs4, target, uid, gid);
+            return orig.call(fs6, target, uid, gid);
           } catch (er) {
             if (!chownErOk(er)) throw er;
           }
@@ -66756,13 +66756,13 @@ var require_polyfills = __commonJS({
             }
             if (cb) cb.apply(this, arguments);
           }
-          return options ? orig.call(fs4, target, options, callback) : orig.call(fs4, target, callback);
+          return options ? orig.call(fs6, target, options, callback) : orig.call(fs6, target, callback);
         };
       }
       function statFixSync(orig) {
         if (!orig) return orig;
         return function(target, options) {
-          var stats = options ? orig.call(fs4, target, options) : orig.call(fs4, target);
+          var stats = options ? orig.call(fs6, target, options) : orig.call(fs6, target);
           if (stats) {
             if (stats.uid < 0) stats.uid += 4294967296;
             if (stats.gid < 0) stats.gid += 4294967296;
@@ -66791,16 +66791,16 @@ var require_legacy_streams = __commonJS({
   "node_modules/graceful-fs/legacy-streams.js"(exports2, module2) {
     var Stream4 = __require("stream").Stream;
     module2.exports = legacy;
-    function legacy(fs4) {
+    function legacy(fs6) {
       return {
         ReadStream,
         WriteStream
       };
-      function ReadStream(path3, options) {
-        if (!(this instanceof ReadStream)) return new ReadStream(path3, options);
+      function ReadStream(path5, options) {
+        if (!(this instanceof ReadStream)) return new ReadStream(path5, options);
         Stream4.call(this);
         var self2 = this;
-        this.path = path3;
+        this.path = path5;
         this.fd = null;
         this.readable = true;
         this.paused = false;
@@ -66834,7 +66834,7 @@ var require_legacy_streams = __commonJS({
           });
           return;
         }
-        fs4.open(this.path, this.flags, this.mode, function(err, fd) {
+        fs6.open(this.path, this.flags, this.mode, function(err, fd) {
           if (err) {
             self2.emit("error", err);
             self2.readable = false;
@@ -66845,10 +66845,10 @@ var require_legacy_streams = __commonJS({
           self2._read();
         });
       }
-      function WriteStream(path3, options) {
-        if (!(this instanceof WriteStream)) return new WriteStream(path3, options);
+      function WriteStream(path5, options) {
+        if (!(this instanceof WriteStream)) return new WriteStream(path5, options);
         Stream4.call(this);
-        this.path = path3;
+        this.path = path5;
         this.fd = null;
         this.writable = true;
         this.flags = "w";
@@ -66873,7 +66873,7 @@ var require_legacy_streams = __commonJS({
         this.busy = false;
         this._queue = [];
         if (this.fd === null) {
-          this._open = fs4.open;
+          this._open = fs6.open;
           this._queue.push([this._open, this.path, this.flags, this.mode, void 0]);
           this.flush();
         }
@@ -66908,7 +66908,7 @@ var require_clone = __commonJS({
 // node_modules/graceful-fs/graceful-fs.js
 var require_graceful_fs = __commonJS({
   "node_modules/graceful-fs/graceful-fs.js"(exports2, module2) {
-    var fs4 = __require("fs");
+    var fs6 = __require("fs");
     var polyfills = require_polyfills();
     var legacy = require_legacy_streams();
     var clone3 = require_clone();
@@ -66940,12 +66940,12 @@ var require_graceful_fs = __commonJS({
         m2 = "GFS4: " + m2.split(/\n/).join("\nGFS4: ");
         console.error(m2);
       };
-    if (!fs4[gracefulQueue]) {
+    if (!fs6[gracefulQueue]) {
       queue = global[gracefulQueue] || [];
-      publishQueue(fs4, queue);
-      fs4.close = (function(fs$close) {
+      publishQueue(fs6, queue);
+      fs6.close = (function(fs$close) {
         function close(fd, cb) {
-          return fs$close.call(fs4, fd, function(err) {
+          return fs$close.call(fs6, fd, function(err) {
             if (!err) {
               resetQueue();
             }
@@ -66957,48 +66957,48 @@ var require_graceful_fs = __commonJS({
           value: fs$close
         });
         return close;
-      })(fs4.close);
-      fs4.closeSync = (function(fs$closeSync) {
+      })(fs6.close);
+      fs6.closeSync = (function(fs$closeSync) {
         function closeSync(fd) {
-          fs$closeSync.apply(fs4, arguments);
+          fs$closeSync.apply(fs6, arguments);
           resetQueue();
         }
         Object.defineProperty(closeSync, previousSymbol, {
           value: fs$closeSync
         });
         return closeSync;
-      })(fs4.closeSync);
+      })(fs6.closeSync);
       if (/\bgfs4\b/i.test(process.env.NODE_DEBUG || "")) {
         process.on("exit", function() {
-          debug(fs4[gracefulQueue]);
-          __require("assert").equal(fs4[gracefulQueue].length, 0);
+          debug(fs6[gracefulQueue]);
+          __require("assert").equal(fs6[gracefulQueue].length, 0);
         });
       }
     }
     var queue;
     if (!global[gracefulQueue]) {
-      publishQueue(global, fs4[gracefulQueue]);
+      publishQueue(global, fs6[gracefulQueue]);
     }
-    module2.exports = patch(clone3(fs4));
-    if (process.env.TEST_GRACEFUL_FS_GLOBAL_PATCH && !fs4.__patched) {
-      module2.exports = patch(fs4);
-      fs4.__patched = true;
+    module2.exports = patch(clone3(fs6));
+    if (process.env.TEST_GRACEFUL_FS_GLOBAL_PATCH && !fs6.__patched) {
+      module2.exports = patch(fs6);
+      fs6.__patched = true;
     }
-    function patch(fs5) {
-      polyfills(fs5);
-      fs5.gracefulify = patch;
-      fs5.createReadStream = createReadStream2;
-      fs5.createWriteStream = createWriteStream2;
-      var fs$readFile = fs5.readFile;
-      fs5.readFile = readFile;
-      function readFile(path3, options, cb) {
+    function patch(fs7) {
+      polyfills(fs7);
+      fs7.gracefulify = patch;
+      fs7.createReadStream = createReadStream2;
+      fs7.createWriteStream = createWriteStream2;
+      var fs$readFile = fs7.readFile;
+      fs7.readFile = readFile;
+      function readFile(path5, options, cb) {
         if (typeof options === "function")
           cb = options, options = null;
-        return go$readFile(path3, options, cb);
-        function go$readFile(path4, options2, cb2, startTime) {
-          return fs$readFile(path4, options2, function(err) {
+        return go$readFile(path5, options, cb);
+        function go$readFile(path6, options2, cb2, startTime) {
+          return fs$readFile(path6, options2, function(err) {
             if (err && (err.code === "EMFILE" || err.code === "ENFILE"))
-              enqueue([go$readFile, [path4, options2, cb2], err, startTime || Date.now(), Date.now()]);
+              enqueue([go$readFile, [path6, options2, cb2], err, startTime || Date.now(), Date.now()]);
             else {
               if (typeof cb2 === "function")
                 cb2.apply(this, arguments);
@@ -67006,16 +67006,16 @@ var require_graceful_fs = __commonJS({
           });
         }
       }
-      var fs$writeFile = fs5.writeFile;
-      fs5.writeFile = writeFile2;
-      function writeFile2(path3, data, options, cb) {
+      var fs$writeFile = fs7.writeFile;
+      fs7.writeFile = writeFile2;
+      function writeFile2(path5, data, options, cb) {
         if (typeof options === "function")
           cb = options, options = null;
-        return go$writeFile(path3, data, options, cb);
-        function go$writeFile(path4, data2, options2, cb2, startTime) {
-          return fs$writeFile(path4, data2, options2, function(err) {
+        return go$writeFile(path5, data, options, cb);
+        function go$writeFile(path6, data2, options2, cb2, startTime) {
+          return fs$writeFile(path6, data2, options2, function(err) {
             if (err && (err.code === "EMFILE" || err.code === "ENFILE"))
-              enqueue([go$writeFile, [path4, data2, options2, cb2], err, startTime || Date.now(), Date.now()]);
+              enqueue([go$writeFile, [path6, data2, options2, cb2], err, startTime || Date.now(), Date.now()]);
             else {
               if (typeof cb2 === "function")
                 cb2.apply(this, arguments);
@@ -67023,17 +67023,17 @@ var require_graceful_fs = __commonJS({
           });
         }
       }
-      var fs$appendFile = fs5.appendFile;
+      var fs$appendFile = fs7.appendFile;
       if (fs$appendFile)
-        fs5.appendFile = appendFile;
-      function appendFile(path3, data, options, cb) {
+        fs7.appendFile = appendFile;
+      function appendFile(path5, data, options, cb) {
         if (typeof options === "function")
           cb = options, options = null;
-        return go$appendFile(path3, data, options, cb);
-        function go$appendFile(path4, data2, options2, cb2, startTime) {
-          return fs$appendFile(path4, data2, options2, function(err) {
+        return go$appendFile(path5, data, options, cb);
+        function go$appendFile(path6, data2, options2, cb2, startTime) {
+          return fs$appendFile(path6, data2, options2, function(err) {
             if (err && (err.code === "EMFILE" || err.code === "ENFILE"))
-              enqueue([go$appendFile, [path4, data2, options2, cb2], err, startTime || Date.now(), Date.now()]);
+              enqueue([go$appendFile, [path6, data2, options2, cb2], err, startTime || Date.now(), Date.now()]);
             else {
               if (typeof cb2 === "function")
                 cb2.apply(this, arguments);
@@ -67041,9 +67041,9 @@ var require_graceful_fs = __commonJS({
           });
         }
       }
-      var fs$copyFile = fs5.copyFile;
+      var fs$copyFile = fs7.copyFile;
       if (fs$copyFile)
-        fs5.copyFile = copyFile;
+        fs7.copyFile = copyFile;
       function copyFile(src, dest, flags, cb) {
         if (typeof flags === "function") {
           cb = flags;
@@ -67061,34 +67061,34 @@ var require_graceful_fs = __commonJS({
           });
         }
       }
-      var fs$readdir = fs5.readdir;
-      fs5.readdir = readdir;
+      var fs$readdir = fs7.readdir;
+      fs7.readdir = readdir;
       var noReaddirOptionVersions = /^v[0-5]\./;
-      function readdir(path3, options, cb) {
+      function readdir(path5, options, cb) {
         if (typeof options === "function")
           cb = options, options = null;
-        var go$readdir = noReaddirOptionVersions.test(process.version) ? function go$readdir2(path4, options2, cb2, startTime) {
-          return fs$readdir(path4, fs$readdirCallback(
-            path4,
+        var go$readdir = noReaddirOptionVersions.test(process.version) ? function go$readdir2(path6, options2, cb2, startTime) {
+          return fs$readdir(path6, fs$readdirCallback(
+            path6,
             options2,
             cb2,
             startTime
           ));
-        } : function go$readdir2(path4, options2, cb2, startTime) {
-          return fs$readdir(path4, options2, fs$readdirCallback(
-            path4,
+        } : function go$readdir2(path6, options2, cb2, startTime) {
+          return fs$readdir(path6, options2, fs$readdirCallback(
+            path6,
             options2,
             cb2,
             startTime
           ));
         };
-        return go$readdir(path3, options, cb);
-        function fs$readdirCallback(path4, options2, cb2, startTime) {
+        return go$readdir(path5, options, cb);
+        function fs$readdirCallback(path6, options2, cb2, startTime) {
           return function(err, files) {
             if (err && (err.code === "EMFILE" || err.code === "ENFILE"))
               enqueue([
                 go$readdir,
-                [path4, options2, cb2],
+                [path6, options2, cb2],
                 err,
                 startTime || Date.now(),
                 Date.now()
@@ -67103,21 +67103,21 @@ var require_graceful_fs = __commonJS({
         }
       }
       if (process.version.substr(0, 4) === "v0.8") {
-        var legStreams = legacy(fs5);
+        var legStreams = legacy(fs7);
         ReadStream = legStreams.ReadStream;
         WriteStream = legStreams.WriteStream;
       }
-      var fs$ReadStream = fs5.ReadStream;
+      var fs$ReadStream = fs7.ReadStream;
       if (fs$ReadStream) {
         ReadStream.prototype = Object.create(fs$ReadStream.prototype);
         ReadStream.prototype.open = ReadStream$open;
       }
-      var fs$WriteStream = fs5.WriteStream;
+      var fs$WriteStream = fs7.WriteStream;
       if (fs$WriteStream) {
         WriteStream.prototype = Object.create(fs$WriteStream.prototype);
         WriteStream.prototype.open = WriteStream$open;
       }
-      Object.defineProperty(fs5, "ReadStream", {
+      Object.defineProperty(fs7, "ReadStream", {
         get: function() {
           return ReadStream;
         },
@@ -67127,7 +67127,7 @@ var require_graceful_fs = __commonJS({
         enumerable: true,
         configurable: true
       });
-      Object.defineProperty(fs5, "WriteStream", {
+      Object.defineProperty(fs7, "WriteStream", {
         get: function() {
           return WriteStream;
         },
@@ -67138,7 +67138,7 @@ var require_graceful_fs = __commonJS({
         configurable: true
       });
       var FileReadStream = ReadStream;
-      Object.defineProperty(fs5, "FileReadStream", {
+      Object.defineProperty(fs7, "FileReadStream", {
         get: function() {
           return FileReadStream;
         },
@@ -67149,7 +67149,7 @@ var require_graceful_fs = __commonJS({
         configurable: true
       });
       var FileWriteStream = WriteStream;
-      Object.defineProperty(fs5, "FileWriteStream", {
+      Object.defineProperty(fs7, "FileWriteStream", {
         get: function() {
           return FileWriteStream;
         },
@@ -67159,7 +67159,7 @@ var require_graceful_fs = __commonJS({
         enumerable: true,
         configurable: true
       });
-      function ReadStream(path3, options) {
+      function ReadStream(path5, options) {
         if (this instanceof ReadStream)
           return fs$ReadStream.apply(this, arguments), this;
         else
@@ -67179,7 +67179,7 @@ var require_graceful_fs = __commonJS({
           }
         });
       }
-      function WriteStream(path3, options) {
+      function WriteStream(path5, options) {
         if (this instanceof WriteStream)
           return fs$WriteStream.apply(this, arguments), this;
         else
@@ -67197,22 +67197,22 @@ var require_graceful_fs = __commonJS({
           }
         });
       }
-      function createReadStream2(path3, options) {
-        return new fs5.ReadStream(path3, options);
+      function createReadStream2(path5, options) {
+        return new fs7.ReadStream(path5, options);
       }
-      function createWriteStream2(path3, options) {
-        return new fs5.WriteStream(path3, options);
+      function createWriteStream2(path5, options) {
+        return new fs7.WriteStream(path5, options);
       }
-      var fs$open = fs5.open;
-      fs5.open = open3;
-      function open3(path3, flags, mode, cb) {
+      var fs$open = fs7.open;
+      fs7.open = open3;
+      function open3(path5, flags, mode, cb) {
         if (typeof mode === "function")
           cb = mode, mode = null;
-        return go$open(path3, flags, mode, cb);
-        function go$open(path4, flags2, mode2, cb2, startTime) {
-          return fs$open(path4, flags2, mode2, function(err, fd) {
+        return go$open(path5, flags, mode, cb);
+        function go$open(path6, flags2, mode2, cb2, startTime) {
+          return fs$open(path6, flags2, mode2, function(err, fd) {
             if (err && (err.code === "EMFILE" || err.code === "ENFILE"))
-              enqueue([go$open, [path4, flags2, mode2, cb2], err, startTime || Date.now(), Date.now()]);
+              enqueue([go$open, [path6, flags2, mode2, cb2], err, startTime || Date.now(), Date.now()]);
             else {
               if (typeof cb2 === "function")
                 cb2.apply(this, arguments);
@@ -67220,20 +67220,20 @@ var require_graceful_fs = __commonJS({
           });
         }
       }
-      return fs5;
+      return fs7;
     }
     function enqueue(elem) {
       debug("ENQUEUE", elem[0].name, elem[1]);
-      fs4[gracefulQueue].push(elem);
+      fs6[gracefulQueue].push(elem);
       retry2();
     }
     var retryTimer;
     function resetQueue() {
       var now = Date.now();
-      for (var i2 = 0; i2 < fs4[gracefulQueue].length; ++i2) {
-        if (fs4[gracefulQueue][i2].length > 2) {
-          fs4[gracefulQueue][i2][3] = now;
-          fs4[gracefulQueue][i2][4] = now;
+      for (var i2 = 0; i2 < fs6[gracefulQueue].length; ++i2) {
+        if (fs6[gracefulQueue][i2].length > 2) {
+          fs6[gracefulQueue][i2][3] = now;
+          fs6[gracefulQueue][i2][4] = now;
         }
       }
       retry2();
@@ -67241,9 +67241,9 @@ var require_graceful_fs = __commonJS({
     function retry2() {
       clearTimeout(retryTimer);
       retryTimer = void 0;
-      if (fs4[gracefulQueue].length === 0)
+      if (fs6[gracefulQueue].length === 0)
         return;
-      var elem = fs4[gracefulQueue].shift();
+      var elem = fs6[gracefulQueue].shift();
       var fn = elem[0];
       var args = elem[1];
       var err = elem[2];
@@ -67265,7 +67265,7 @@ var require_graceful_fs = __commonJS({
           debug("RETRY", fn.name, args);
           fn.apply(null, args.concat([startTime]));
         } else {
-          fs4[gracefulQueue].push(elem);
+          fs6[gracefulQueue].push(elem);
         }
       }
       if (retryTimer === void 0) {
@@ -69136,22 +69136,22 @@ var require_lazystream = __commonJS({
 // node_modules/normalize-path/index.js
 var require_normalize_path = __commonJS({
   "node_modules/normalize-path/index.js"(exports2, module2) {
-    module2.exports = function(path3, stripTrailing) {
-      if (typeof path3 !== "string") {
+    module2.exports = function(path5, stripTrailing) {
+      if (typeof path5 !== "string") {
         throw new TypeError("expected path to be a string");
       }
-      if (path3 === "\\" || path3 === "/") return "/";
-      var len = path3.length;
-      if (len <= 1) return path3;
+      if (path5 === "\\" || path5 === "/") return "/";
+      var len = path5.length;
+      if (len <= 1) return path5;
       var prefix = "";
-      if (len > 4 && path3[3] === "\\") {
-        var ch = path3[2];
-        if ((ch === "?" || ch === ".") && path3.slice(0, 2) === "\\\\") {
-          path3 = path3.slice(2);
+      if (len > 4 && path5[3] === "\\") {
+        var ch = path5[2];
+        if ((ch === "?" || ch === ".") && path5.slice(0, 2) === "\\\\") {
+          path5 = path5.slice(2);
           prefix = "//";
         }
       }
-      var segs = path3.split(/[/\\]+/);
+      var segs = path5.split(/[/\\]+/);
       if (stripTrailing !== false && segs[segs.length - 1] === "") {
         segs.pop();
       }
@@ -72076,7 +72076,7 @@ var require_old = __commonJS({
   "node_modules/fs.realpath/old.js"(exports2) {
     var pathModule = __require("path");
     var isWindows = process.platform === "win32";
-    var fs4 = __require("fs");
+    var fs6 = __require("fs");
     var DEBUG = process.env.NODE_DEBUG && /fs/.test(process.env.NODE_DEBUG);
     function rethrow() {
       var callback;
@@ -72141,7 +72141,7 @@ var require_old = __commonJS({
         base = m2[0];
         previous = "";
         if (isWindows && !knownHard[base]) {
-          fs4.lstatSync(base);
+          fs6.lstatSync(base);
           knownHard[base] = true;
         }
       }
@@ -72159,7 +72159,7 @@ var require_old = __commonJS({
         if (cache && Object.prototype.hasOwnProperty.call(cache, base)) {
           resolvedLink = cache[base];
         } else {
-          var stat3 = fs4.lstatSync(base);
+          var stat3 = fs6.lstatSync(base);
           if (!stat3.isSymbolicLink()) {
             knownHard[base] = true;
             if (cache) cache[base] = base;
@@ -72173,8 +72173,8 @@ var require_old = __commonJS({
             }
           }
           if (linkTarget === null) {
-            fs4.statSync(base);
-            linkTarget = fs4.readlinkSync(base);
+            fs6.statSync(base);
+            linkTarget = fs6.readlinkSync(base);
           }
           resolvedLink = pathModule.resolve(previous, linkTarget);
           if (cache) cache[base] = resolvedLink;
@@ -72208,7 +72208,7 @@ var require_old = __commonJS({
         base = m2[0];
         previous = "";
         if (isWindows && !knownHard[base]) {
-          fs4.lstat(base, function(err) {
+          fs6.lstat(base, function(err) {
             if (err) return cb(err);
             knownHard[base] = true;
             LOOP();
@@ -72234,7 +72234,7 @@ var require_old = __commonJS({
         if (cache && Object.prototype.hasOwnProperty.call(cache, base)) {
           return gotResolvedLink(cache[base]);
         }
-        return fs4.lstat(base, gotStat);
+        return fs6.lstat(base, gotStat);
       }
       function gotStat(err, stat3) {
         if (err) return cb(err);
@@ -72249,9 +72249,9 @@ var require_old = __commonJS({
             return gotTarget(null, seenLinks[id], base);
           }
         }
-        fs4.stat(base, function(err2) {
+        fs6.stat(base, function(err2) {
           if (err2) return cb(err2);
-          fs4.readlink(base, function(err3, target) {
+          fs6.readlink(base, function(err3, target) {
             if (!isWindows) seenLinks[id] = target;
             gotTarget(err3, target);
           });
@@ -72280,9 +72280,9 @@ var require_fs = __commonJS({
     realpath.realpathSync = realpathSync;
     realpath.monkeypatch = monkeypatch;
     realpath.unmonkeypatch = unmonkeypatch;
-    var fs4 = __require("fs");
-    var origRealpath = fs4.realpath;
-    var origRealpathSync = fs4.realpathSync;
+    var fs6 = __require("fs");
+    var origRealpath = fs6.realpath;
+    var origRealpathSync = fs6.realpathSync;
     var version3 = process.version;
     var ok = /^v[0-5]\./.test(version3);
     var old = require_old();
@@ -72320,12 +72320,12 @@ var require_fs = __commonJS({
       }
     }
     function monkeypatch() {
-      fs4.realpath = realpath;
-      fs4.realpathSync = realpathSync;
+      fs6.realpath = realpath;
+      fs6.realpathSync = realpathSync;
     }
     function unmonkeypatch() {
-      fs4.realpath = origRealpath;
-      fs4.realpathSync = origRealpathSync;
+      fs6.realpath = origRealpath;
+      fs6.realpathSync = origRealpathSync;
     }
   }
 });
@@ -72775,7 +72775,7 @@ var require_minimatch2 = __commonJS({
   "node_modules/minimatch/minimatch.js"(exports2, module2) {
     module2.exports = minimatch;
     minimatch.Minimatch = Minimatch;
-    var path3 = (function() {
+    var path5 = (function() {
       try {
         return __require("path");
       } catch (e2) {
@@ -72783,7 +72783,7 @@ var require_minimatch2 = __commonJS({
     })() || {
       sep: "/"
     };
-    minimatch.sep = path3.sep;
+    minimatch.sep = path5.sep;
     var GLOBSTAR = minimatch.GLOBSTAR = Minimatch.GLOBSTAR = {};
     var expand = require_brace_expansion2();
     var plTypes = {
@@ -72872,8 +72872,8 @@ var require_minimatch2 = __commonJS({
       assertValidPattern(pattern);
       if (!options) options = {};
       pattern = pattern.trim();
-      if (!options.allowWindowsEscape && path3.sep !== "/") {
-        pattern = pattern.split(path3.sep).join("/");
+      if (!options.allowWindowsEscape && path5.sep !== "/") {
+        pattern = pattern.split(path5.sep).join("/");
       }
       this.options = options;
       this.maxGlobstarRecursion = options.maxGlobstarRecursion !== void 0 ? options.maxGlobstarRecursion : 200;
@@ -73244,8 +73244,8 @@ var require_minimatch2 = __commonJS({
       if (this.empty) return f3 === "";
       if (f3 === "/" && partial2) return true;
       var options = this.options;
-      if (path3.sep !== "/") {
-        f3 = f3.split(path3.sep).join("/");
+      if (path5.sep !== "/") {
+        f3 = f3.split(path5.sep).join("/");
       }
       f3 = f3.split(slashSplit);
       this.debug(this.pattern, "split", f3);
@@ -73446,12 +73446,12 @@ var require_minimatch2 = __commonJS({
 var require_path_is_absolute = __commonJS({
   "node_modules/path-is-absolute/index.js"(exports2, module2) {
     "use strict";
-    function posix(path3) {
-      return path3.charAt(0) === "/";
+    function posix(path5) {
+      return path5.charAt(0) === "/";
     }
-    function win32(path3) {
+    function win32(path5) {
       var splitDeviceRe = /^([a-zA-Z]:|[\\\/]{2}[^\\\/]+[\\\/]+[^\\\/]+)?([\\\/])?([\s\S]*?)$/;
-      var result = splitDeviceRe.exec(path3);
+      var result = splitDeviceRe.exec(path5);
       var device = result[1] || "";
       var isUnc = Boolean(device && device.charAt(1) !== ":");
       return Boolean(result[2] || isUnc);
@@ -73475,8 +73475,8 @@ var require_common4 = __commonJS({
     function ownProp(obj2, field) {
       return Object.prototype.hasOwnProperty.call(obj2, field);
     }
-    var fs4 = __require("fs");
-    var path3 = __require("path");
+    var fs6 = __require("fs");
+    var path5 = __require("path");
     var minimatch = require_minimatch2();
     var isAbsolute = require_path_is_absolute();
     var Minimatch = minimatch.Minimatch;
@@ -73530,7 +73530,7 @@ var require_common4 = __commonJS({
       self2.stat = !!options.stat;
       self2.noprocess = !!options.noprocess;
       self2.absolute = !!options.absolute;
-      self2.fs = options.fs || fs4;
+      self2.fs = options.fs || fs6;
       self2.maxLength = options.maxLength || Infinity;
       self2.cache = options.cache || /* @__PURE__ */ Object.create(null);
       self2.statCache = options.statCache || /* @__PURE__ */ Object.create(null);
@@ -73541,11 +73541,11 @@ var require_common4 = __commonJS({
       if (!ownProp(options, "cwd"))
         self2.cwd = cwd;
       else {
-        self2.cwd = path3.resolve(options.cwd);
+        self2.cwd = path5.resolve(options.cwd);
         self2.changedCwd = self2.cwd !== cwd;
       }
-      self2.root = options.root || path3.resolve(self2.cwd, "/");
-      self2.root = path3.resolve(self2.root);
+      self2.root = options.root || path5.resolve(self2.cwd, "/");
+      self2.root = path5.resolve(self2.root);
       if (process.platform === "win32")
         self2.root = self2.root.replace(/\\/g, "/");
       self2.cwdAbs = isAbsolute(self2.cwd) ? self2.cwd : makeAbs(self2, self2.cwd);
@@ -73627,30 +73627,30 @@ var require_common4 = __commonJS({
     function makeAbs(self2, f3) {
       var abs = f3;
       if (f3.charAt(0) === "/") {
-        abs = path3.join(self2.root, f3);
+        abs = path5.join(self2.root, f3);
       } else if (isAbsolute(f3) || f3 === "") {
         abs = f3;
       } else if (self2.changedCwd) {
-        abs = path3.resolve(self2.cwd, f3);
+        abs = path5.resolve(self2.cwd, f3);
       } else {
-        abs = path3.resolve(f3);
+        abs = path5.resolve(f3);
       }
       if (process.platform === "win32")
         abs = abs.replace(/\\/g, "/");
       return abs;
     }
-    function isIgnored(self2, path4) {
+    function isIgnored(self2, path6) {
       if (!self2.ignore.length)
         return false;
       return self2.ignore.some(function(item) {
-        return item.matcher.match(path4) || !!(item.gmatcher && item.gmatcher.match(path4));
+        return item.matcher.match(path6) || !!(item.gmatcher && item.gmatcher.match(path6));
       });
     }
-    function childrenIgnored(self2, path4) {
+    function childrenIgnored(self2, path6) {
       if (!self2.ignore.length)
         return false;
       return self2.ignore.some(function(item) {
-        return !!(item.gmatcher && item.gmatcher.match(path4));
+        return !!(item.gmatcher && item.gmatcher.match(path6));
       });
     }
   }
@@ -73666,7 +73666,7 @@ var require_sync = __commonJS({
     var Minimatch = minimatch.Minimatch;
     var Glob = require_glob().Glob;
     var util2 = __require("util");
-    var path3 = __require("path");
+    var path5 = __require("path");
     var assert2 = __require("assert");
     var isAbsolute = require_path_is_absolute();
     var common = require_common4();
@@ -73795,7 +73795,7 @@ var require_sync = __commonJS({
               e2 = prefix + e2;
           }
           if (e2.charAt(0) === "/" && !this.nomount) {
-            e2 = path3.join(this.root, e2);
+            e2 = path5.join(this.root, e2);
           }
           this._emitMatch(index, e2);
         }
@@ -73946,9 +73946,9 @@ var require_sync = __commonJS({
       if (prefix && isAbsolute(prefix) && !this.nomount) {
         var trail = /[\/\\]$/.test(prefix);
         if (prefix.charAt(0) === "/") {
-          prefix = path3.join(this.root, prefix);
+          prefix = path5.join(this.root, prefix);
         } else {
-          prefix = path3.resolve(this.root, prefix);
+          prefix = path5.resolve(this.root, prefix);
           if (trail)
             prefix += "/";
         }
@@ -74140,7 +74140,7 @@ var require_glob = __commonJS({
     var Minimatch = minimatch.Minimatch;
     var inherits2 = require_inherits();
     var EE = __require("events").EventEmitter;
-    var path3 = __require("path");
+    var path5 = __require("path");
     var assert2 = __require("assert");
     var isAbsolute = require_path_is_absolute();
     var globSync = require_sync();
@@ -74422,7 +74422,7 @@ var require_glob = __commonJS({
               e2 = prefix + e2;
           }
           if (e2.charAt(0) === "/" && !this.nomount) {
-            e2 = path3.join(this.root, e2);
+            e2 = path5.join(this.root, e2);
           }
           this._emitMatch(index, e2);
         }
@@ -74611,9 +74611,9 @@ var require_glob = __commonJS({
       if (prefix && isAbsolute(prefix) && !this.nomount) {
         var trail = /[\/\\]$/.test(prefix);
         if (prefix.charAt(0) === "/") {
-          prefix = path3.join(this.root, prefix);
+          prefix = path5.join(this.root, prefix);
         } else {
-          prefix = path3.resolve(this.root, prefix);
+          prefix = path5.resolve(this.root, prefix);
           if (trail)
             prefix += "/";
         }
@@ -74690,8 +74690,8 @@ var require_glob = __commonJS({
 // node_modules/archiver-utils/file.js
 var require_file = __commonJS({
   "node_modules/archiver-utils/file.js"(exports2, module2) {
-    var fs4 = require_graceful_fs();
-    var path3 = __require("path");
+    var fs6 = require_graceful_fs();
+    var path5 = __require("path");
     var flatten = require_lodash10();
     var difference = require_lodash11();
     var union2 = require_lodash12();
@@ -74716,8 +74716,8 @@ var require_file = __commonJS({
       return result;
     };
     file2.exists = function() {
-      var filepath = path3.join.apply(path3, arguments);
-      return fs4.existsSync(filepath);
+      var filepath = path5.join.apply(path5, arguments);
+      return fs6.existsSync(filepath);
     };
     file2.expand = function(...args) {
       var options = isPlainObject5(args[0]) ? args.shift() : {};
@@ -74730,12 +74730,12 @@ var require_file = __commonJS({
       });
       if (options.filter) {
         matches = matches.filter(function(filepath) {
-          filepath = path3.join(options.cwd || "", filepath);
+          filepath = path5.join(options.cwd || "", filepath);
           try {
             if (typeof options.filter === "function") {
               return options.filter(filepath);
             } else {
-              return fs4.statSync(filepath)[options.filter]();
+              return fs6.statSync(filepath)[options.filter]();
             }
           } catch (e2) {
             return false;
@@ -74747,7 +74747,7 @@ var require_file = __commonJS({
     file2.expandMapping = function(patterns, destBase, options) {
       options = Object.assign({
         rename: function(destBase2, destPath) {
-          return path3.join(destBase2 || "", destPath);
+          return path5.join(destBase2 || "", destPath);
         }
       }, options);
       var files = [];
@@ -74755,14 +74755,14 @@ var require_file = __commonJS({
       file2.expand(options, patterns).forEach(function(src) {
         var destPath = src;
         if (options.flatten) {
-          destPath = path3.basename(destPath);
+          destPath = path5.basename(destPath);
         }
         if (options.ext) {
           destPath = destPath.replace(/(\.[^\/]*)?$/, options.ext);
         }
         var dest = options.rename(destBase, destPath, options);
         if (options.cwd) {
-          src = path3.join(options.cwd, src);
+          src = path5.join(options.cwd, src);
         }
         dest = dest.replace(pathSeparatorRe, "/");
         src = src.replace(pathSeparatorRe, "/");
@@ -74843,8 +74843,8 @@ var require_file = __commonJS({
 // node_modules/archiver-utils/index.js
 var require_archiver_utils = __commonJS({
   "node_modules/archiver-utils/index.js"(exports2, module2) {
-    var fs4 = require_graceful_fs();
-    var path3 = __require("path");
+    var fs6 = require_graceful_fs();
+    var path5 = __require("path");
     var nutil = __require("util");
     var lazystream = require_lazystream();
     var normalizePath = require_normalize_path();
@@ -74892,7 +74892,7 @@ var require_archiver_utils = __commonJS({
     };
     utils.lazyReadStream = function(filepath) {
       return new lazystream.Readable(function() {
-        return fs4.createReadStream(filepath);
+        return fs6.createReadStream(filepath);
       });
     };
     utils.normalizeInputSource = function(source) {
@@ -74922,7 +74922,7 @@ var require_archiver_utils = __commonJS({
         callback = base;
         base = dirpath;
       }
-      fs4.readdir(dirpath, function(err, list) {
+      fs6.readdir(dirpath, function(err, list) {
         var i2 = 0;
         var file2;
         var filepath;
@@ -74934,11 +74934,11 @@ var require_archiver_utils = __commonJS({
           if (!file2) {
             return callback(null, results);
           }
-          filepath = path3.join(dirpath, file2);
-          fs4.stat(filepath, function(err2, stats) {
+          filepath = path5.join(dirpath, file2);
+          fs6.stat(filepath, function(err2, stats) {
             results.push({
               path: filepath,
-              relative: path3.relative(base, filepath).replace(/\\/g, "/"),
+              relative: path5.relative(base, filepath).replace(/\\/g, "/"),
               stats
             });
             if (stats && stats.isDirectory()) {
@@ -74994,10 +74994,10 @@ var require_error = __commonJS({
 // node_modules/archiver/lib/core.js
 var require_core3 = __commonJS({
   "node_modules/archiver/lib/core.js"(exports2, module2) {
-    var fs4 = __require("fs");
+    var fs6 = __require("fs");
     var glob = require_readdir_glob();
     var async = require_async();
-    var path3 = __require("path");
+    var path5 = __require("path");
     var util2 = require_archiver_utils();
     var inherits2 = __require("util").inherits;
     var ArchiverError = require_error();
@@ -75058,7 +75058,7 @@ var require_core3 = __commonJS({
       data.sourcePath = filepath;
       task.data = data;
       this._entriesCount++;
-      if (data.stats && data.stats instanceof fs4.Stats) {
+      if (data.stats && data.stats instanceof fs6.Stats) {
         task = this._updateQueueTaskWithStats(task, data.stats);
         if (task) {
           if (data.stats.size) {
@@ -75229,7 +75229,7 @@ var require_core3 = __commonJS({
         callback();
         return;
       }
-      fs4.lstat(task.filepath, function(err, stats) {
+      fs6.lstat(task.filepath, function(err, stats) {
         if (this._state.aborted) {
           setImmediate(callback);
           return;
@@ -75272,10 +75272,10 @@ var require_core3 = __commonJS({
         task.data.sourceType = "buffer";
         task.source = Buffer.concat([]);
       } else if (stats.isSymbolicLink() && this._moduleSupports("symlink")) {
-        var linkPath = fs4.readlinkSync(task.filepath);
-        var dirName = path3.dirname(task.filepath);
+        var linkPath = fs6.readlinkSync(task.filepath);
+        var dirName = path5.dirname(task.filepath);
         task.data.type = "symlink";
-        task.data.linkname = path3.relative(dirName, path3.resolve(dirName, linkPath));
+        task.data.linkname = path5.relative(dirName, path5.resolve(dirName, linkPath));
         task.data.sourceType = "buffer";
         task.source = Buffer.concat([]);
       } else {
@@ -76892,8 +76892,8 @@ var require_compress_commons = __commonJS({
 // node_modules/zip-stream/node_modules/archiver-utils/file.js
 var require_file2 = __commonJS({
   "node_modules/zip-stream/node_modules/archiver-utils/file.js"(exports2, module2) {
-    var fs4 = require_graceful_fs();
-    var path3 = __require("path");
+    var fs6 = require_graceful_fs();
+    var path5 = __require("path");
     var flatten = require_lodash10();
     var difference = require_lodash11();
     var union2 = require_lodash12();
@@ -76918,8 +76918,8 @@ var require_file2 = __commonJS({
       return result;
     };
     file2.exists = function() {
-      var filepath = path3.join.apply(path3, arguments);
-      return fs4.existsSync(filepath);
+      var filepath = path5.join.apply(path5, arguments);
+      return fs6.existsSync(filepath);
     };
     file2.expand = function(...args) {
       var options = isPlainObject5(args[0]) ? args.shift() : {};
@@ -76932,12 +76932,12 @@ var require_file2 = __commonJS({
       });
       if (options.filter) {
         matches = matches.filter(function(filepath) {
-          filepath = path3.join(options.cwd || "", filepath);
+          filepath = path5.join(options.cwd || "", filepath);
           try {
             if (typeof options.filter === "function") {
               return options.filter(filepath);
             } else {
-              return fs4.statSync(filepath)[options.filter]();
+              return fs6.statSync(filepath)[options.filter]();
             }
           } catch (e2) {
             return false;
@@ -76949,7 +76949,7 @@ var require_file2 = __commonJS({
     file2.expandMapping = function(patterns, destBase, options) {
       options = Object.assign({
         rename: function(destBase2, destPath) {
-          return path3.join(destBase2 || "", destPath);
+          return path5.join(destBase2 || "", destPath);
         }
       }, options);
       var files = [];
@@ -76957,14 +76957,14 @@ var require_file2 = __commonJS({
       file2.expand(options, patterns).forEach(function(src) {
         var destPath = src;
         if (options.flatten) {
-          destPath = path3.basename(destPath);
+          destPath = path5.basename(destPath);
         }
         if (options.ext) {
           destPath = destPath.replace(/(\.[^\/]*)?$/, options.ext);
         }
         var dest = options.rename(destBase, destPath, options);
         if (options.cwd) {
-          src = path3.join(options.cwd, src);
+          src = path5.join(options.cwd, src);
         }
         dest = dest.replace(pathSeparatorRe, "/");
         src = src.replace(pathSeparatorRe, "/");
@@ -77045,8 +77045,8 @@ var require_file2 = __commonJS({
 // node_modules/zip-stream/node_modules/archiver-utils/index.js
 var require_archiver_utils2 = __commonJS({
   "node_modules/zip-stream/node_modules/archiver-utils/index.js"(exports2, module2) {
-    var fs4 = require_graceful_fs();
-    var path3 = __require("path");
+    var fs6 = require_graceful_fs();
+    var path5 = __require("path");
     var lazystream = require_lazystream();
     var normalizePath = require_normalize_path();
     var defaults = require_lodash9();
@@ -77093,7 +77093,7 @@ var require_archiver_utils2 = __commonJS({
     };
     utils.lazyReadStream = function(filepath) {
       return new lazystream.Readable(function() {
-        return fs4.createReadStream(filepath);
+        return fs6.createReadStream(filepath);
       });
     };
     utils.normalizeInputSource = function(source) {
@@ -77121,7 +77121,7 @@ var require_archiver_utils2 = __commonJS({
         callback = base;
         base = dirpath;
       }
-      fs4.readdir(dirpath, function(err, list) {
+      fs6.readdir(dirpath, function(err, list) {
         var i2 = 0;
         var file2;
         var filepath;
@@ -77133,11 +77133,11 @@ var require_archiver_utils2 = __commonJS({
           if (!file2) {
             return callback(null, results);
           }
-          filepath = path3.join(dirpath, file2);
-          fs4.stat(filepath, function(err2, stats) {
+          filepath = path5.join(dirpath, file2);
+          fs6.stat(filepath, function(err2, stats) {
             results.push({
               path: filepath,
-              relative: path3.relative(base, filepath).replace(/\\/g, "/"),
+              relative: path5.relative(base, filepath).replace(/\\/g, "/"),
               stats
             });
             if (stats && stats.isDirectory()) {
@@ -79380,7 +79380,7 @@ var require_worksheet_writer = __commonJS({
 // node_modules/exceljs/lib/stream/xlsx/workbook-writer.js
 var require_workbook_writer = __commonJS({
   "node_modules/exceljs/lib/stream/xlsx/workbook-writer.js"(exports2, module2) {
-    var fs4 = __require("fs");
+    var fs6 = __require("fs");
     var Archiver = require_archiver();
     var StreamBuf = require_stream_buf();
     var RelType = require_rel_type();
@@ -79416,7 +79416,7 @@ var require_workbook_writer = __commonJS({
         if (options.stream) {
           this.stream = options.stream;
         } else if (options.filename) {
-          this.stream = fs4.createWriteStream(options.filename);
+          this.stream = fs6.createWriteStream(options.filename);
         } else {
           this.stream = new StreamBuf();
         }
@@ -79426,9 +79426,9 @@ var require_workbook_writer = __commonJS({
       get definedNames() {
         return this._definedNames;
       }
-      _openStream(path3) {
+      _openStream(path5) {
         const stream = new StreamBuf({ bufSize: 65536, batch: true });
-        this.zip.append(stream, { name: path3 });
+        this.zip.append(stream, { name: path5 });
         stream.on("finish", () => {
           stream.emit("zipped");
         });
@@ -86230,7 +86230,7 @@ var require_traverse = __commonJS({
       return options == null ? emptyNull : options;
     }
     function walk(root, cb) {
-      var path3 = [];
+      var path5 = [];
       var parents = [];
       var alive = true;
       var options = arguments.length > 2 ? arguments[2] : emptyNull;
@@ -86243,13 +86243,13 @@ var require_traverse = __commonJS({
         var state = {
           node: node2,
           node_,
-          path: [].concat(path3),
+          path: [].concat(path5),
           parent: parents[parents.length - 1],
           parents,
-          key: path3[path3.length - 1],
+          key: path5[path5.length - 1],
           removedKeys: { __proto__: null },
-          isRoot: path3.length === 0,
-          level: path3.length,
+          isRoot: path5.length === 0,
+          level: path5.length,
           circular: null,
           update: function(x2, stopHere) {
             if (!state.isRoot && !wasSpliced(originalKey, splicedSiblings)) {
@@ -86352,7 +86352,7 @@ var require_traverse = __commonJS({
               return;
             }
             var key = shiftedKey(listedKey, splicedChildren);
-            path3[path3.length] = key;
+            path5[path5.length] = key;
             if (modifiers.pre) {
               modifiers.pre.call(state, state.node[key], key);
             }
@@ -86368,7 +86368,7 @@ var require_traverse = __commonJS({
             if (modifiers.post) {
               modifiers.post.call(state, child);
             }
-            path3.pop();
+            path5.pop();
           });
           parents.pop();
         }
@@ -96596,7 +96596,7 @@ var require_get_type = __commonJS({
 var require_link_reader = __commonJS({
   "node_modules/fstream/lib/link-reader.js"(exports2, module2) {
     module2.exports = LinkReader;
-    var fs4 = require_graceful_fs();
+    var fs6 = require_graceful_fs();
     var inherits2 = require_inherits();
     var Reader = require_reader();
     inherits2(LinkReader, Reader);
@@ -96612,7 +96612,7 @@ var require_link_reader = __commonJS({
     }
     LinkReader.prototype._stat = function(currentStat) {
       var self2 = this;
-      fs4.readlink(self2._path, function(er, linkpath) {
+      fs6.readlink(self2._path, function(er, linkpath) {
         if (er) return self2.error(er);
         self2.linkpath = self2.props.linkpath = linkpath;
         self2.emit("linkpath", linkpath);
@@ -96635,9 +96635,9 @@ var require_link_reader = __commonJS({
 var require_dir_reader = __commonJS({
   "node_modules/fstream/lib/dir-reader.js"(exports2, module2) {
     module2.exports = DirReader;
-    var fs4 = require_graceful_fs();
+    var fs6 = require_graceful_fs();
     var inherits2 = require_inherits();
-    var path3 = __require("path");
+    var path5 = __require("path");
     var Reader = require_reader();
     var assert2 = __require("assert").ok;
     inherits2(DirReader, Reader);
@@ -96662,7 +96662,7 @@ var require_dir_reader = __commonJS({
       var self2 = this;
       if (self2._gotEntries) return;
       self2._gotEntries = true;
-      fs4.readdir(self2._path, function(er, entries) {
+      fs6.readdir(self2._path, function(er, entries) {
         if (er) return self2.error(er);
         self2.entries = entries;
         self2.emit("entries", entries);
@@ -96692,20 +96692,20 @@ var require_dir_reader = __commonJS({
         }
         return;
       }
-      var p = path3.resolve(self2._path, self2.entries[self2._index]);
+      var p = path5.resolve(self2._path, self2.entries[self2._index]);
       assert2(p !== self2._path);
       assert2(self2.entries[self2._index]);
       self2._currentEntry = p;
-      fs4[self2.props.follow ? "stat" : "lstat"](p, function(er, stat3) {
+      fs6[self2.props.follow ? "stat" : "lstat"](p, function(er, stat3) {
         if (er) return self2.error(er);
         var who = self2._proxy || self2;
         stat3.path = p;
-        stat3.basename = path3.basename(p);
-        stat3.dirname = path3.dirname(p);
+        stat3.basename = path5.basename(p);
+        stat3.dirname = path5.dirname(p);
         var childProps = self2.getChildProps.call(who, stat3);
         childProps.path = p;
-        childProps.basename = path3.basename(p);
-        childProps.dirname = path3.dirname(p);
+        childProps.basename = path5.basename(p);
+        childProps.dirname = path5.dirname(p);
         var entry = Reader(childProps, stat3);
         self2._currentEntry = entry;
         entry.on("pause", function(who2) {
@@ -96823,7 +96823,7 @@ var require_dir_reader = __commonJS({
 var require_file_reader = __commonJS({
   "node_modules/fstream/lib/file-reader.js"(exports2, module2) {
     module2.exports = FileReader2;
-    var fs4 = require_graceful_fs();
+    var fs6 = require_graceful_fs();
     var inherits2 = require_inherits();
     var Reader = require_reader();
     var EOF = { EOF: true };
@@ -96843,7 +96843,7 @@ var require_file_reader = __commonJS({
     }
     FileReader2.prototype._getStream = function() {
       var self2 = this;
-      var stream = self2._stream = fs4.createReadStream(self2._path, self2.props);
+      var stream = self2._stream = fs6.createReadStream(self2._path, self2.props);
       if (self2.props.blksize) {
         stream.bufferSize = self2.props.blksize;
       }
@@ -96964,7 +96964,7 @@ var require_proxy_reader = __commonJS({
     var Reader = require_reader();
     var getType = require_get_type();
     var inherits2 = require_inherits();
-    var fs4 = require_graceful_fs();
+    var fs6 = require_graceful_fs();
     inherits2(ProxyReader, Reader);
     function ProxyReader(props) {
       var self2 = this;
@@ -96980,7 +96980,7 @@ var require_proxy_reader = __commonJS({
       var self2 = this;
       var props = self2.props;
       var stat3 = props.follow ? "stat" : "lstat";
-      fs4[stat3](props.path, function(er, current) {
+      fs6[stat3](props.path, function(er, current) {
         var type;
         if (er || !current) {
           type = "File";
@@ -97039,10 +97039,10 @@ var require_proxy_reader = __commonJS({
 var require_reader = __commonJS({
   "node_modules/fstream/lib/reader.js"(exports2, module2) {
     module2.exports = Reader;
-    var fs4 = require_graceful_fs();
+    var fs6 = require_graceful_fs();
     var Stream4 = __require("stream").Stream;
     var inherits2 = require_inherits();
-    var path3 = __require("path");
+    var path5 = __require("path");
     var getType = require_get_type();
     var hardLinks = Reader.hardLinks = {};
     var Abstract = require_abstract();
@@ -97107,7 +97107,7 @@ var require_reader = __commonJS({
       self2.depth = props.depth = props.depth || 0;
       self2.parent = props.parent || null;
       self2.root = props.root || props.parent && props.parent.root || self2;
-      self2._path = self2.path = path3.resolve(props.path);
+      self2._path = self2.path = path5.resolve(props.path);
       if (process.platform === "win32") {
         self2.path = self2._path = self2.path.replace(/\?/g, "_");
         if (self2._path.length >= 260) {
@@ -97115,8 +97115,8 @@ var require_reader = __commonJS({
           self2._path = "\\\\?\\" + self2.path.replace(/\//g, "\\");
         }
       }
-      self2.basename = props.basename = path3.basename(self2.path);
-      self2.dirname = props.dirname = path3.dirname(self2.path);
+      self2.basename = props.basename = path5.basename(self2.path);
+      self2.dirname = props.dirname = path5.dirname(self2.path);
       props.parent = props.root = null;
       self2.size = props.size;
       self2.filter = typeof props.filter === "function" ? props.filter : null;
@@ -97131,7 +97131,7 @@ var require_reader = __commonJS({
       var props = self2.props;
       var stat3 = props.follow ? "stat" : "lstat";
       if (currentStat) process.nextTick(statCb.bind(null, null, currentStat));
-      else fs4[stat3](self2._path, statCb);
+      else fs6[stat3](self2._path, statCb);
       function statCb(er, props_) {
         if (er) return self2.error(er);
         Object.keys(props_).forEach(function(k2) {
@@ -97226,8 +97226,8 @@ var require_rimraf = __commonJS({
     module2.exports = rimraf;
     rimraf.sync = rimrafSync;
     var assert2 = __require("assert");
-    var path3 = __require("path");
-    var fs4 = __require("fs");
+    var path5 = __require("path");
+    var fs6 = __require("fs");
     var glob = void 0;
     try {
       glob = require_glob();
@@ -97250,9 +97250,9 @@ var require_rimraf = __commonJS({
         "readdir"
       ];
       methods.forEach(function(m2) {
-        options[m2] = options[m2] || fs4[m2];
+        options[m2] = options[m2] || fs6[m2];
         m2 = m2 + "Sync";
-        options[m2] = options[m2] || fs4[m2];
+        options[m2] = options[m2] || fs6[m2];
       });
       options.maxBusyTries = options.maxBusyTries || 3;
       options.emfileWait = options.emfileWait || 1e3;
@@ -97417,7 +97417,7 @@ var require_rimraf = __commonJS({
           return options.rmdir(p, cb);
         var errState;
         files.forEach(function(f3) {
-          rimraf(path3.join(p, f3), options, function(er2) {
+          rimraf(path5.join(p, f3), options, function(er2) {
             if (errState)
               return;
             if (er2)
@@ -97494,7 +97494,7 @@ var require_rimraf = __commonJS({
       assert2(p);
       assert2(options);
       options.readdirSync(p).forEach(function(f3) {
-        rimrafSync(path3.join(p, f3), options);
+        rimrafSync(path5.join(p, f3), options);
       });
       var retries = isWindows ? 100 : 1;
       var i2 = 0;
@@ -97516,8 +97516,8 @@ var require_rimraf = __commonJS({
 // node_modules/mkdirp/index.js
 var require_mkdirp = __commonJS({
   "node_modules/mkdirp/index.js"(exports2, module2) {
-    var path3 = __require("path");
-    var fs4 = __require("fs");
+    var path5 = __require("path");
+    var fs6 = __require("fs");
     var _0777 = parseInt("0777", 8);
     module2.exports = mkdirP.mkdirp = mkdirP.mkdirP = mkdirP;
     function mkdirP(p, opts, f3, made) {
@@ -97528,7 +97528,7 @@ var require_mkdirp = __commonJS({
         opts = { mode: opts };
       }
       var mode = opts.mode;
-      var xfs = opts.fs || fs4;
+      var xfs = opts.fs || fs6;
       if (mode === void 0) {
         mode = _0777;
       }
@@ -97536,7 +97536,7 @@ var require_mkdirp = __commonJS({
       var cb = f3 || /* istanbul ignore next */
       function() {
       };
-      p = path3.resolve(p);
+      p = path5.resolve(p);
       xfs.mkdir(p, mode, function(er) {
         if (!er) {
           made = made || p;
@@ -97544,8 +97544,8 @@ var require_mkdirp = __commonJS({
         }
         switch (er.code) {
           case "ENOENT":
-            if (path3.dirname(p) === p) return cb(er);
-            mkdirP(path3.dirname(p), opts, function(er2, made2) {
+            if (path5.dirname(p) === p) return cb(er);
+            mkdirP(path5.dirname(p), opts, function(er2, made2) {
               if (er2) cb(er2, made2);
               else mkdirP(p, opts, cb, made2);
             });
@@ -97567,19 +97567,19 @@ var require_mkdirp = __commonJS({
         opts = { mode: opts };
       }
       var mode = opts.mode;
-      var xfs = opts.fs || fs4;
+      var xfs = opts.fs || fs6;
       if (mode === void 0) {
         mode = _0777;
       }
       if (!made) made = null;
-      p = path3.resolve(p);
+      p = path5.resolve(p);
       try {
         xfs.mkdirSync(p, mode);
         made = made || p;
       } catch (err0) {
         switch (err0.code) {
           case "ENOENT":
-            made = sync(path3.dirname(p), opts, made);
+            made = sync(path5.dirname(p), opts, made);
             sync(p, opts, made);
             break;
           // In the case of any other error, just see if there's a dir
@@ -97664,7 +97664,7 @@ var require_dir_writer = __commonJS({
     var Writer = require_writer();
     var inherits2 = require_inherits();
     var mkdir = require_mkdirp();
-    var path3 = __require("path");
+    var path5 = __require("path");
     var collect = require_collect();
     inherits2(DirWriter, Writer);
     function DirWriter(props) {
@@ -97739,7 +97739,7 @@ var require_dir_writer = __commonJS({
       if (entry.parent) {
         pp = pp.substr(entry.parent._path.length + 1);
       }
-      props.path = path3.join(self2.path, path3.join("/", pp));
+      props.path = path5.join(self2.path, path5.join("/", pp));
       props.filter = self2.filter;
       Object.keys(entry.props).forEach(function(k) {
         if (!props.hasOwnProperty(k)) {
@@ -97777,10 +97777,10 @@ var require_dir_writer = __commonJS({
 var require_link_writer = __commonJS({
   "node_modules/fstream/lib/link-writer.js"(exports2, module2) {
     module2.exports = LinkWriter;
-    var fs4 = require_graceful_fs();
+    var fs6 = require_graceful_fs();
     var Writer = require_writer();
     var inherits2 = require_inherits();
-    var path3 = __require("path");
+    var path5 = __require("path");
     var rimraf = require_rimraf();
     inherits2(LinkWriter, Writer);
     function LinkWriter(props) {
@@ -97801,9 +97801,9 @@ var require_link_writer = __commonJS({
       var self2 = this;
       var hard = self2.type === "Link" || process.platform === "win32";
       var link = hard ? "link" : "symlink";
-      var lp = hard ? path3.resolve(self2.dirname, self2.linkpath) : self2.linkpath;
+      var lp = hard ? path5.resolve(self2.dirname, self2.linkpath) : self2.linkpath;
       if (hard) return clobber(self2, lp, link);
-      fs4.readlink(self2._path, function(er, p) {
+      fs6.readlink(self2._path, function(er, p) {
         if (p && p === lp) return finish(self2);
         clobber(self2, lp, link);
       });
@@ -97815,7 +97815,7 @@ var require_link_writer = __commonJS({
       });
     }
     function create(self2, lp, link) {
-      fs4[link](lp, self2._path, function(er) {
+      fs6[link](lp, self2._path, function(er) {
         if (er) {
           if ((er.code === "ENOENT" || er.code === "EACCES" || er.code === "EPERM") && process.platform === "win32") {
             self2.ready = true;
@@ -97848,7 +97848,7 @@ var require_link_writer = __commonJS({
 var require_file_writer = __commonJS({
   "node_modules/fstream/lib/file-writer.js"(exports2, module2) {
     module2.exports = FileWriter;
-    var fs4 = require_graceful_fs();
+    var fs6 = require_graceful_fs();
     var Writer = require_writer();
     var inherits2 = require_inherits();
     var EOF = {};
@@ -97872,7 +97872,7 @@ var require_file_writer = __commonJS({
       if (self2.props.flags) so.flags = self2.props.flags;
       so.mode = Writer.filemode;
       if (self2._old && self2._old.blksize) so.bufferSize = self2._old.blksize;
-      self2._stream = fs4.createWriteStream(self2._path, so);
+      self2._stream = fs6.createWriteStream(self2._path, so);
       self2._stream.on("open", function() {
         self2.ready = true;
         self2._buffer.forEach(function(c) {
@@ -97938,7 +97938,7 @@ var require_proxy_writer = __commonJS({
     var getType = require_get_type();
     var inherits2 = require_inherits();
     var collect = require_collect();
-    var fs4 = __require("fs");
+    var fs6 = __require("fs");
     inherits2(ProxyWriter, Writer);
     function ProxyWriter(props) {
       var self2 = this;
@@ -97953,7 +97953,7 @@ var require_proxy_writer = __commonJS({
       var self2 = this;
       var props = self2.props;
       var stat3 = props.follow ? "stat" : "lstat";
-      fs4[stat3](props.path, function(er, current) {
+      fs6[stat3](props.path, function(er, current) {
         var type;
         if (er || !current) {
           type = "File";
@@ -98021,11 +98021,11 @@ var require_proxy_writer = __commonJS({
 var require_writer = __commonJS({
   "node_modules/fstream/lib/writer.js"(exports2, module2) {
     module2.exports = Writer;
-    var fs4 = require_graceful_fs();
+    var fs6 = require_graceful_fs();
     var inherits2 = require_inherits();
     var rimraf = require_rimraf();
     var mkdir = require_mkdirp();
-    var path3 = __require("path");
+    var path5 = __require("path");
     var umask = process.platform === "win32" ? 0 : process.umask();
     var getType = require_get_type();
     var Abstract = require_abstract();
@@ -98068,7 +98068,7 @@ var require_writer = __commonJS({
       self2.clobber = props.clobber === false ? props.clobber : true;
       self2.parent = props.parent || null;
       self2.root = props.root || props.parent && props.parent.root || self2;
-      self2._path = self2.path = path3.resolve(props.path);
+      self2._path = self2.path = path5.resolve(props.path);
       if (process.platform === "win32") {
         self2.path = self2._path = self2.path.replace(/\?/g, "_");
         if (self2._path.length >= 260) {
@@ -98076,8 +98076,8 @@ var require_writer = __commonJS({
           self2._path = "\\\\?\\" + self2.path.replace(/\//g, "\\");
         }
       }
-      self2.basename = path3.basename(props.path);
-      self2.dirname = path3.dirname(props.path);
+      self2.basename = path5.basename(props.path);
+      self2.dirname = path5.dirname(props.path);
       self2.linkpath = props.linkpath || null;
       props.parent = props.root = null;
       self2.size = props.size;
@@ -98093,7 +98093,7 @@ var require_writer = __commonJS({
     }
     Writer.prototype._create = function() {
       var self2 = this;
-      fs4[self2.props.follow ? "stat" : "lstat"](self2._path, function(er) {
+      fs6[self2.props.follow ? "stat" : "lstat"](self2._path, function(er) {
         if (er) {
           return self2.warn("Cannot create " + self2._path + "\nUnsupported type: " + self2.type, "ENOTSUP");
         }
@@ -98106,7 +98106,7 @@ var require_writer = __commonJS({
       var stat3 = props.follow ? "stat" : "lstat";
       var who = self2._proxy || self2;
       if (current) statCb(null, current);
-      else fs4[stat3](self2._path, statCb);
+      else fs6[stat3](self2._path, statCb);
       function statCb(er, current2) {
         if (self2.filter && !self2.filter.call(who, who, current2)) {
           self2._aborted = true;
@@ -98130,40 +98130,40 @@ var require_writer = __commonJS({
       }
     };
     function create(self2) {
-      mkdir(path3.dirname(self2._path), Writer.dirmode, function(er, made) {
+      mkdir(path5.dirname(self2._path), Writer.dirmode, function(er, made) {
         if (er) return self2.error(er);
         self2._madeDir = made;
         return self2._create();
       });
     }
-    function endChmod(self2, want, current, path4, cb) {
+    function endChmod(self2, want, current, path6, cb) {
       var wantMode = want.mode;
       var chmod = want.follow || self2.type !== "SymbolicLink" ? "chmod" : "lchmod";
-      if (!fs4[chmod]) return cb();
+      if (!fs6[chmod]) return cb();
       if (typeof wantMode !== "number") return cb();
       var curMode = current.mode & parseInt("0777", 8);
       wantMode = wantMode & parseInt("0777", 8);
       if (wantMode === curMode) return cb();
-      fs4[chmod](path4, wantMode, cb);
+      fs6[chmod](path6, wantMode, cb);
     }
-    function endChown(self2, want, current, path4, cb) {
+    function endChown(self2, want, current, path6, cb) {
       if (process.platform === "win32") return cb();
       if (!process.getuid || process.getuid() !== 0) return cb();
       if (typeof want.uid !== "number" && typeof want.gid !== "number") return cb();
       if (current.uid === want.uid && current.gid === want.gid) return cb();
       var chown = self2.props.follow || self2.type !== "SymbolicLink" ? "chown" : "lchown";
-      if (!fs4[chown]) return cb();
+      if (!fs6[chown]) return cb();
       if (typeof want.uid !== "number") want.uid = current.uid;
       if (typeof want.gid !== "number") want.gid = current.gid;
-      fs4[chown](path4, want.uid, want.gid, cb);
+      fs6[chown](path6, want.uid, want.gid, cb);
     }
-    function endUtimes(self2, want, current, path4, cb) {
-      if (!fs4.utimes || process.platform === "win32") return cb();
+    function endUtimes(self2, want, current, path6, cb) {
+      if (!fs6.utimes || process.platform === "win32") return cb();
       var utimes = want.follow || self2.type !== "SymbolicLink" ? "utimes" : "lutimes";
-      if (utimes === "lutimes" && !fs4[utimes]) {
+      if (utimes === "lutimes" && !fs6[utimes]) {
         utimes = "utimes";
       }
-      if (!fs4[utimes]) return cb();
+      if (!fs6[utimes]) return cb();
       var curA = current.atime;
       var curM = current.mtime;
       var meA = want.atime;
@@ -98173,7 +98173,7 @@ var require_writer = __commonJS({
       if (!isDate(meA)) meA = new Date(meA);
       if (!isDate(meM)) meA = new Date(meM);
       if (meA.getTime() === curA.getTime() && meM.getTime() === curM.getTime()) return cb();
-      fs4[utimes](path4, meA, meM, cb);
+      fs6[utimes](path6, meA, meM, cb);
     }
     Writer.prototype._finish = function() {
       var self2 = this;
@@ -98188,7 +98188,7 @@ var require_writer = __commonJS({
         setProps(self2._old);
       } else {
         var stat3 = self2.props.follow ? "stat" : "lstat";
-        fs4[stat3](self2._path, function(er, current) {
+        fs6[stat3](self2._path, function(er, current) {
           if (er) {
             if (er.code === "ENOENT" && (self2.type === "Link" || self2.type === "SymbolicLink") && process.platform === "win32") {
               self2.ready = true;
@@ -98235,7 +98235,7 @@ var require_writer = __commonJS({
     };
     function endMadeDir(self2, p, cb) {
       var made = self2._madeDir;
-      var d = path3.dirname(p);
+      var d = path5.dirname(p);
       endMadeDir_(self2, d, function(er) {
         if (er) return cb(er);
         if (d === made) {
@@ -98254,7 +98254,7 @@ var require_writer = __commonJS({
       });
       var todo = 3;
       var errState = null;
-      fs4.stat(p, function(er, current) {
+      fs6.stat(p, function(er, current) {
         if (er) return cb(errState = er);
         endChmod(self2, dirProps, current, p, next);
         endChown(self2, dirProps, current, p, next);
@@ -98324,17 +98324,17 @@ var require_extract2 = __commonJS({
     module2.exports = Extract;
     var Parse = require_parse2();
     var Writer = require_fstream().Writer;
-    var path3 = __require("path");
+    var path5 = __require("path");
     var stream = __require("stream");
     var duplexer2 = require_duplexer2();
     var Promise2 = require_bluebird();
     function Extract(opts) {
-      opts.path = path3.resolve(path3.normalize(opts.path));
+      opts.path = path5.resolve(path5.normalize(opts.path));
       var parser = new Parse(opts);
       var outStream = new stream.Writable({ objectMode: true });
       outStream._write = function(entry, encoding, cb) {
         if (entry.type == "Directory") return cb();
-        var extractPath = path3.join(opts.path, entry.path);
+        var extractPath = path5.join(opts.path, entry.path);
         if (extractPath.indexOf(opts.path) != 0) {
           return cb();
         }
@@ -99771,7 +99771,7 @@ var require_directory = __commonJS({
     var BufferStream = require_BufferStream();
     var parseExtraField = require_parseExtraField();
     var Buffer4 = require_Buffer();
-    var path3 = __require("path");
+    var path5 = __require("path");
     var Writer = require_fstream().Writer;
     var parseDateTime = require_parseDateTime();
     var signature = Buffer4.alloc(4);
@@ -99848,11 +99848,11 @@ var require_directory = __commonJS({
         source.stream(vars.offsetToStartOfCentralDirectory).pipe(records);
         vars.extract = function(opts) {
           if (!opts || !opts.path) throw new Error("PATH_MISSING");
-          opts.path = path3.resolve(path3.normalize(opts.path));
+          opts.path = path5.resolve(path5.normalize(opts.path));
           return vars.files.then(function(files) {
             return Promise2.map(files, function(entry) {
               if (entry.type == "Directory") return;
-              var extractPath = path3.join(opts.path, entry.path);
+              var extractPath = path5.join(opts.path, entry.path);
               if (extractPath.indexOf(opts.path) != 0) {
                 return;
               }
@@ -99898,7 +99898,7 @@ var require_directory = __commonJS({
 // node_modules/unzipper/lib/Open/index.js
 var require_Open = __commonJS({
   "node_modules/unzipper/lib/Open/index.js"(exports2, module2) {
-    var fs4 = require_graceful_fs();
+    var fs6 = require_graceful_fs();
     var Promise2 = require_bluebird();
     var directory = require_directory();
     var Stream4 = __require("stream");
@@ -99921,11 +99921,11 @@ var require_Open = __commonJS({
       file: function(filename, options) {
         var source = {
           stream: function(offset, length) {
-            return fs4.createReadStream(filename, { start: offset, end: length && offset + length });
+            return fs6.createReadStream(filename, { start: offset, end: length && offset + length });
           },
           size: function() {
             return new Promise2(function(resolve, reject) {
-              fs4.stat(filename, function(err, d) {
+              fs6.stat(filename, function(err, d) {
                 if (err)
                   reject(err);
                 else
@@ -100010,11 +100010,11 @@ var require_unzip2 = __commonJS({
 // node_modules/tmp/lib/tmp.js
 var require_tmp = __commonJS({
   "node_modules/tmp/lib/tmp.js"(exports2, module2) {
-    var fs4 = __require("fs");
+    var fs6 = __require("fs");
     var os = __require("os");
-    var path3 = __require("path");
+    var path5 = __require("path");
     var crypto5 = __require("crypto");
-    var _c = { fs: fs4.constants, os: os.constants };
+    var _c = { fs: fs6.constants, os: os.constants };
     var RANDOM_CHARS = "0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz";
     var TEMPLATE_PATTERN = /XXXXXX/;
     var DEFAULT_TRIES = 3;
@@ -100026,13 +100026,13 @@ var require_tmp = __commonJS({
     var FILE_MODE = 384;
     var EXIT = "exit";
     var _removeObjects = [];
-    var FN_RMDIR_SYNC = fs4.rmdirSync.bind(fs4);
+    var FN_RMDIR_SYNC = fs6.rmdirSync.bind(fs6);
     var _gracefulCleanup = false;
     function rimraf(dirPath, callback) {
-      return fs4.rm(dirPath, { recursive: true }, callback);
+      return fs6.rm(dirPath, { recursive: true }, callback);
     }
     function FN_RIMRAF_SYNC(dirPath) {
-      return fs4.rmSync(dirPath, { recursive: true });
+      return fs6.rmSync(dirPath, { recursive: true });
     }
     function tmpName(options, callback) {
       const args = _parseArguments(options, callback), opts = args[0], cb = args[1];
@@ -100042,7 +100042,7 @@ var require_tmp = __commonJS({
         (function _getUniqueName() {
           try {
             const name = _generateTmpName(sanitizedOptions);
-            fs4.stat(name, function(err2) {
+            fs6.stat(name, function(err2) {
               if (!err2) {
                 if (tries-- > 0) return _getUniqueName();
                 return cb(new Error("Could not get a unique tmp filename, max tries reached " + name));
@@ -100062,7 +100062,7 @@ var require_tmp = __commonJS({
       do {
         const name = _generateTmpName(sanitizedOptions);
         try {
-          fs4.statSync(name);
+          fs6.statSync(name);
         } catch (e2) {
           return name;
         }
@@ -100073,10 +100073,10 @@ var require_tmp = __commonJS({
       const args = _parseArguments(options, callback), opts = args[0], cb = args[1];
       tmpName(opts, function _tmpNameCreated(err, name) {
         if (err) return cb(err);
-        fs4.open(name, CREATE_FLAGS, opts.mode || FILE_MODE, function _fileCreated(err2, fd) {
+        fs6.open(name, CREATE_FLAGS, opts.mode || FILE_MODE, function _fileCreated(err2, fd) {
           if (err2) return cb(err2);
           if (opts.discardDescriptor) {
-            return fs4.close(fd, function _discardCallback(possibleErr) {
+            return fs6.close(fd, function _discardCallback(possibleErr) {
               return cb(possibleErr, name, void 0, _prepareTmpFileRemoveCallback(name, -1, opts, false));
             });
           } else {
@@ -100090,9 +100090,9 @@ var require_tmp = __commonJS({
       const args = _parseArguments(options), opts = args[0];
       const discardOrDetachDescriptor = opts.discardDescriptor || opts.detachDescriptor;
       const name = tmpNameSync(opts);
-      let fd = fs4.openSync(name, CREATE_FLAGS, opts.mode || FILE_MODE);
+      let fd = fs6.openSync(name, CREATE_FLAGS, opts.mode || FILE_MODE);
       if (opts.discardDescriptor) {
-        fs4.closeSync(fd);
+        fs6.closeSync(fd);
         fd = void 0;
       }
       return {
@@ -100105,7 +100105,7 @@ var require_tmp = __commonJS({
       const args = _parseArguments(options, callback), opts = args[0], cb = args[1];
       tmpName(opts, function _tmpNameCreated(err, name) {
         if (err) return cb(err);
-        fs4.mkdir(name, opts.mode || DIR_MODE, function _dirCreated(err2) {
+        fs6.mkdir(name, opts.mode || DIR_MODE, function _dirCreated(err2) {
           if (err2) return cb(err2);
           cb(null, name, _prepareTmpDirRemoveCallback(name, opts, false));
         });
@@ -100114,7 +100114,7 @@ var require_tmp = __commonJS({
     function dirSync(options) {
       const args = _parseArguments(options), opts = args[0];
       const name = tmpNameSync(opts);
-      fs4.mkdirSync(name, opts.mode || DIR_MODE);
+      fs6.mkdirSync(name, opts.mode || DIR_MODE);
       return {
         name,
         removeCallback: _prepareTmpDirRemoveCallback(name, opts, true)
@@ -100128,20 +100128,20 @@ var require_tmp = __commonJS({
         next();
       };
       if (0 <= fdPath[0])
-        fs4.close(fdPath[0], function() {
-          fs4.unlink(fdPath[1], _handler);
+        fs6.close(fdPath[0], function() {
+          fs6.unlink(fdPath[1], _handler);
         });
-      else fs4.unlink(fdPath[1], _handler);
+      else fs6.unlink(fdPath[1], _handler);
     }
     function _removeFileSync(fdPath) {
       let rethrownException = null;
       try {
-        if (0 <= fdPath[0]) fs4.closeSync(fdPath[0]);
+        if (0 <= fdPath[0]) fs6.closeSync(fdPath[0]);
       } catch (e2) {
         if (!_isEBADF(e2) && !_isENOENT(e2)) throw e2;
       } finally {
         try {
-          fs4.unlinkSync(fdPath[1]);
+          fs6.unlinkSync(fdPath[1]);
         } catch (e2) {
           if (!_isENOENT(e2)) rethrownException = e2;
         }
@@ -100157,7 +100157,7 @@ var require_tmp = __commonJS({
       return sync ? removeCallbackSync : removeCallback;
     }
     function _prepareTmpDirRemoveCallback(name, opts, sync) {
-      const removeFunction = opts.unsafeCleanup ? rimraf : fs4.rmdir.bind(fs4);
+      const removeFunction = opts.unsafeCleanup ? rimraf : fs6.rmdir.bind(fs6);
       const removeFunctionSync = opts.unsafeCleanup ? FN_RIMRAF_SYNC : FN_RMDIR_SYNC;
       const removeCallbackSync = _prepareRemoveCallback(removeFunctionSync, name, sync);
       const removeCallback = _prepareRemoveCallback(removeFunction, name, sync, removeCallbackSync);
@@ -100219,35 +100219,35 @@ var require_tmp = __commonJS({
       return [actualOptions, callback];
     }
     function _resolvePath(name, tmpDir, cb) {
-      const pathToResolve = path3.isAbsolute(name) ? name : path3.join(tmpDir, name);
-      fs4.stat(pathToResolve, function(err) {
+      const pathToResolve = path5.isAbsolute(name) ? name : path5.join(tmpDir, name);
+      fs6.stat(pathToResolve, function(err) {
         if (err) {
-          fs4.realpath(path3.dirname(pathToResolve), function(err2, parentDir) {
+          fs6.realpath(path5.dirname(pathToResolve), function(err2, parentDir) {
             if (err2) return cb(err2);
-            cb(null, path3.join(parentDir, path3.basename(pathToResolve)));
+            cb(null, path5.join(parentDir, path5.basename(pathToResolve)));
           });
         } else {
-          fs4.realpath(pathToResolve, cb);
+          fs6.realpath(pathToResolve, cb);
         }
       });
     }
     function _resolvePathSync(name, tmpDir) {
-      const pathToResolve = path3.isAbsolute(name) ? name : path3.join(tmpDir, name);
+      const pathToResolve = path5.isAbsolute(name) ? name : path5.join(tmpDir, name);
       try {
-        fs4.statSync(pathToResolve);
-        return fs4.realpathSync(pathToResolve);
+        fs6.statSync(pathToResolve);
+        return fs6.realpathSync(pathToResolve);
       } catch (_err) {
-        const parentDir = fs4.realpathSync(path3.dirname(pathToResolve));
-        return path3.join(parentDir, path3.basename(pathToResolve));
+        const parentDir = fs6.realpathSync(path5.dirname(pathToResolve));
+        return path5.join(parentDir, path5.basename(pathToResolve));
       }
     }
     function _generateTmpName(opts) {
       const tmpDir = opts.tmpdir;
       if (!_isUndefined(opts.name)) {
-        return path3.join(tmpDir, opts.dir, opts.name);
+        return path5.join(tmpDir, opts.dir, opts.name);
       }
       if (!_isUndefined(opts.template)) {
-        return path3.join(tmpDir, opts.dir, opts.template).replace(TEMPLATE_PATTERN, _randomChars(6));
+        return path5.join(tmpDir, opts.dir, opts.template).replace(TEMPLATE_PATTERN, _randomChars(6));
       }
       const name = [
         opts.prefix ? opts.prefix : "tmp",
@@ -100257,7 +100257,7 @@ var require_tmp = __commonJS({
         _randomChars(12),
         opts.postfix ? "-" + opts.postfix : ""
       ].join("");
-      return path3.join(tmpDir, opts.dir, name);
+      return path5.join(tmpDir, opts.dir, name);
     }
     function _assertPath(option, value) {
       if (typeof value !== "string") {
@@ -100271,8 +100271,8 @@ var require_tmp = __commonJS({
     function _assertOptionsBase(options) {
       if (!_isUndefined(options.name)) {
         const name = options.name;
-        if (path3.isAbsolute(name)) throw new Error(`name option must not contain an absolute path, found "${name}".`);
-        const basename3 = path3.basename(name);
+        if (path5.isAbsolute(name)) throw new Error(`name option must not contain an absolute path, found "${name}".`);
+        const basename3 = path5.basename(name);
         if (basename3 === ".." || basename3 === "." || basename3 !== name) {
           throw new Error(`name option must not contain a path, found "${name}".`);
         }
@@ -100301,8 +100301,8 @@ var require_tmp = __commonJS({
       if (_isUndefined(name)) return cb(null);
       _resolvePath(name, tmpDir, function(err, resolvedPath) {
         if (err) return cb(err);
-        const relativePath = path3.relative(tmpDir, resolvedPath);
-        if (relativePath.startsWith("..") || path3.isAbsolute(relativePath)) {
+        const relativePath = path5.relative(tmpDir, resolvedPath);
+        if (relativePath.startsWith("..") || path5.isAbsolute(relativePath)) {
           return cb(new Error(`${option} option must be relative to "${tmpDir}", found "${relativePath}".`));
         }
         cb(null, relativePath);
@@ -100311,8 +100311,8 @@ var require_tmp = __commonJS({
     function _getRelativePathSync(option, name, tmpDir) {
       if (_isUndefined(name)) return;
       const resolvedPath = _resolvePathSync(name, tmpDir);
-      const relativePath = path3.relative(tmpDir, resolvedPath);
-      if (relativePath.startsWith("..") || path3.isAbsolute(relativePath)) {
+      const relativePath = path5.relative(tmpDir, resolvedPath);
+      if (relativePath.startsWith("..") || path5.isAbsolute(relativePath)) {
         throw new Error(`${option} option must be relative to "${tmpDir}", found "${relativePath}".`);
       }
       return relativePath;
@@ -100358,10 +100358,10 @@ var require_tmp = __commonJS({
       _gracefulCleanup = true;
     }
     function _getTmpDir(options, cb) {
-      return fs4.realpath(options && options.tmpdir || os.tmpdir(), cb);
+      return fs6.realpath(options && options.tmpdir || os.tmpdir(), cb);
     }
     function _getTmpDirSync(options) {
-      return fs4.realpathSync(options && options.tmpdir || os.tmpdir());
+      return fs6.realpathSync(options && options.tmpdir || os.tmpdir());
     }
     process.addListener(EXIT, _garbageCollector);
     Object.defineProperty(module2.exports, "tmpdir", {
@@ -100845,7 +100845,7 @@ var require_hyperlink_reader = __commonJS({
 // node_modules/exceljs/lib/stream/xlsx/workbook-reader.js
 var require_workbook_reader = __commonJS({
   "node_modules/exceljs/lib/stream/xlsx/workbook-reader.js"(exports2, module2) {
-    var fs4 = __require("fs");
+    var fs6 = __require("fs");
     var { EventEmitter } = __require("events");
     var { PassThrough: PassThrough3, Readable: Readable2 } = require_readable2();
     var nodeStream = __require("stream");
@@ -100879,7 +100879,7 @@ var require_workbook_reader = __commonJS({
           return input2;
         }
         if (typeof input2 === "string") {
-          return fs4.createReadStream(input2);
+          return fs6.createReadStream(input2);
         }
         throw new Error(`Could not recognise input: ${input2}`);
       }
@@ -100944,12 +100944,12 @@ var require_workbook_reader = __commonJS({
                   yield* this._parseWorksheet(iterateStream(entry), sheetNo);
                 } else {
                   await new Promise((resolve, reject) => {
-                    tmp.file((err, path3, fd, tempFileCleanupCallback) => {
+                    tmp.file((err, path5, fd, tempFileCleanupCallback) => {
                       if (err) {
                         return reject(err);
                       }
-                      waitingWorkSheets.push({ sheetNo, path: path3, tempFileCleanupCallback });
-                      const tempStream = fs4.createWriteStream(path3);
+                      waitingWorkSheets.push({ sheetNo, path: path5, tempFileCleanupCallback });
+                      const tempStream = fs6.createWriteStream(path5);
                       tempStream.on("error", reject);
                       entry.pipe(tempStream);
                       return tempStream.on("finish", () => {
@@ -100967,8 +100967,8 @@ var require_workbook_reader = __commonJS({
           }
           entry.autodrain();
         }
-        for (const { sheetNo, path: path3, tempFileCleanupCallback } of waitingWorkSheets) {
-          let fileStream = fs4.createReadStream(path3);
+        for (const { sheetNo, path: path5, tempFileCleanupCallback } of waitingWorkSheets) {
+          let fileStream = fs6.createReadStream(path5);
           if (!fileStream[Symbol.asyncIterator]) {
             fileStream = fileStream.pipe(new PassThrough3());
           }
@@ -101181,8 +101181,8 @@ var require_excel = __commonJS({
 });
 
 // src/mcp/server.ts
-import fs3 from "node:fs/promises";
-import path2 from "node:path";
+import fs5 from "node:fs/promises";
+import path4 from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 
 // node_modules/@google/genai/dist/node/index.mjs
@@ -106422,7 +106422,7 @@ var Batches = class extends BaseModule {
       params
     );
     const urlParams = body["_url"];
-    const path3 = formatMap("{model}:batchGenerateContent", urlParams);
+    const path5 = formatMap("{model}:batchGenerateContent", urlParams);
     const batch = body["batch"];
     const inputConfig = batch["inputConfig"];
     const requestsWrapper = inputConfig["requests"];
@@ -106443,7 +106443,7 @@ var Batches = class extends BaseModule {
     delete body["config"];
     delete body["_url"];
     delete body["_query"];
-    return { path: path3, body };
+    return { path: path5, body };
   }
   // Helper function to get the first GCS URI
   getGcsUri(src) {
@@ -106499,16 +106499,16 @@ var Batches = class extends BaseModule {
   async createInternal(params) {
     var _a4, _b, _c, _d;
     let response;
-    let path3 = "";
+    let path5 = "";
     let queryParams = {};
     if (this.apiClient.isVertexAI()) {
       const body = createBatchJobParametersToVertex(this.apiClient, params);
-      path3 = formatMap("batchPredictionJobs", body["_url"]);
+      path5 = formatMap("batchPredictionJobs", body["_url"]);
       queryParams = body["_query"];
       delete body["_url"];
       delete body["_query"];
       response = this.apiClient.request({
-        path: path3,
+        path: path5,
         queryParams,
         body: JSON.stringify(body),
         httpMethod: "POST",
@@ -106523,12 +106523,12 @@ var Batches = class extends BaseModule {
       });
     } else {
       const body = createBatchJobParametersToMldev(this.apiClient, params);
-      path3 = formatMap("{model}:batchGenerateContent", body["_url"]);
+      path5 = formatMap("{model}:batchGenerateContent", body["_url"]);
       queryParams = body["_query"];
       delete body["_url"];
       delete body["_query"];
       response = this.apiClient.request({
-        path: path3,
+        path: path5,
         queryParams,
         body: JSON.stringify(body),
         httpMethod: "POST",
@@ -106553,18 +106553,18 @@ var Batches = class extends BaseModule {
   async createEmbeddingsInternal(params) {
     var _a4, _b;
     let response;
-    let path3 = "";
+    let path5 = "";
     let queryParams = {};
     if (this.apiClient.isVertexAI()) {
       throw new Error("This method is only supported by the Gemini Developer API.");
     } else {
       const body = createEmbeddingsBatchJobParametersToMldev(this.apiClient, params);
-      path3 = formatMap("{model}:asyncBatchEmbedContent", body["_url"]);
+      path5 = formatMap("{model}:asyncBatchEmbedContent", body["_url"]);
       queryParams = body["_query"];
       delete body["_url"];
       delete body["_query"];
       response = this.apiClient.request({
-        path: path3,
+        path: path5,
         queryParams,
         body: JSON.stringify(body),
         httpMethod: "POST",
@@ -106593,16 +106593,16 @@ var Batches = class extends BaseModule {
   async get(params) {
     var _a4, _b, _c, _d;
     let response;
-    let path3 = "";
+    let path5 = "";
     let queryParams = {};
     if (this.apiClient.isVertexAI()) {
       const body = getBatchJobParametersToVertex(this.apiClient, params);
-      path3 = formatMap("batchPredictionJobs/{name}", body["_url"]);
+      path5 = formatMap("batchPredictionJobs/{name}", body["_url"]);
       queryParams = body["_query"];
       delete body["_url"];
       delete body["_query"];
       response = this.apiClient.request({
-        path: path3,
+        path: path5,
         queryParams,
         body: JSON.stringify(body),
         httpMethod: "GET",
@@ -106617,12 +106617,12 @@ var Batches = class extends BaseModule {
       });
     } else {
       const body = getBatchJobParametersToMldev(this.apiClient, params);
-      path3 = formatMap("batches/{name}", body["_url"]);
+      path5 = formatMap("batches/{name}", body["_url"]);
       queryParams = body["_query"];
       delete body["_url"];
       delete body["_query"];
       response = this.apiClient.request({
-        path: path3,
+        path: path5,
         queryParams,
         body: JSON.stringify(body),
         httpMethod: "GET",
@@ -106650,16 +106650,16 @@ var Batches = class extends BaseModule {
    */
   async cancel(params) {
     var _a4, _b, _c, _d;
-    let path3 = "";
+    let path5 = "";
     let queryParams = {};
     if (this.apiClient.isVertexAI()) {
       const body = cancelBatchJobParametersToVertex(this.apiClient, params);
-      path3 = formatMap("batchPredictionJobs/{name}:cancel", body["_url"]);
+      path5 = formatMap("batchPredictionJobs/{name}:cancel", body["_url"]);
       queryParams = body["_query"];
       delete body["_url"];
       delete body["_query"];
       await this.apiClient.request({
-        path: path3,
+        path: path5,
         queryParams,
         body: JSON.stringify(body),
         httpMethod: "POST",
@@ -106668,12 +106668,12 @@ var Batches = class extends BaseModule {
       });
     } else {
       const body = cancelBatchJobParametersToMldev(this.apiClient, params);
-      path3 = formatMap("batches/{name}:cancel", body["_url"]);
+      path5 = formatMap("batches/{name}:cancel", body["_url"]);
       queryParams = body["_query"];
       delete body["_url"];
       delete body["_query"];
       await this.apiClient.request({
-        path: path3,
+        path: path5,
         queryParams,
         body: JSON.stringify(body),
         httpMethod: "POST",
@@ -106685,16 +106685,16 @@ var Batches = class extends BaseModule {
   async listInternal(params) {
     var _a4, _b, _c, _d;
     let response;
-    let path3 = "";
+    let path5 = "";
     let queryParams = {};
     if (this.apiClient.isVertexAI()) {
       const body = listBatchJobsParametersToVertex(params);
-      path3 = formatMap("batchPredictionJobs", body["_url"]);
+      path5 = formatMap("batchPredictionJobs", body["_url"]);
       queryParams = body["_query"];
       delete body["_url"];
       delete body["_query"];
       response = this.apiClient.request({
-        path: path3,
+        path: path5,
         queryParams,
         body: JSON.stringify(body),
         httpMethod: "GET",
@@ -106717,12 +106717,12 @@ var Batches = class extends BaseModule {
       });
     } else {
       const body = listBatchJobsParametersToMldev(params);
-      path3 = formatMap("batches", body["_url"]);
+      path5 = formatMap("batches", body["_url"]);
       queryParams = body["_query"];
       delete body["_url"];
       delete body["_query"];
       response = this.apiClient.request({
-        path: path3,
+        path: path5,
         queryParams,
         body: JSON.stringify(body),
         httpMethod: "GET",
@@ -106759,16 +106759,16 @@ var Batches = class extends BaseModule {
   async delete(params) {
     var _a4, _b, _c, _d;
     let response;
-    let path3 = "";
+    let path5 = "";
     let queryParams = {};
     if (this.apiClient.isVertexAI()) {
       const body = deleteBatchJobParametersToVertex(this.apiClient, params);
-      path3 = formatMap("batchPredictionJobs/{name}", body["_url"]);
+      path5 = formatMap("batchPredictionJobs/{name}", body["_url"]);
       queryParams = body["_query"];
       delete body["_url"];
       delete body["_query"];
       response = this.apiClient.request({
-        path: path3,
+        path: path5,
         queryParams,
         body: JSON.stringify(body),
         httpMethod: "DELETE",
@@ -106789,12 +106789,12 @@ var Batches = class extends BaseModule {
       });
     } else {
       const body = deleteBatchJobParametersToMldev(this.apiClient, params);
-      path3 = formatMap("batches/{name}", body["_url"]);
+      path5 = formatMap("batches/{name}", body["_url"]);
       queryParams = body["_query"];
       delete body["_url"];
       delete body["_query"];
       response = this.apiClient.request({
-        path: path3,
+        path: path5,
         queryParams,
         body: JSON.stringify(body),
         httpMethod: "DELETE",
@@ -107795,16 +107795,16 @@ var Caches = class extends BaseModule {
   async create(params) {
     var _a4, _b, _c, _d;
     let response;
-    let path3 = "";
+    let path5 = "";
     let queryParams = {};
     if (this.apiClient.isVertexAI()) {
       const body = createCachedContentParametersToVertex(this.apiClient, params);
-      path3 = formatMap("cachedContents", body["_url"]);
+      path5 = formatMap("cachedContents", body["_url"]);
       queryParams = body["_query"];
       delete body["_url"];
       delete body["_query"];
       response = this.apiClient.request({
-        path: path3,
+        path: path5,
         queryParams,
         body: JSON.stringify(body),
         httpMethod: "POST",
@@ -107818,12 +107818,12 @@ var Caches = class extends BaseModule {
       });
     } else {
       const body = createCachedContentParametersToMldev(this.apiClient, params);
-      path3 = formatMap("cachedContents", body["_url"]);
+      path5 = formatMap("cachedContents", body["_url"]);
       queryParams = body["_query"];
       delete body["_url"];
       delete body["_query"];
       response = this.apiClient.request({
-        path: path3,
+        path: path5,
         queryParams,
         body: JSON.stringify(body),
         httpMethod: "POST",
@@ -107851,16 +107851,16 @@ var Caches = class extends BaseModule {
   async get(params) {
     var _a4, _b, _c, _d;
     let response;
-    let path3 = "";
+    let path5 = "";
     let queryParams = {};
     if (this.apiClient.isVertexAI()) {
       const body = getCachedContentParametersToVertex(this.apiClient, params);
-      path3 = formatMap("{name}", body["_url"]);
+      path5 = formatMap("{name}", body["_url"]);
       queryParams = body["_query"];
       delete body["_url"];
       delete body["_query"];
       response = this.apiClient.request({
-        path: path3,
+        path: path5,
         queryParams,
         body: JSON.stringify(body),
         httpMethod: "GET",
@@ -107874,12 +107874,12 @@ var Caches = class extends BaseModule {
       });
     } else {
       const body = getCachedContentParametersToMldev(this.apiClient, params);
-      path3 = formatMap("{name}", body["_url"]);
+      path5 = formatMap("{name}", body["_url"]);
       queryParams = body["_query"];
       delete body["_url"];
       delete body["_query"];
       response = this.apiClient.request({
-        path: path3,
+        path: path5,
         queryParams,
         body: JSON.stringify(body),
         httpMethod: "GET",
@@ -107907,16 +107907,16 @@ var Caches = class extends BaseModule {
   async delete(params) {
     var _a4, _b, _c, _d;
     let response;
-    let path3 = "";
+    let path5 = "";
     let queryParams = {};
     if (this.apiClient.isVertexAI()) {
       const body = deleteCachedContentParametersToVertex(this.apiClient, params);
-      path3 = formatMap("{name}", body["_url"]);
+      path5 = formatMap("{name}", body["_url"]);
       queryParams = body["_query"];
       delete body["_url"];
       delete body["_query"];
       response = this.apiClient.request({
-        path: path3,
+        path: path5,
         queryParams,
         body: JSON.stringify(body),
         httpMethod: "DELETE",
@@ -107939,12 +107939,12 @@ var Caches = class extends BaseModule {
       });
     } else {
       const body = deleteCachedContentParametersToMldev(this.apiClient, params);
-      path3 = formatMap("{name}", body["_url"]);
+      path5 = formatMap("{name}", body["_url"]);
       queryParams = body["_query"];
       delete body["_url"];
       delete body["_query"];
       response = this.apiClient.request({
-        path: path3,
+        path: path5,
         queryParams,
         body: JSON.stringify(body),
         httpMethod: "DELETE",
@@ -107984,16 +107984,16 @@ var Caches = class extends BaseModule {
   async update(params) {
     var _a4, _b, _c, _d;
     let response;
-    let path3 = "";
+    let path5 = "";
     let queryParams = {};
     if (this.apiClient.isVertexAI()) {
       const body = updateCachedContentParametersToVertex(this.apiClient, params);
-      path3 = formatMap("{name}", body["_url"]);
+      path5 = formatMap("{name}", body["_url"]);
       queryParams = body["_query"];
       delete body["_url"];
       delete body["_query"];
       response = this.apiClient.request({
-        path: path3,
+        path: path5,
         queryParams,
         body: JSON.stringify(body),
         httpMethod: "PATCH",
@@ -108007,12 +108007,12 @@ var Caches = class extends BaseModule {
       });
     } else {
       const body = updateCachedContentParametersToMldev(this.apiClient, params);
-      path3 = formatMap("{name}", body["_url"]);
+      path5 = formatMap("{name}", body["_url"]);
       queryParams = body["_query"];
       delete body["_url"];
       delete body["_query"];
       response = this.apiClient.request({
-        path: path3,
+        path: path5,
         queryParams,
         body: JSON.stringify(body),
         httpMethod: "PATCH",
@@ -108029,16 +108029,16 @@ var Caches = class extends BaseModule {
   async listInternal(params) {
     var _a4, _b, _c, _d;
     let response;
-    let path3 = "";
+    let path5 = "";
     let queryParams = {};
     if (this.apiClient.isVertexAI()) {
       const body = listCachedContentsParametersToVertex(params);
-      path3 = formatMap("cachedContents", body["_url"]);
+      path5 = formatMap("cachedContents", body["_url"]);
       queryParams = body["_query"];
       delete body["_url"];
       delete body["_query"];
       response = this.apiClient.request({
-        path: path3,
+        path: path5,
         queryParams,
         body: JSON.stringify(body),
         httpMethod: "GET",
@@ -108061,12 +108061,12 @@ var Caches = class extends BaseModule {
       });
     } else {
       const body = listCachedContentsParametersToMldev(params);
-      path3 = formatMap("cachedContents", body["_url"]);
+      path5 = formatMap("cachedContents", body["_url"]);
       queryParams = body["_query"];
       delete body["_url"];
       delete body["_query"];
       response = this.apiClient.request({
-        path: path3,
+        path: path5,
         queryParams,
         body: JSON.stringify(body),
         httpMethod: "GET",
@@ -108606,18 +108606,18 @@ var Files$1 = class Files extends BaseModule {
   async listInternal(params) {
     var _a4, _b;
     let response;
-    let path3 = "";
+    let path5 = "";
     let queryParams = {};
     if (this.apiClient.isVertexAI()) {
       throw new Error("This method is only supported by the Gemini Developer API.");
     } else {
       const body = listFilesParametersToMldev(params);
-      path3 = formatMap("files", body["_url"]);
+      path5 = formatMap("files", body["_url"]);
       queryParams = body["_query"];
       delete body["_url"];
       delete body["_query"];
       response = this.apiClient.request({
-        path: path3,
+        path: path5,
         queryParams,
         body: JSON.stringify(body),
         httpMethod: "GET",
@@ -108643,18 +108643,18 @@ var Files$1 = class Files extends BaseModule {
   async createInternal(params) {
     var _a4, _b;
     let response;
-    let path3 = "";
+    let path5 = "";
     let queryParams = {};
     if (this.apiClient.isVertexAI()) {
       throw new Error("This method is only supported by the Gemini Developer API.");
     } else {
       const body = createFileParametersToMldev(params);
-      path3 = formatMap("upload/{api_version}/files", body["_url"]);
+      path5 = formatMap("upload/{api_version}/files", body["_url"]);
       queryParams = body["_query"];
       delete body["_url"];
       delete body["_query"];
       response = this.apiClient.request({
-        path: path3,
+        path: path5,
         queryParams,
         body: JSON.stringify(body),
         httpMethod: "POST",
@@ -108689,18 +108689,18 @@ var Files$1 = class Files extends BaseModule {
   async get(params) {
     var _a4, _b;
     let response;
-    let path3 = "";
+    let path5 = "";
     let queryParams = {};
     if (this.apiClient.isVertexAI()) {
       throw new Error("This method is only supported by the Gemini Developer API.");
     } else {
       const body = getFileParametersToMldev(params);
-      path3 = formatMap("files/{file}", body["_url"]);
+      path5 = formatMap("files/{file}", body["_url"]);
       queryParams = body["_query"];
       delete body["_url"];
       delete body["_query"];
       response = this.apiClient.request({
-        path: path3,
+        path: path5,
         queryParams,
         body: JSON.stringify(body),
         httpMethod: "GET",
@@ -108730,18 +108730,18 @@ var Files$1 = class Files extends BaseModule {
   async delete(params) {
     var _a4, _b;
     let response;
-    let path3 = "";
+    let path5 = "";
     let queryParams = {};
     if (this.apiClient.isVertexAI()) {
       throw new Error("This method is only supported by the Gemini Developer API.");
     } else {
       const body = deleteFileParametersToMldev(params);
-      path3 = formatMap("files/{file}", body["_url"]);
+      path5 = formatMap("files/{file}", body["_url"]);
       queryParams = body["_query"];
       delete body["_url"];
       delete body["_query"];
       response = this.apiClient.request({
-        path: path3,
+        path: path5,
         queryParams,
         body: JSON.stringify(body),
         httpMethod: "DELETE",
@@ -108767,18 +108767,18 @@ var Files$1 = class Files extends BaseModule {
   async registerFilesInternal(params) {
     var _a4, _b;
     let response;
-    let path3 = "";
+    let path5 = "";
     let queryParams = {};
     if (this.apiClient.isVertexAI()) {
       throw new Error("This method is only supported by the Gemini Developer API.");
     } else {
       const body = internalRegisterFilesParametersToMldev(params);
-      path3 = formatMap("files:register", body["_url"]);
+      path5 = formatMap("files:register", body["_url"]);
       queryParams = body["_query"];
       delete body["_url"];
       delete body["_query"];
       response = this.apiClient.request({
-        path: path3,
+        path: path5,
         queryParams,
         body: JSON.stringify(body),
         httpMethod: "POST",
@@ -110720,16 +110720,16 @@ var ClientSDK = class {
   }
   _createRequest(context, conf, options) {
     var _a4, _b, _c, _d, _e;
-    const { method, path: path3, query, headers: opHeaders, security } = conf;
+    const { method, path: path5, query, headers: opHeaders, security } = conf;
     const base = (_a4 = conf.baseURL) !== null && _a4 !== void 0 ? _a4 : this._baseURL;
     if (!base) {
       return ERR(new InvalidRequestError("No base URL provided for operation"));
     }
     const baseURL = new URL(base);
     let reqURL;
-    if (path3) {
+    if (path5) {
       baseURL.pathname = baseURL.pathname.replace(/\/+$/, "") + "/";
-      reqURL = new URL(path3, baseURL);
+      reqURL = new URL(path5, baseURL);
       if (!reqURL.search && baseURL.search) {
         reqURL.search = baseURL.search;
       }
@@ -111349,7 +111349,7 @@ async function $do$D(client, body, api_version, options) {
   const pathParams = {
     api_version: encodeSimple("api_version", (_a4 = payload.api_version) !== null && _a4 !== void 0 ? _a4 : client._options.api_version, { explode: false, charEncoding: "percent" })
   };
-  const path3 = pathToFunc("/{api_version}/agents")(pathParams);
+  const path5 = pathToFunc("/{api_version}/agents")(pathParams);
   const headers = new Headers(compactMap({
     "Content-Type": "application/json",
     Accept: "application/json"
@@ -111380,7 +111380,7 @@ async function $do$D(client, body, api_version, options) {
     security: requestSecurity,
     method: "POST",
     baseURL: options === null || options === void 0 ? void 0 : options.server_url,
-    path: path3,
+    path: path5,
     headers,
     body: body$,
     userAgent: client._options.user_agent,
@@ -111424,7 +111424,7 @@ async function $do$C(client, id, api_version, options) {
       charEncoding: "percent"
     })
   };
-  const path3 = pathToFunc("/{api_version}/agents/{agentsId}")(pathParams);
+  const path5 = pathToFunc("/{api_version}/agents/{agentsId}")(pathParams);
   const headers = new Headers(compactMap({
     Accept: "application/json"
   }));
@@ -111454,7 +111454,7 @@ async function $do$C(client, id, api_version, options) {
     security: requestSecurity,
     method: "DELETE",
     baseURL: options === null || options === void 0 ? void 0 : options.server_url,
-    path: path3,
+    path: path5,
     headers,
     body,
     userAgent: client._options.user_agent,
@@ -111498,7 +111498,7 @@ async function $do$B(client, id, api_version, options) {
       charEncoding: "percent"
     })
   };
-  const path3 = pathToFunc("/{api_version}/agents/{agentsId}")(pathParams);
+  const path5 = pathToFunc("/{api_version}/agents/{agentsId}")(pathParams);
   const headers = new Headers(compactMap({
     Accept: "application/json"
   }));
@@ -111528,7 +111528,7 @@ async function $do$B(client, id, api_version, options) {
     security: requestSecurity,
     method: "GET",
     baseURL: options === null || options === void 0 ? void 0 : options.server_url,
-    path: path3,
+    path: path5,
     headers,
     body,
     userAgent: client._options.user_agent,
@@ -111570,7 +111570,7 @@ async function $do$A(client, api_version, page_size, page_token, parent, options
   const pathParams = {
     api_version: encodeSimple("api_version", (_a4 = payload === null || payload === void 0 ? void 0 : payload.api_version) !== null && _a4 !== void 0 ? _a4 : client._options.api_version, { explode: false, charEncoding: "percent" })
   };
-  const path3 = pathToFunc("/{api_version}/agents")(pathParams);
+  const path5 = pathToFunc("/{api_version}/agents")(pathParams);
   const query = encodeFormQuery({
     "page_size": payload === null || payload === void 0 ? void 0 : payload.page_size,
     "page_token": payload === null || payload === void 0 ? void 0 : payload.page_token,
@@ -111605,7 +111605,7 @@ async function $do$A(client, api_version, page_size, page_token, parent, options
     security: requestSecurity,
     method: "GET",
     baseURL: options === null || options === void 0 ? void 0 : options.server_url,
-    path: path3,
+    path: path5,
     headers,
     query,
     body,
@@ -111673,7 +111673,7 @@ async function $do$z(client, body, api_version, options) {
   const pathParams = {
     api_version: encodeSimple("api_version", (_a4 = payload.api_version) !== null && _a4 !== void 0 ? _a4 : client._options.api_version, { explode: false, charEncoding: "percent" })
   };
-  const path3 = pathToFunc("/{api_version}/credentials")(pathParams);
+  const path5 = pathToFunc("/{api_version}/credentials")(pathParams);
   const headers = new Headers(compactMap({
     "Content-Type": "application/json",
     Accept: "application/json"
@@ -111704,7 +111704,7 @@ async function $do$z(client, body, api_version, options) {
     security: requestSecurity,
     method: "POST",
     baseURL: options === null || options === void 0 ? void 0 : options.server_url,
-    path: path3,
+    path: path5,
     headers,
     body: body$,
     userAgent: client._options.user_agent,
@@ -111748,7 +111748,7 @@ async function $do$y(client, id, api_version, options) {
       charEncoding: "percent"
     })
   };
-  const path3 = pathToFunc("/{api_version}/credentials/{id}")(pathParams);
+  const path5 = pathToFunc("/{api_version}/credentials/{id}")(pathParams);
   const headers = new Headers(compactMap({
     Accept: "application/json"
   }));
@@ -111778,7 +111778,7 @@ async function $do$y(client, id, api_version, options) {
     security: requestSecurity,
     method: "DELETE",
     baseURL: options === null || options === void 0 ? void 0 : options.server_url,
-    path: path3,
+    path: path5,
     headers,
     body,
     userAgent: client._options.user_agent,
@@ -111822,7 +111822,7 @@ async function $do$x(client, id, api_version, options) {
       charEncoding: "percent"
     })
   };
-  const path3 = pathToFunc("/{api_version}/credentials/{id}")(pathParams);
+  const path5 = pathToFunc("/{api_version}/credentials/{id}")(pathParams);
   const headers = new Headers(compactMap({
     Accept: "application/json"
   }));
@@ -111852,7 +111852,7 @@ async function $do$x(client, id, api_version, options) {
     security: requestSecurity,
     method: "GET",
     baseURL: options === null || options === void 0 ? void 0 : options.server_url,
-    path: path3,
+    path: path5,
     headers,
     body,
     userAgent: client._options.user_agent,
@@ -111893,7 +111893,7 @@ async function $do$w(client, api_version, page_size, page_token, options) {
   const pathParams = {
     api_version: encodeSimple("api_version", (_a4 = payload === null || payload === void 0 ? void 0 : payload.api_version) !== null && _a4 !== void 0 ? _a4 : client._options.api_version, { explode: false, charEncoding: "percent" })
   };
-  const path3 = pathToFunc("/{api_version}/credentials")(pathParams);
+  const path5 = pathToFunc("/{api_version}/credentials")(pathParams);
   const query = encodeFormQuery({
     "page_size": payload === null || payload === void 0 ? void 0 : payload.page_size,
     "page_token": payload === null || payload === void 0 ? void 0 : payload.page_token
@@ -111927,7 +111927,7 @@ async function $do$w(client, api_version, page_size, page_token, options) {
     security: requestSecurity,
     method: "GET",
     baseURL: options === null || options === void 0 ? void 0 : options.server_url,
-    path: path3,
+    path: path5,
     headers,
     query,
     body,
@@ -111974,7 +111974,7 @@ async function $do$v(client, id, body, api_version, update_mask, options) {
       charEncoding: "percent"
     })
   };
-  const path3 = pathToFunc("/{api_version}/credentials/{id}")(pathParams);
+  const path5 = pathToFunc("/{api_version}/credentials/{id}")(pathParams);
   const query = encodeFormQuery({
     "update_mask": payload.update_mask
   });
@@ -112008,7 +112008,7 @@ async function $do$v(client, id, body, api_version, update_mask, options) {
     security: requestSecurity,
     method: "PATCH",
     baseURL: options === null || options === void 0 ? void 0 : options.server_url,
-    path: path3,
+    path: path5,
     headers,
     query,
     body: body$,
@@ -112083,7 +112083,7 @@ async function $do$u(client, body, api_version, options) {
   const pathParams = {
     api_version: encodeSimple("api_version", (_a4 = payload.api_version) !== null && _a4 !== void 0 ? _a4 : client._options.api_version, { explode: false, charEncoding: "percent" })
   };
-  const path3 = pathToFunc("/{api_version}/decisions")(pathParams);
+  const path5 = pathToFunc("/{api_version}/decisions")(pathParams);
   const headers = new Headers(compactMap({
     "Content-Type": "application/json",
     Accept: "application/json"
@@ -112114,7 +112114,7 @@ async function $do$u(client, body, api_version, options) {
     security: requestSecurity,
     method: "POST",
     baseURL: options === null || options === void 0 ? void 0 : options.server_url,
-    path: path3,
+    path: path5,
     headers,
     body: body$,
     userAgent: client._options.user_agent,
@@ -112163,7 +112163,7 @@ async function $do$t(client, body, api_version, options) {
   const pathParams = {
     api_version: encodeSimple("api_version", (_a4 = payload.api_version) !== null && _a4 !== void 0 ? _a4 : client._options.api_version, { explode: false, charEncoding: "percent" })
   };
-  const path3 = pathToFunc("/{api_version}/environments")(pathParams);
+  const path5 = pathToFunc("/{api_version}/environments")(pathParams);
   const headers = new Headers(compactMap({
     "Content-Type": "application/json",
     Accept: "application/json"
@@ -112194,7 +112194,7 @@ async function $do$t(client, body, api_version, options) {
     security: requestSecurity,
     method: "POST",
     baseURL: options === null || options === void 0 ? void 0 : options.server_url,
-    path: path3,
+    path: path5,
     headers,
     body: body$,
     userAgent: client._options.user_agent,
@@ -112238,7 +112238,7 @@ async function $do$s(client, id, api_version, options) {
       charEncoding: "percent"
     })
   };
-  const path3 = pathToFunc("/{api_version}/environments/{id}")(pathParams);
+  const path5 = pathToFunc("/{api_version}/environments/{id}")(pathParams);
   const headers = new Headers(compactMap({
     Accept: "application/json"
   }));
@@ -112268,7 +112268,7 @@ async function $do$s(client, id, api_version, options) {
     security: requestSecurity,
     method: "DELETE",
     baseURL: options === null || options === void 0 ? void 0 : options.server_url,
-    path: path3,
+    path: path5,
     headers,
     body,
     userAgent: client._options.user_agent,
@@ -112312,7 +112312,7 @@ async function $do$r(client, id, api_version, options) {
       charEncoding: "percent"
     })
   };
-  const path3 = pathToFunc("/{api_version}/environments/{id}")(pathParams);
+  const path5 = pathToFunc("/{api_version}/environments/{id}")(pathParams);
   const headers = new Headers(compactMap({
     Accept: "application/json"
   }));
@@ -112342,7 +112342,7 @@ async function $do$r(client, id, api_version, options) {
     security: requestSecurity,
     method: "GET",
     baseURL: options === null || options === void 0 ? void 0 : options.server_url,
-    path: path3,
+    path: path5,
     headers,
     body,
     userAgent: client._options.user_agent,
@@ -112384,7 +112384,7 @@ async function $do$q(client, api_version, mode, page_size, page_token, options) 
   const pathParams = {
     api_version: encodeSimple("api_version", (_a4 = payload === null || payload === void 0 ? void 0 : payload.api_version) !== null && _a4 !== void 0 ? _a4 : client._options.api_version, { explode: false, charEncoding: "percent" })
   };
-  const path3 = pathToFunc("/{api_version}/environments")(pathParams);
+  const path5 = pathToFunc("/{api_version}/environments")(pathParams);
   const query = encodeFormQuery({
     "mode": payload === null || payload === void 0 ? void 0 : payload.mode,
     "page_size": payload === null || payload === void 0 ? void 0 : payload.page_size,
@@ -112419,7 +112419,7 @@ async function $do$q(client, api_version, mode, page_size, page_token, options) 
     security: requestSecurity,
     method: "GET",
     baseURL: options === null || options === void 0 ? void 0 : options.server_url,
-    path: path3,
+    path: path5,
     headers,
     query,
     body,
@@ -112446,14 +112446,14 @@ async function $do$q(client, api_version, mode, page_size, page_token, options) 
   }
   return [result, { status: "complete", request: req, response }];
 }
-function environmentsFilesList(client, environment, path3, api_version, page_size, page_token, recursive2, options) {
-  return new APIPromise($do$p(client, environment, path3, api_version, page_size, page_token, recursive2, options));
+function environmentsFilesList(client, environment, path5, api_version, page_size, page_token, recursive2, options) {
+  return new APIPromise($do$p(client, environment, path5, api_version, page_size, page_token, recursive2, options));
 }
-async function $do$p(client, environment, path3, api_version, page_size, page_token, recursive2, options) {
+async function $do$p(client, environment, path5, api_version, page_size, page_token, recursive2, options) {
   var _a4, _b, _c;
   const input2 = {
     environment,
-    path: path3,
+    path: path5,
     api_version,
     page_size,
     page_token,
@@ -112538,18 +112538,18 @@ var Files2 = class extends ClientSDK {
   /**
    * Retrieves file metadata or directory contents from an environment's snapshot. To download file content, use the download URL returned in the response.
    */
-  list(environment, path3, params, options) {
-    return unwrapAsAPIPromise(environmentsFilesList(this, environment, path3, params === null || params === void 0 ? void 0 : params.api_version, params === null || params === void 0 ? void 0 : params.page_size, params === null || params === void 0 ? void 0 : params.page_token, params === null || params === void 0 ? void 0 : params.recursive, options));
+  list(environment, path5, params, options) {
+    return unwrapAsAPIPromise(environmentsFilesList(this, environment, path5, params === null || params === void 0 ? void 0 : params.api_version, params === null || params === void 0 ? void 0 : params.page_size, params === null || params === void 0 ? void 0 : params.page_token, params === null || params === void 0 ? void 0 : params.recursive, options));
   }
 };
-function environmentsInternalStartUpload(client, environment, path3, x_goog_upload_command, x_goog_upload_header_content_length, x_goog_upload_header_content_type, x_goog_upload_protocol, api_version, extract, overwrite, options) {
-  return new APIPromise($do$o(client, environment, path3, x_goog_upload_command, x_goog_upload_header_content_length, x_goog_upload_header_content_type, x_goog_upload_protocol, api_version, extract, overwrite, options));
+function environmentsInternalStartUpload(client, environment, path5, x_goog_upload_command, x_goog_upload_header_content_length, x_goog_upload_header_content_type, x_goog_upload_protocol, api_version, extract, overwrite, options) {
+  return new APIPromise($do$o(client, environment, path5, x_goog_upload_command, x_goog_upload_header_content_length, x_goog_upload_header_content_type, x_goog_upload_protocol, api_version, extract, overwrite, options));
 }
-async function $do$o(client, environment, path3, x_goog_upload_command, x_goog_upload_header_content_length, x_goog_upload_header_content_type, x_goog_upload_protocol, api_version, extract, overwrite, options) {
+async function $do$o(client, environment, path5, x_goog_upload_command, x_goog_upload_header_content_length, x_goog_upload_header_content_type, x_goog_upload_protocol, api_version, extract, overwrite, options) {
   var _a4, _b, _c;
   const input2 = {
     environment,
-    path: path3,
+    path: path5,
     "X-Goog-Upload-Command": x_goog_upload_command,
     "X-Goog-Upload-Header-Content-Length": x_goog_upload_header_content_length,
     "X-Goog-Upload-Header-Content-Type": x_goog_upload_header_content_type,
@@ -112650,8 +112650,8 @@ var Internal = class extends ClientSDK {
    * Upload the file bytes to the URL returned in the `X-Goog-Upload-URL`
    * response header, using the resumable upload protocol.
    */
-  startUpload(environment, path3, params, options) {
-    return unwrapAsAPIPromise(environmentsInternalStartUpload(this, environment, path3, params["X-Goog-Upload-Command"], params["X-Goog-Upload-Header-Content-Length"], params["X-Goog-Upload-Header-Content-Type"], params["X-Goog-Upload-Protocol"], params.api_version, params.extract, params.overwrite, options));
+  startUpload(environment, path5, params, options) {
+    return unwrapAsAPIPromise(environmentsInternalStartUpload(this, environment, path5, params["X-Goog-Upload-Command"], params["X-Goog-Upload-Header-Content-Length"], params["X-Goog-Upload-Header-Content-Type"], params["X-Goog-Upload-Protocol"], params.api_version, params.extract, params.overwrite, options));
   }
 };
 var Environments = class extends ClientSDK {
@@ -112786,7 +112786,7 @@ async function $do$n(client, id, api_version, options) {
       charEncoding: "percent"
     })
   };
-  const path3 = pathToFunc("/{api_version}/interactions/{interactionsId}/cancel")(pathParams);
+  const path5 = pathToFunc("/{api_version}/interactions/{interactionsId}/cancel")(pathParams);
   const headers = new Headers(compactMap({
     Accept: "application/json"
   }));
@@ -112816,7 +112816,7 @@ async function $do$n(client, id, api_version, options) {
     security: requestSecurity,
     method: "POST",
     baseURL: options === null || options === void 0 ? void 0 : options.server_url,
-    path: path3,
+    path: path5,
     headers,
     body,
     userAgent: client._options.user_agent,
@@ -112859,7 +112859,7 @@ async function $do$m(client, body, api_version, options) {
   const pathParams = {
     api_version: encodeSimple("api_version", (_a4 = payload.api_version) !== null && _a4 !== void 0 ? _a4 : client._options.api_version, { explode: false, charEncoding: "percent" })
   };
-  const path3 = pathToFunc("/{api_version}/interactions")(pathParams);
+  const path5 = pathToFunc("/{api_version}/interactions")(pathParams);
   const headers = new Headers(compactMap({
     "Content-Type": "application/json",
     Accept: ((_b = input2 === null || input2 === void 0 ? void 0 : input2.body) === null || _b === void 0 ? void 0 : _b.stream) ? "text/event-stream" : "application/json"
@@ -112890,7 +112890,7 @@ async function $do$m(client, body, api_version, options) {
     security: requestSecurity,
     method: "POST",
     baseURL: options === null || options === void 0 ? void 0 : options.server_url,
-    path: path3,
+    path: path5,
     headers,
     body: body$,
     userAgent: client._options.user_agent,
@@ -112940,7 +112940,7 @@ async function $do$l(client, id, api_version, options) {
       charEncoding: "percent"
     })
   };
-  const path3 = pathToFunc("/{api_version}/interactions/{interactionsId}")(pathParams);
+  const path5 = pathToFunc("/{api_version}/interactions/{interactionsId}")(pathParams);
   const headers = new Headers(compactMap({
     Accept: "application/json"
   }));
@@ -112970,7 +112970,7 @@ async function $do$l(client, id, api_version, options) {
     security: requestSecurity,
     method: "DELETE",
     baseURL: options === null || options === void 0 ? void 0 : options.server_url,
-    path: path3,
+    path: path5,
     headers,
     body,
     userAgent: client._options.user_agent,
@@ -113020,7 +113020,7 @@ async function $do$k(client, id, api_version, include_input, last_event_id, stre
       charEncoding: "percent"
     })
   };
-  const path3 = pathToFunc("/{api_version}/interactions/{interactionsId}")(pathParams);
+  const path5 = pathToFunc("/{api_version}/interactions/{interactionsId}")(pathParams);
   const query = encodeFormQuery({
     "include_input": payload.include_input,
     "last_event_id": payload.last_event_id,
@@ -113055,7 +113055,7 @@ async function $do$k(client, id, api_version, include_input, last_event_id, stre
     security: requestSecurity,
     method: "GET",
     baseURL: options === null || options === void 0 ? void 0 : options.server_url,
-    path: path3,
+    path: path5,
     headers,
     query,
     body,
@@ -113107,7 +113107,7 @@ async function $do$j(client, interaction_id, body, api_version, options) {
       charEncoding: "percent"
     })
   };
-  const path3 = pathToFunc("/{api_version}/interactions/{interactionsId}/auth_tokens")(pathParams);
+  const path5 = pathToFunc("/{api_version}/interactions/{interactionsId}/auth_tokens")(pathParams);
   const headers = new Headers(compactMap({
     "Content-Type": "application/json",
     Accept: "application/json"
@@ -113138,7 +113138,7 @@ async function $do$j(client, interaction_id, body, api_version, options) {
     security: requestSecurity,
     method: "POST",
     baseURL: options === null || options === void 0 ? void 0 : options.server_url,
-    path: path3,
+    path: path5,
     headers,
     body: body$,
     userAgent: client._options.user_agent,
@@ -113187,7 +113187,7 @@ async function $do$i(client, interaction_id, auth_token, api_version, options) {
       charEncoding: "percent"
     })
   };
-  const path3 = pathToFunc("/{api_version}/interactions/{interactionsId}/auth_tokens/{auth_tokensId}")(pathParams);
+  const path5 = pathToFunc("/{api_version}/interactions/{interactionsId}/auth_tokens/{auth_tokensId}")(pathParams);
   const headers = new Headers(compactMap({
     Accept: "application/json"
   }));
@@ -113217,7 +113217,7 @@ async function $do$i(client, interaction_id, auth_token, api_version, options) {
     security: requestSecurity,
     method: "DELETE",
     baseURL: options === null || options === void 0 ? void 0 : options.server_url,
-    path: path3,
+    path: path5,
     headers,
     body,
     userAgent: client._options.user_agent,
@@ -113298,7 +113298,7 @@ async function $do$h(client, body, api_version, options) {
   const pathParams = {
     api_version: encodeSimple("api_version", (_a4 = payload.api_version) !== null && _a4 !== void 0 ? _a4 : client._options.api_version, { explode: false, charEncoding: "percent" })
   };
-  const path3 = pathToFunc("/{api_version}/triggers")(pathParams);
+  const path5 = pathToFunc("/{api_version}/triggers")(pathParams);
   const headers = new Headers(compactMap({
     "Content-Type": "application/json",
     Accept: "application/json"
@@ -113329,7 +113329,7 @@ async function $do$h(client, body, api_version, options) {
     security: requestSecurity,
     method: "POST",
     baseURL: options === null || options === void 0 ? void 0 : options.server_url,
-    path: path3,
+    path: path5,
     headers,
     body: body$,
     userAgent: client._options.user_agent,
@@ -113373,7 +113373,7 @@ async function $do$g(client, id, api_version, options) {
       charEncoding: "percent"
     })
   };
-  const path3 = pathToFunc("/{api_version}/triggers/{id}")(pathParams);
+  const path5 = pathToFunc("/{api_version}/triggers/{id}")(pathParams);
   const headers = new Headers(compactMap({
     Accept: "application/json"
   }));
@@ -113403,7 +113403,7 @@ async function $do$g(client, id, api_version, options) {
     security: requestSecurity,
     method: "DELETE",
     baseURL: options === null || options === void 0 ? void 0 : options.server_url,
-    path: path3,
+    path: path5,
     headers,
     body,
     userAgent: client._options.user_agent,
@@ -113447,7 +113447,7 @@ async function $do$f(client, id, api_version, options) {
       charEncoding: "percent"
     })
   };
-  const path3 = pathToFunc("/{api_version}/triggers/{id}")(pathParams);
+  const path5 = pathToFunc("/{api_version}/triggers/{id}")(pathParams);
   const headers = new Headers(compactMap({
     Accept: "application/json"
   }));
@@ -113477,7 +113477,7 @@ async function $do$f(client, id, api_version, options) {
     security: requestSecurity,
     method: "GET",
     baseURL: options === null || options === void 0 ? void 0 : options.server_url,
-    path: path3,
+    path: path5,
     headers,
     body,
     userAgent: client._options.user_agent,
@@ -113523,7 +113523,7 @@ async function $do$e(client, trigger_id, api_version, page_size, page_token, opt
       charEncoding: "percent"
     })
   };
-  const path3 = pathToFunc("/{api_version}/triggers/{triggerId}/executions")(pathParams);
+  const path5 = pathToFunc("/{api_version}/triggers/{triggerId}/executions")(pathParams);
   const query = encodeFormQuery({
     "page_size": payload.page_size,
     "page_token": payload.page_token
@@ -113557,7 +113557,7 @@ async function $do$e(client, trigger_id, api_version, page_size, page_token, opt
     security: requestSecurity,
     method: "GET",
     baseURL: options === null || options === void 0 ? void 0 : options.server_url,
-    path: path3,
+    path: path5,
     headers,
     query,
     body,
@@ -113600,7 +113600,7 @@ async function $do$d(client, api_version, filter, page_size, page_token, options
   const pathParams = {
     api_version: encodeSimple("api_version", (_a4 = payload === null || payload === void 0 ? void 0 : payload.api_version) !== null && _a4 !== void 0 ? _a4 : client._options.api_version, { explode: false, charEncoding: "percent" })
   };
-  const path3 = pathToFunc("/{api_version}/triggers")(pathParams);
+  const path5 = pathToFunc("/{api_version}/triggers")(pathParams);
   const query = encodeFormQuery({
     "filter": payload === null || payload === void 0 ? void 0 : payload.filter,
     "page_size": payload === null || payload === void 0 ? void 0 : payload.page_size,
@@ -113635,7 +113635,7 @@ async function $do$d(client, api_version, filter, page_size, page_token, options
     security: requestSecurity,
     method: "GET",
     baseURL: options === null || options === void 0 ? void 0 : options.server_url,
-    path: path3,
+    path: path5,
     headers,
     query,
     body,
@@ -113680,7 +113680,7 @@ async function $do$c(client, trigger_id, api_version, options) {
       charEncoding: "percent"
     })
   };
-  const path3 = pathToFunc("/{api_version}/triggers/{triggerId}/executions")(pathParams);
+  const path5 = pathToFunc("/{api_version}/triggers/{triggerId}/executions")(pathParams);
   const headers = new Headers(compactMap({
     Accept: "application/json"
   }));
@@ -113710,7 +113710,7 @@ async function $do$c(client, trigger_id, api_version, options) {
     security: requestSecurity,
     method: "POST",
     baseURL: options === null || options === void 0 ? void 0 : options.server_url,
-    path: path3,
+    path: path5,
     headers,
     body,
     userAgent: client._options.user_agent,
@@ -113755,7 +113755,7 @@ async function $do$b(client, id, body, api_version, options) {
       charEncoding: "percent"
     })
   };
-  const path3 = pathToFunc("/{api_version}/triggers/{id}")(pathParams);
+  const path5 = pathToFunc("/{api_version}/triggers/{id}")(pathParams);
   const headers = new Headers(compactMap({
     "Content-Type": "application/json",
     Accept: "application/json"
@@ -113786,7 +113786,7 @@ async function $do$b(client, id, body, api_version, options) {
     security: requestSecurity,
     method: "PATCH",
     baseURL: options === null || options === void 0 ? void 0 : options.server_url,
-    path: path3,
+    path: path5,
     headers,
     body: body$,
     userAgent: client._options.user_agent,
@@ -113873,7 +113873,7 @@ async function $do$a(client, body, api_version, options) {
   const pathParams = {
     api_version: encodeSimple("api_version", (_a4 = payload.api_version) !== null && _a4 !== void 0 ? _a4 : client._options.api_version, { explode: false, charEncoding: "percent" })
   };
-  const path3 = pathToFunc("/{api_version}/voices")(pathParams);
+  const path5 = pathToFunc("/{api_version}/voices")(pathParams);
   const headers = new Headers(compactMap({
     "Content-Type": "application/json",
     Accept: "application/json"
@@ -113904,7 +113904,7 @@ async function $do$a(client, body, api_version, options) {
     security: requestSecurity,
     method: "POST",
     baseURL: options === null || options === void 0 ? void 0 : options.server_url,
-    path: path3,
+    path: path5,
     headers,
     body: body$,
     userAgent: client._options.user_agent,
@@ -113948,7 +113948,7 @@ async function $do$9(client, id, api_version, options) {
       charEncoding: "percent"
     })
   };
-  const path3 = pathToFunc("/{api_version}/voices/{voicesId}")(pathParams);
+  const path5 = pathToFunc("/{api_version}/voices/{voicesId}")(pathParams);
   const headers = new Headers(compactMap({
     Accept: "application/json"
   }));
@@ -113978,7 +113978,7 @@ async function $do$9(client, id, api_version, options) {
     security: requestSecurity,
     method: "DELETE",
     baseURL: options === null || options === void 0 ? void 0 : options.server_url,
-    path: path3,
+    path: path5,
     headers,
     body,
     userAgent: client._options.user_agent,
@@ -114022,7 +114022,7 @@ async function $do$8(client, id, api_version, options) {
       charEncoding: "percent"
     })
   };
-  const path3 = pathToFunc("/{api_version}/voices/{voicesId}")(pathParams);
+  const path5 = pathToFunc("/{api_version}/voices/{voicesId}")(pathParams);
   const headers = new Headers(compactMap({
     Accept: "application/json"
   }));
@@ -114052,7 +114052,7 @@ async function $do$8(client, id, api_version, options) {
     security: requestSecurity,
     method: "GET",
     baseURL: options === null || options === void 0 ? void 0 : options.server_url,
-    path: path3,
+    path: path5,
     headers,
     body,
     userAgent: client._options.user_agent,
@@ -114102,7 +114102,7 @@ async function $do$7(client, api_version, accent, contexts, gender, language_cod
   const pathParams = {
     api_version: encodeSimple("api_version", (_a4 = payload === null || payload === void 0 ? void 0 : payload.api_version) !== null && _a4 !== void 0 ? _a4 : client._options.api_version, { explode: false, charEncoding: "percent" })
   };
-  const path3 = pathToFunc("/{api_version}/voices")(pathParams);
+  const path5 = pathToFunc("/{api_version}/voices")(pathParams);
   const query = encodeFormQuery({
     "accent": payload === null || payload === void 0 ? void 0 : payload.accent,
     "context": payload === null || payload === void 0 ? void 0 : payload.contexts,
@@ -114145,7 +114145,7 @@ async function $do$7(client, api_version, accent, contexts, gender, language_cod
     security: requestSecurity,
     method: "GET",
     baseURL: options === null || options === void 0 ? void 0 : options.server_url,
-    path: path3,
+    path: path5,
     headers,
     query,
     body,
@@ -114218,7 +114218,7 @@ async function $do$6(client, body, api_version, options) {
   const pathParams = {
     api_version: encodeSimple("api_version", (_a4 = payload.api_version) !== null && _a4 !== void 0 ? _a4 : client._options.api_version, { explode: false, charEncoding: "percent" })
   };
-  const path3 = pathToFunc("/{api_version}/webhooks")(pathParams);
+  const path5 = pathToFunc("/{api_version}/webhooks")(pathParams);
   const headers = new Headers(compactMap({
     "Content-Type": "application/json",
     Accept: "application/json"
@@ -114249,7 +114249,7 @@ async function $do$6(client, body, api_version, options) {
     security: requestSecurity,
     method: "POST",
     baseURL: options === null || options === void 0 ? void 0 : options.server_url,
-    path: path3,
+    path: path5,
     headers,
     body: body$,
     userAgent: client._options.user_agent,
@@ -114293,7 +114293,7 @@ async function $do$5(client, id, api_version, options) {
       charEncoding: "percent"
     })
   };
-  const path3 = pathToFunc("/{api_version}/webhooks/{id}")(pathParams);
+  const path5 = pathToFunc("/{api_version}/webhooks/{id}")(pathParams);
   const headers = new Headers(compactMap({
     Accept: "application/json"
   }));
@@ -114323,7 +114323,7 @@ async function $do$5(client, id, api_version, options) {
     security: requestSecurity,
     method: "DELETE",
     baseURL: options === null || options === void 0 ? void 0 : options.server_url,
-    path: path3,
+    path: path5,
     headers,
     body,
     userAgent: client._options.user_agent,
@@ -114367,7 +114367,7 @@ async function $do$4(client, id, api_version, options) {
       charEncoding: "percent"
     })
   };
-  const path3 = pathToFunc("/{api_version}/webhooks/{id}")(pathParams);
+  const path5 = pathToFunc("/{api_version}/webhooks/{id}")(pathParams);
   const headers = new Headers(compactMap({
     Accept: "application/json"
   }));
@@ -114397,7 +114397,7 @@ async function $do$4(client, id, api_version, options) {
     security: requestSecurity,
     method: "GET",
     baseURL: options === null || options === void 0 ? void 0 : options.server_url,
-    path: path3,
+    path: path5,
     headers,
     body,
     userAgent: client._options.user_agent,
@@ -114438,7 +114438,7 @@ async function $do$3(client, api_version, page_size, page_token, options) {
   const pathParams = {
     api_version: encodeSimple("api_version", (_a4 = payload === null || payload === void 0 ? void 0 : payload.api_version) !== null && _a4 !== void 0 ? _a4 : client._options.api_version, { explode: false, charEncoding: "percent" })
   };
-  const path3 = pathToFunc("/{api_version}/webhooks")(pathParams);
+  const path5 = pathToFunc("/{api_version}/webhooks")(pathParams);
   const query = encodeFormQuery({
     "page_size": payload === null || payload === void 0 ? void 0 : payload.page_size,
     "page_token": payload === null || payload === void 0 ? void 0 : payload.page_token
@@ -114472,7 +114472,7 @@ async function $do$3(client, api_version, page_size, page_token, options) {
     security: requestSecurity,
     method: "GET",
     baseURL: options === null || options === void 0 ? void 0 : options.server_url,
-    path: path3,
+    path: path5,
     headers,
     query,
     body,
@@ -114518,7 +114518,7 @@ async function $do$2(client, id, api_version, body, options) {
       charEncoding: "percent"
     })
   };
-  const path3 = pathToFunc("/{api_version}/webhooks/{id}:ping")(pathParams);
+  const path5 = pathToFunc("/{api_version}/webhooks/{id}:ping")(pathParams);
   const headers = new Headers(compactMap({
     "Content-Type": "application/json",
     Accept: "application/json"
@@ -114549,7 +114549,7 @@ async function $do$2(client, id, api_version, body, options) {
     security: requestSecurity,
     method: "POST",
     baseURL: options === null || options === void 0 ? void 0 : options.server_url,
-    path: path3,
+    path: path5,
     headers,
     body: body$,
     userAgent: client._options.user_agent,
@@ -114594,7 +114594,7 @@ async function $do$1(client, id, body, api_version, options) {
       charEncoding: "percent"
     })
   };
-  const path3 = pathToFunc("/{api_version}/webhooks/{id}:rotateSigningSecret")(pathParams);
+  const path5 = pathToFunc("/{api_version}/webhooks/{id}:rotateSigningSecret")(pathParams);
   const headers = new Headers(compactMap({
     "Content-Type": "application/json",
     Accept: "application/json"
@@ -114625,7 +114625,7 @@ async function $do$1(client, id, body, api_version, options) {
     security: requestSecurity,
     method: "POST",
     baseURL: options === null || options === void 0 ? void 0 : options.server_url,
-    path: path3,
+    path: path5,
     headers,
     body: body$,
     userAgent: client._options.user_agent,
@@ -114671,7 +114671,7 @@ async function $do(client, id, body, api_version, update_mask, options) {
       charEncoding: "percent"
     })
   };
-  const path3 = pathToFunc("/{api_version}/webhooks/{id}")(pathParams);
+  const path5 = pathToFunc("/{api_version}/webhooks/{id}")(pathParams);
   const query = encodeFormQuery({
     "update_mask": payload.update_mask
   });
@@ -114705,7 +114705,7 @@ async function $do(client, id, body, api_version, update_mask, options) {
     security: requestSecurity,
     method: "PATCH",
     baseURL: options === null || options === void 0 ? void 0 : options.server_url,
-    path: path3,
+    path: path5,
     headers,
     query,
     body: body$,
@@ -115419,8 +115419,8 @@ var GeminiNextGenEnvironmentFiles = class {
       try {
         const req = globalThis.require;
         if (req) {
-          const fs4 = req("fs");
-          buffer = fs4.readFileSync(params.file);
+          const fs6 = req("fs");
+          buffer = fs6.readFileSync(params.file);
         }
       } catch (_j) {
       }
@@ -115428,8 +115428,8 @@ var GeminiNextGenEnvironmentFiles = class {
         try {
           const mod = (_b = (_a4 = globalThis.process.mainModule) === null || _a4 === void 0 ? void 0 : _a4.require) !== null && _b !== void 0 ? _b : globalThis.require;
           if (mod) {
-            const fs4 = mod("fs");
-            buffer = fs4.readFileSync(params.file);
+            const fs6 = mod("fs");
+            buffer = fs6.readFileSync(params.file);
           }
         } catch (_k) {
         }
@@ -121132,15 +121132,15 @@ var ApiClient = class {
       throw new Error("HTTP options are not correctly set.");
     }
   }
-  resolveApiVersionInPath(path3, apiVersion) {
+  resolveApiVersionInPath(path5, apiVersion) {
     const placeholder = "{api_version}";
     if (apiVersion !== "") {
-      return path3.replaceAll(placeholder, apiVersion);
+      return path5.replaceAll(placeholder, apiVersion);
     }
-    return path3.replaceAll(`${placeholder}/`, "").replaceAll(`/${placeholder}`, "").replaceAll(placeholder, "");
+    return path5.replaceAll(`${placeholder}/`, "").replaceAll(`/${placeholder}`, "").replaceAll(placeholder, "");
   }
-  constructUrl(path3, httpOptions, prependProjectLocation) {
-    if (path3.includes("{api_version}")) {
+  constructUrl(path5, httpOptions, prependProjectLocation) {
+    if (path5.includes("{api_version}")) {
       if (!httpOptions || httpOptions.baseUrl === void 0 || httpOptions.apiVersion === void 0) {
         throw new Error("HTTP options are not correctly set.");
       }
@@ -121149,7 +121149,7 @@ var ApiClient = class {
       if (prependProjectLocation) {
         urlElement2.push(this.getBaseResourcePath());
       }
-      const resolvedPath = this.resolveApiVersionInPath(path3, httpOptions.apiVersion);
+      const resolvedPath = this.resolveApiVersionInPath(path5, httpOptions.apiVersion);
       if (resolvedPath !== "") {
         urlElement2.push(resolvedPath);
       }
@@ -121159,8 +121159,8 @@ var ApiClient = class {
     if (prependProjectLocation) {
       urlElement.push(this.getBaseResourcePath());
     }
-    if (path3 !== "") {
-      urlElement.push(path3);
+    if (path5 !== "") {
+      urlElement.push(path5);
     }
     const url2 = new URL(`${urlElement.join("/")}`);
     return url2;
@@ -121462,13 +121462,13 @@ var ApiClient = class {
     if (mimeType === void 0 || mimeType === "") {
       throw new Error("Can not determine mimeType. Please provide mimeType in the config.");
     }
-    const path3 = `upload/{api_version}/${fileSearchStoreName}:uploadToFileSearchStore`;
+    const path5 = `upload/{api_version}/${fileSearchStoreName}:uploadToFileSearchStore`;
     const fileName = this.getFileName(file2);
     const body = {};
     if (config2 != null) {
       uploadToFileSearchStoreConfigToMldev(config2, body);
     }
-    const uploadUrl = await this.fetchUploadUrl(path3, sizeBytes, mimeType, fileName, body, config2 === null || config2 === void 0 ? void 0 : config2.httpOptions);
+    const uploadUrl = await this.fetchUploadUrl(path5, sizeBytes, mimeType, fileName, body, config2 === null || config2 === void 0 ? void 0 : config2.httpOptions);
     return uploader.uploadToFileSearchStore(file2, uploadUrl, this);
   }
   /**
@@ -121481,11 +121481,11 @@ var ApiClient = class {
     const downloader = this.clientOptions.downloader;
     await downloader.download(params, this);
   }
-  async fetchUploadUrl(path3, sizeBytes, mimeType, fileName, body, configHttpOptions) {
+  async fetchUploadUrl(path5, sizeBytes, mimeType, fileName, body, configHttpOptions) {
     var _a4;
     const httpOptions = Object.assign(Object.assign({}, configHttpOptions), { headers: Object.assign(Object.assign(Object.assign({}, configHttpOptions === null || configHttpOptions === void 0 ? void 0 : configHttpOptions.headers), { "Content-Type": "application/json", "X-Goog-Upload-Protocol": "resumable", "X-Goog-Upload-Command": "start", "X-Goog-Upload-Header-Content-Length": `${sizeBytes}`, "X-Goog-Upload-Header-Content-Type": `${mimeType}` }), fileName ? { "X-Goog-Upload-File-Name": fileName } : {}) });
     const httpResponse = await this.request({
-      path: path3,
+      path: path5,
       body: JSON.stringify(body),
       httpMethod: "POST",
       httpOptions
@@ -123278,16 +123278,16 @@ var Models = class _Models extends BaseModule {
   async generateContentInternal(params) {
     var _a4, _b, _c, _d;
     let response;
-    let path3 = "";
+    let path5 = "";
     let queryParams = {};
     if (this.apiClient.isVertexAI()) {
       const body = generateContentParametersToVertex(this.apiClient, params);
-      path3 = formatMap("{model}:generateContent", body["_url"]);
+      path5 = formatMap("{model}:generateContent", body["_url"]);
       queryParams = body["_query"];
       delete body["_url"];
       delete body["_query"];
       response = this.apiClient.request({
-        path: path3,
+        path: path5,
         queryParams,
         body: JSON.stringify(body),
         httpMethod: "POST",
@@ -123310,12 +123310,12 @@ var Models = class _Models extends BaseModule {
       });
     } else {
       const body = generateContentParametersToMldev(this.apiClient, params);
-      path3 = formatMap("{model}:generateContent", body["_url"]);
+      path5 = formatMap("{model}:generateContent", body["_url"]);
       queryParams = body["_query"];
       delete body["_url"];
       delete body["_query"];
       response = this.apiClient.request({
-        path: path3,
+        path: path5,
         queryParams,
         body: JSON.stringify(body),
         httpMethod: "POST",
@@ -123341,17 +123341,17 @@ var Models = class _Models extends BaseModule {
   async generateContentStreamInternal(params) {
     var _a4, _b, _c, _d;
     let response;
-    let path3 = "";
+    let path5 = "";
     let queryParams = {};
     if (this.apiClient.isVertexAI()) {
       const body = generateContentParametersToVertex(this.apiClient, params);
-      path3 = formatMap("{model}:streamGenerateContent?alt=sse", body["_url"]);
+      path5 = formatMap("{model}:streamGenerateContent?alt=sse", body["_url"]);
       queryParams = body["_query"];
       delete body["_url"];
       delete body["_query"];
       const apiClient = this.apiClient;
       response = apiClient.requestStream({
-        path: path3,
+        path: path5,
         queryParams,
         body: JSON.stringify(body),
         httpMethod: "POST",
@@ -123387,13 +123387,13 @@ var Models = class _Models extends BaseModule {
       });
     } else {
       const body = generateContentParametersToMldev(this.apiClient, params);
-      path3 = formatMap("{model}:streamGenerateContent?alt=sse", body["_url"]);
+      path5 = formatMap("{model}:streamGenerateContent?alt=sse", body["_url"]);
       queryParams = body["_query"];
       delete body["_url"];
       delete body["_query"];
       const apiClient = this.apiClient;
       response = apiClient.requestStream({
-        path: path3,
+        path: path5,
         queryParams,
         body: JSON.stringify(body),
         httpMethod: "POST",
@@ -123453,7 +123453,7 @@ var Models = class _Models extends BaseModule {
   async embedContentInternal(params) {
     var _a4, _b, _c, _d;
     let response;
-    let path3 = "";
+    let path5 = "";
     let queryParams = {};
     if (this.apiClient.isVertexAI()) {
       const body = embedContentParametersPrivateToVertex(this.apiClient, params, params);
@@ -123463,12 +123463,12 @@ var Models = class _Models extends BaseModule {
       } else if (params.embeddingApiType === EmbeddingApiType.EMBED_CONTENT) {
         endpointUrl = "{model}:embedContent";
       }
-      path3 = formatMap(endpointUrl, body["_url"]);
+      path5 = formatMap(endpointUrl, body["_url"]);
       queryParams = body["_query"];
       delete body["_url"];
       delete body["_query"];
       response = this.apiClient.request({
-        path: path3,
+        path: path5,
         queryParams,
         body: JSON.stringify(body),
         httpMethod: "POST",
@@ -123491,12 +123491,12 @@ var Models = class _Models extends BaseModule {
       });
     } else {
       const body = embedContentParametersPrivateToMldev(this.apiClient, params);
-      path3 = formatMap("{model}:batchEmbedContents", body["_url"]);
+      path5 = formatMap("{model}:batchEmbedContents", body["_url"]);
       queryParams = body["_query"];
       delete body["_url"];
       delete body["_query"];
       response = this.apiClient.request({
-        path: path3,
+        path: path5,
         queryParams,
         body: JSON.stringify(body),
         httpMethod: "POST",
@@ -123525,16 +123525,16 @@ var Models = class _Models extends BaseModule {
   async generateImagesInternal(params) {
     var _a4, _b;
     let response;
-    let path3 = "";
+    let path5 = "";
     let queryParams = {};
     if (this.apiClient.isVertexAI()) {
       const body = generateImagesParametersToVertex(this.apiClient, params);
-      path3 = formatMap("{model}:predict", body["_url"]);
+      path5 = formatMap("{model}:predict", body["_url"]);
       queryParams = body["_query"];
       delete body["_url"];
       delete body["_query"];
       response = this.apiClient.request({
-        path: path3,
+        path: path5,
         queryParams,
         body: JSON.stringify(body),
         httpMethod: "POST",
@@ -123565,16 +123565,16 @@ var Models = class _Models extends BaseModule {
   async editImageInternal(params) {
     var _a4, _b;
     let response;
-    let path3 = "";
+    let path5 = "";
     let queryParams = {};
     if (this.apiClient.isVertexAI()) {
       const body = editImageParametersInternalToVertex(this.apiClient, params);
-      path3 = formatMap("{model}:predict", body["_url"]);
+      path5 = formatMap("{model}:predict", body["_url"]);
       queryParams = body["_query"];
       delete body["_url"];
       delete body["_query"];
       response = this.apiClient.request({
-        path: path3,
+        path: path5,
         queryParams,
         body: JSON.stringify(body),
         httpMethod: "POST",
@@ -123605,16 +123605,16 @@ var Models = class _Models extends BaseModule {
   async upscaleImageInternal(params) {
     var _a4, _b;
     let response;
-    let path3 = "";
+    let path5 = "";
     let queryParams = {};
     if (this.apiClient.isVertexAI()) {
       const body = upscaleImageAPIParametersInternalToVertex(this.apiClient, params);
-      path3 = formatMap("{model}:predict", body["_url"]);
+      path5 = formatMap("{model}:predict", body["_url"]);
       queryParams = body["_query"];
       delete body["_url"];
       delete body["_query"];
       response = this.apiClient.request({
-        path: path3,
+        path: path5,
         queryParams,
         body: JSON.stringify(body),
         httpMethod: "POST",
@@ -123666,16 +123666,16 @@ var Models = class _Models extends BaseModule {
   async recontextImage(params) {
     var _a4, _b;
     let response;
-    let path3 = "";
+    let path5 = "";
     let queryParams = {};
     if (this.apiClient.isVertexAI()) {
       const body = recontextImageParametersToVertex(this.apiClient, params);
-      path3 = formatMap("{model}:predict", body["_url"]);
+      path5 = formatMap("{model}:predict", body["_url"]);
       queryParams = body["_query"];
       delete body["_url"];
       delete body["_query"];
       response = this.apiClient.request({
-        path: path3,
+        path: path5,
         queryParams,
         body: JSON.stringify(body),
         httpMethod: "POST",
@@ -123717,16 +123717,16 @@ var Models = class _Models extends BaseModule {
   async segmentImage(params) {
     var _a4, _b;
     let response;
-    let path3 = "";
+    let path5 = "";
     let queryParams = {};
     if (this.apiClient.isVertexAI()) {
       const body = segmentImageParametersToVertex(this.apiClient, params);
-      path3 = formatMap("{model}:predict", body["_url"]);
+      path5 = formatMap("{model}:predict", body["_url"]);
       queryParams = body["_query"];
       delete body["_url"];
       delete body["_query"];
       response = this.apiClient.request({
-        path: path3,
+        path: path5,
         queryParams,
         body: JSON.stringify(body),
         httpMethod: "POST",
@@ -123756,16 +123756,16 @@ var Models = class _Models extends BaseModule {
   async get(params) {
     var _a4, _b, _c, _d;
     let response;
-    let path3 = "";
+    let path5 = "";
     let queryParams = {};
     if (this.apiClient.isVertexAI()) {
       const body = getModelParametersToVertex(this.apiClient, params);
-      path3 = formatMap("{name}", body["_url"]);
+      path5 = formatMap("{name}", body["_url"]);
       queryParams = body["_query"];
       delete body["_url"];
       delete body["_query"];
       response = this.apiClient.request({
-        path: path3,
+        path: path5,
         queryParams,
         body: JSON.stringify(body),
         httpMethod: "GET",
@@ -123780,12 +123780,12 @@ var Models = class _Models extends BaseModule {
       });
     } else {
       const body = getModelParametersToMldev(this.apiClient, params);
-      path3 = formatMap("{name}", body["_url"]);
+      path5 = formatMap("{name}", body["_url"]);
       queryParams = body["_query"];
       delete body["_url"];
       delete body["_query"];
       response = this.apiClient.request({
-        path: path3,
+        path: path5,
         queryParams,
         body: JSON.stringify(body),
         httpMethod: "GET",
@@ -123803,16 +123803,16 @@ var Models = class _Models extends BaseModule {
   async listInternal(params) {
     var _a4, _b, _c, _d;
     let response;
-    let path3 = "";
+    let path5 = "";
     let queryParams = {};
     if (this.apiClient.isVertexAI()) {
       const body = listModelsParametersToVertex(this.apiClient, params);
-      path3 = formatMap("{models_url}", body["_url"]);
+      path5 = formatMap("{models_url}", body["_url"]);
       queryParams = body["_query"];
       delete body["_url"];
       delete body["_query"];
       response = this.apiClient.request({
-        path: path3,
+        path: path5,
         queryParams,
         body: JSON.stringify(body),
         httpMethod: "GET",
@@ -123835,12 +123835,12 @@ var Models = class _Models extends BaseModule {
       });
     } else {
       const body = listModelsParametersToMldev(this.apiClient, params);
-      path3 = formatMap("{models_url}", body["_url"]);
+      path5 = formatMap("{models_url}", body["_url"]);
       queryParams = body["_query"];
       delete body["_url"];
       delete body["_query"];
       response = this.apiClient.request({
-        path: path3,
+        path: path5,
         queryParams,
         body: JSON.stringify(body),
         httpMethod: "GET",
@@ -123883,16 +123883,16 @@ var Models = class _Models extends BaseModule {
   async update(params) {
     var _a4, _b, _c, _d;
     let response;
-    let path3 = "";
+    let path5 = "";
     let queryParams = {};
     if (this.apiClient.isVertexAI()) {
       const body = updateModelParametersToVertex(this.apiClient, params);
-      path3 = formatMap("{model}", body["_url"]);
+      path5 = formatMap("{model}", body["_url"]);
       queryParams = body["_query"];
       delete body["_url"];
       delete body["_query"];
       response = this.apiClient.request({
-        path: path3,
+        path: path5,
         queryParams,
         body: JSON.stringify(body),
         httpMethod: "PATCH",
@@ -123907,12 +123907,12 @@ var Models = class _Models extends BaseModule {
       });
     } else {
       const body = updateModelParametersToMldev(this.apiClient, params);
-      path3 = formatMap("{name}", body["_url"]);
+      path5 = formatMap("{name}", body["_url"]);
       queryParams = body["_query"];
       delete body["_url"];
       delete body["_query"];
       response = this.apiClient.request({
-        path: path3,
+        path: path5,
         queryParams,
         body: JSON.stringify(body),
         httpMethod: "PATCH",
@@ -123941,16 +123941,16 @@ var Models = class _Models extends BaseModule {
   async delete(params) {
     var _a4, _b, _c, _d;
     let response;
-    let path3 = "";
+    let path5 = "";
     let queryParams = {};
     if (this.apiClient.isVertexAI()) {
       const body = deleteModelParametersToVertex(this.apiClient, params);
-      path3 = formatMap("{name}", body["_url"]);
+      path5 = formatMap("{name}", body["_url"]);
       queryParams = body["_query"];
       delete body["_url"];
       delete body["_query"];
       response = this.apiClient.request({
-        path: path3,
+        path: path5,
         queryParams,
         body: JSON.stringify(body),
         httpMethod: "DELETE",
@@ -123973,12 +123973,12 @@ var Models = class _Models extends BaseModule {
       });
     } else {
       const body = deleteModelParametersToMldev(this.apiClient, params);
-      path3 = formatMap("{name}", body["_url"]);
+      path5 = formatMap("{name}", body["_url"]);
       queryParams = body["_query"];
       delete body["_url"];
       delete body["_query"];
       response = this.apiClient.request({
-        path: path3,
+        path: path5,
         queryParams,
         body: JSON.stringify(body),
         httpMethod: "DELETE",
@@ -124020,16 +124020,16 @@ var Models = class _Models extends BaseModule {
   async countTokens(params) {
     var _a4, _b, _c, _d;
     let response;
-    let path3 = "";
+    let path5 = "";
     let queryParams = {};
     if (this.apiClient.isVertexAI()) {
       const body = countTokensParametersToVertex(this.apiClient, params);
-      path3 = formatMap("{model}:countTokens", body["_url"]);
+      path5 = formatMap("{model}:countTokens", body["_url"]);
       queryParams = body["_query"];
       delete body["_url"];
       delete body["_query"];
       response = this.apiClient.request({
-        path: path3,
+        path: path5,
         queryParams,
         body: JSON.stringify(body),
         httpMethod: "POST",
@@ -124052,12 +124052,12 @@ var Models = class _Models extends BaseModule {
       });
     } else {
       const body = countTokensParametersToMldev(this.apiClient, params);
-      path3 = formatMap("{model}:countTokens", body["_url"]);
+      path5 = formatMap("{model}:countTokens", body["_url"]);
       queryParams = body["_query"];
       delete body["_url"];
       delete body["_query"];
       response = this.apiClient.request({
-        path: path3,
+        path: path5,
         queryParams,
         body: JSON.stringify(body),
         httpMethod: "POST",
@@ -124101,16 +124101,16 @@ var Models = class _Models extends BaseModule {
   async computeTokens(params) {
     var _a4, _b;
     let response;
-    let path3 = "";
+    let path5 = "";
     let queryParams = {};
     if (this.apiClient.isVertexAI()) {
       const body = computeTokensParametersToVertex(this.apiClient, params);
-      path3 = formatMap("{model}:computeTokens", body["_url"]);
+      path5 = formatMap("{model}:computeTokens", body["_url"]);
       queryParams = body["_query"];
       delete body["_url"];
       delete body["_query"];
       response = this.apiClient.request({
-        path: path3,
+        path: path5,
         queryParams,
         body: JSON.stringify(body),
         httpMethod: "POST",
@@ -124141,16 +124141,16 @@ var Models = class _Models extends BaseModule {
   async generateVideosInternal(params) {
     var _a4, _b;
     let response;
-    let path3 = "";
+    let path5 = "";
     let queryParams = {};
     if (this.apiClient.isVertexAI()) {
       const body = generateVideosParametersToVertex(this.apiClient, params);
-      path3 = formatMap("{model}:predictLongRunning", body["_url"]);
+      path5 = formatMap("{model}:predictLongRunning", body["_url"]);
       queryParams = body["_query"];
       delete body["_url"];
       delete body["_query"];
       response = this.apiClient.request({
-        path: path3,
+        path: path5,
         queryParams,
         body: JSON.stringify(body),
         httpMethod: "POST",
@@ -124257,16 +124257,16 @@ var Operations = class extends BaseModule {
   async getVideosOperationInternal(params) {
     var _a4, _b, _c, _d;
     let response;
-    let path3 = "";
+    let path5 = "";
     let queryParams = {};
     if (this.apiClient.isVertexAI()) {
       const body = getOperationParametersToVertex(params);
-      path3 = formatMap("{operationName}", body["_url"]);
+      path5 = formatMap("{operationName}", body["_url"]);
       queryParams = body["_query"];
       delete body["_url"];
       delete body["_query"];
       response = this.apiClient.request({
-        path: path3,
+        path: path5,
         queryParams,
         body: JSON.stringify(body),
         httpMethod: "GET",
@@ -124278,12 +124278,12 @@ var Operations = class extends BaseModule {
       return response;
     } else {
       const body = getOperationParametersToMldev(params);
-      path3 = formatMap("{operationName}", body["_url"]);
+      path5 = formatMap("{operationName}", body["_url"]);
       queryParams = body["_query"];
       delete body["_url"];
       delete body["_query"];
       response = this.apiClient.request({
-        path: path3,
+        path: path5,
         queryParams,
         body: JSON.stringify(body),
         httpMethod: "GET",
@@ -124298,16 +124298,16 @@ var Operations = class extends BaseModule {
   async fetchPredictVideosOperationInternal(params) {
     var _a4, _b;
     let response;
-    let path3 = "";
+    let path5 = "";
     let queryParams = {};
     if (this.apiClient.isVertexAI()) {
       const body = fetchPredictOperationParametersToVertex(params);
-      path3 = formatMap("{resourceName}:fetchPredictOperation", body["_url"]);
+      path5 = formatMap("{resourceName}:fetchPredictOperation", body["_url"]);
       queryParams = body["_query"];
       delete body["_url"];
       delete body["_query"];
       response = this.apiClient.request({
-        path: path3,
+        path: path5,
         queryParams,
         body: JSON.stringify(body),
         httpMethod: "POST",
@@ -124988,20 +124988,20 @@ var Tokens = class extends BaseModule {
   async create(params) {
     var _a4, _b;
     let response;
-    let path3 = "";
+    let path5 = "";
     let queryParams = {};
     if (this.apiClient.isVertexAI()) {
       throw new Error("The client.tokens.create method is only supported by the Gemini Developer API.");
     } else {
       const body = createAuthTokenParametersToMldev(this.apiClient, params);
-      path3 = formatMap("auth_tokens", body["_url"]);
+      path5 = formatMap("auth_tokens", body["_url"]);
       queryParams = body["_query"];
       delete body["config"];
       delete body["_url"];
       delete body["_query"];
       const transformedBody = convertBidiSetupToTokenSetup(body, params.config);
       response = this.apiClient.request({
-        path: path3,
+        path: path5,
         queryParams,
         body: JSON.stringify(transformedBody),
         httpMethod: "POST",
@@ -125111,18 +125111,18 @@ var Documents = class extends BaseModule {
   async get(params) {
     var _a4, _b;
     let response;
-    let path3 = "";
+    let path5 = "";
     let queryParams = {};
     if (this.apiClient.isVertexAI()) {
       throw new Error("This method is only supported by the Gemini Developer API.");
     } else {
       const body = getDocumentParametersToMldev(params);
-      path3 = formatMap("{name}", body["_url"]);
+      path5 = formatMap("{name}", body["_url"]);
       queryParams = body["_query"];
       delete body["_url"];
       delete body["_query"];
       response = this.apiClient.request({
-        path: path3,
+        path: path5,
         queryParams,
         body: JSON.stringify(body),
         httpMethod: "GET",
@@ -125143,18 +125143,18 @@ var Documents = class extends BaseModule {
    */
   async delete(params) {
     var _a4, _b;
-    let path3 = "";
+    let path5 = "";
     let queryParams = {};
     if (this.apiClient.isVertexAI()) {
       throw new Error("This method is only supported by the Gemini Developer API.");
     } else {
       const body = deleteDocumentParametersToMldev(params);
-      path3 = formatMap("{name}", body["_url"]);
+      path5 = formatMap("{name}", body["_url"]);
       queryParams = body["_query"];
       delete body["_url"];
       delete body["_query"];
       await this.apiClient.request({
-        path: path3,
+        path: path5,
         queryParams,
         body: JSON.stringify(body),
         httpMethod: "DELETE",
@@ -125166,18 +125166,18 @@ var Documents = class extends BaseModule {
   async listInternal(params) {
     var _a4, _b;
     let response;
-    let path3 = "";
+    let path5 = "";
     let queryParams = {};
     if (this.apiClient.isVertexAI()) {
       throw new Error("This method is only supported by the Gemini Developer API.");
     } else {
       const body = listDocumentsParametersToMldev(params);
-      path3 = formatMap("{parent}/documents", body["_url"]);
+      path5 = formatMap("{parent}/documents", body["_url"]);
       queryParams = body["_query"];
       delete body["_url"];
       delete body["_query"];
       response = this.apiClient.request({
-        path: path3,
+        path: path5,
         queryParams,
         body: JSON.stringify(body),
         httpMethod: "GET",
@@ -125294,18 +125294,18 @@ var FileSearchStores = class extends BaseModule {
   async create(params) {
     var _a4, _b;
     let response;
-    let path3 = "";
+    let path5 = "";
     let queryParams = {};
     if (this.apiClient.isVertexAI()) {
       throw new Error("This method is only supported by the Gemini Developer API.");
     } else {
       const body = createFileSearchStoreParametersToMldev(this.apiClient, params);
-      path3 = formatMap("fileSearchStores", body["_url"]);
+      path5 = formatMap("fileSearchStores", body["_url"]);
       queryParams = body["_query"];
       delete body["_url"];
       delete body["_query"];
       response = this.apiClient.request({
-        path: path3,
+        path: path5,
         queryParams,
         body: JSON.stringify(body),
         httpMethod: "POST",
@@ -125328,18 +125328,18 @@ var FileSearchStores = class extends BaseModule {
   async get(params) {
     var _a4, _b;
     let response;
-    let path3 = "";
+    let path5 = "";
     let queryParams = {};
     if (this.apiClient.isVertexAI()) {
       throw new Error("This method is only supported by the Gemini Developer API.");
     } else {
       const body = getFileSearchStoreParametersToMldev(params);
-      path3 = formatMap("{name}", body["_url"]);
+      path5 = formatMap("{name}", body["_url"]);
       queryParams = body["_query"];
       delete body["_url"];
       delete body["_query"];
       response = this.apiClient.request({
-        path: path3,
+        path: path5,
         queryParams,
         body: JSON.stringify(body),
         httpMethod: "GET",
@@ -125360,18 +125360,18 @@ var FileSearchStores = class extends BaseModule {
    */
   async delete(params) {
     var _a4, _b;
-    let path3 = "";
+    let path5 = "";
     let queryParams = {};
     if (this.apiClient.isVertexAI()) {
       throw new Error("This method is only supported by the Gemini Developer API.");
     } else {
       const body = deleteFileSearchStoreParametersToMldev(params);
-      path3 = formatMap("{name}", body["_url"]);
+      path5 = formatMap("{name}", body["_url"]);
       queryParams = body["_query"];
       delete body["_url"];
       delete body["_query"];
       await this.apiClient.request({
-        path: path3,
+        path: path5,
         queryParams,
         body: JSON.stringify(body),
         httpMethod: "DELETE",
@@ -125383,18 +125383,18 @@ var FileSearchStores = class extends BaseModule {
   async listInternal(params) {
     var _a4, _b;
     let response;
-    let path3 = "";
+    let path5 = "";
     let queryParams = {};
     if (this.apiClient.isVertexAI()) {
       throw new Error("This method is only supported by the Gemini Developer API.");
     } else {
       const body = listFileSearchStoresParametersToMldev(params);
-      path3 = formatMap("fileSearchStores", body["_url"]);
+      path5 = formatMap("fileSearchStores", body["_url"]);
       queryParams = body["_query"];
       delete body["_url"];
       delete body["_query"];
       response = this.apiClient.request({
-        path: path3,
+        path: path5,
         queryParams,
         body: JSON.stringify(body),
         httpMethod: "GET",
@@ -125414,18 +125414,18 @@ var FileSearchStores = class extends BaseModule {
   async uploadToFileSearchStoreInternal(params) {
     var _a4, _b;
     let response;
-    let path3 = "";
+    let path5 = "";
     let queryParams = {};
     if (this.apiClient.isVertexAI()) {
       throw new Error("This method is only supported by the Gemini Developer API.");
     } else {
       const body = uploadToFileSearchStoreParametersToMldev(params);
-      path3 = formatMap("upload/{api_version}/{file_search_store_name}:uploadToFileSearchStore", body["_url"]);
+      path5 = formatMap("upload/{api_version}/{file_search_store_name}:uploadToFileSearchStore", body["_url"]);
       queryParams = body["_query"];
       delete body["_url"];
       delete body["_query"];
       response = this.apiClient.request({
-        path: path3,
+        path: path5,
         queryParams,
         body: JSON.stringify(body),
         httpMethod: "POST",
@@ -125453,18 +125453,18 @@ var FileSearchStores = class extends BaseModule {
   async importFile(params) {
     var _a4, _b;
     let response;
-    let path3 = "";
+    let path5 = "";
     let queryParams = {};
     if (this.apiClient.isVertexAI()) {
       throw new Error("This method is only supported by the Gemini Developer API.");
     } else {
       const body = importFileParametersToMldev(params);
-      path3 = formatMap("{file_search_store_name}:importFile", body["_url"]);
+      path5 = formatMap("{file_search_store_name}:importFile", body["_url"]);
       queryParams = body["_query"];
       delete body["_url"];
       delete body["_query"];
       response = this.apiClient.request({
-        path: path3,
+        path: path5,
         queryParams,
         body: JSON.stringify(body),
         httpMethod: "POST",
@@ -127271,16 +127271,16 @@ var Tunings = class extends BaseModule {
   async getInternal(params) {
     var _a4, _b, _c, _d;
     let response;
-    let path3 = "";
+    let path5 = "";
     let queryParams = {};
     if (this.apiClient.isVertexAI()) {
       const body = getTuningJobParametersToVertex(params);
-      path3 = formatMap("{name}", body["_url"]);
+      path5 = formatMap("{name}", body["_url"]);
       queryParams = body["_query"];
       delete body["_url"];
       delete body["_query"];
       response = this.apiClient.request({
-        path: path3,
+        path: path5,
         queryParams,
         body: JSON.stringify(body),
         httpMethod: "GET",
@@ -127301,12 +127301,12 @@ var Tunings = class extends BaseModule {
       });
     } else {
       const body = getTuningJobParametersToMldev(params);
-      path3 = formatMap("{name}", body["_url"]);
+      path5 = formatMap("{name}", body["_url"]);
       queryParams = body["_query"];
       delete body["_url"];
       delete body["_query"];
       response = this.apiClient.request({
-        path: path3,
+        path: path5,
         queryParams,
         body: JSON.stringify(body),
         httpMethod: "GET",
@@ -127330,16 +127330,16 @@ var Tunings = class extends BaseModule {
   async listInternal(params) {
     var _a4, _b;
     let response;
-    let path3 = "";
+    let path5 = "";
     let queryParams = {};
     if (this.apiClient.isVertexAI()) {
       const body = listTuningJobsParametersToVertex(params);
-      path3 = formatMap("tuningJobs", body["_url"]);
+      path5 = formatMap("tuningJobs", body["_url"]);
       queryParams = body["_query"];
       delete body["_url"];
       delete body["_query"];
       response = this.apiClient.request({
-        path: path3,
+        path: path5,
         queryParams,
         body: JSON.stringify(body),
         httpMethod: "GET",
@@ -127378,16 +127378,16 @@ var Tunings = class extends BaseModule {
   async cancel(params) {
     var _a4, _b, _c, _d;
     let response;
-    let path3 = "";
+    let path5 = "";
     let queryParams = {};
     if (this.apiClient.isVertexAI()) {
       const body = cancelTuningJobParametersToVertex(params);
-      path3 = formatMap("{name}:cancel", body["_url"]);
+      path5 = formatMap("{name}:cancel", body["_url"]);
       queryParams = body["_query"];
       delete body["_url"];
       delete body["_query"];
       response = this.apiClient.request({
-        path: path3,
+        path: path5,
         queryParams,
         body: JSON.stringify(body),
         httpMethod: "POST",
@@ -127410,12 +127410,12 @@ var Tunings = class extends BaseModule {
       });
     } else {
       const body = cancelTuningJobParametersToMldev(params);
-      path3 = formatMap("{name}:cancel", body["_url"]);
+      path5 = formatMap("{name}:cancel", body["_url"]);
       queryParams = body["_query"];
       delete body["_url"];
       delete body["_query"];
       response = this.apiClient.request({
-        path: path3,
+        path: path5,
         queryParams,
         body: JSON.stringify(body),
         httpMethod: "POST",
@@ -127441,16 +127441,16 @@ var Tunings = class extends BaseModule {
   async tuneInternal(params) {
     var _a4, _b;
     let response;
-    let path3 = "";
+    let path5 = "";
     let queryParams = {};
     if (this.apiClient.isVertexAI()) {
       const body = createTuningJobParametersPrivateToVertex(params, params);
-      path3 = formatMap("tuningJobs", body["_url"]);
+      path5 = formatMap("tuningJobs", body["_url"]);
       queryParams = body["_query"];
       delete body["_url"];
       delete body["_query"];
       response = this.apiClient.request({
-        path: path3,
+        path: path5,
         queryParams,
         body: JSON.stringify(body),
         httpMethod: "POST",
@@ -127476,18 +127476,18 @@ var Tunings = class extends BaseModule {
   async tuneMldevInternal(params) {
     var _a4, _b;
     let response;
-    let path3 = "";
+    let path5 = "";
     let queryParams = {};
     if (this.apiClient.isVertexAI()) {
       throw new Error("This method is only supported by the Gemini Developer API.");
     } else {
       const body = createTuningJobParametersPrivateToMldev(params);
-      path3 = formatMap("tunedModels", body["_url"]);
+      path5 = formatMap("tunedModels", body["_url"]);
       queryParams = body["_query"];
       delete body["_url"];
       delete body["_query"];
       response = this.apiClient.request({
-        path: path3,
+        path: path5,
         queryParams,
         body: JSON.stringify(body),
         httpMethod: "POST",
@@ -127511,16 +127511,16 @@ var Tunings = class extends BaseModule {
   async validateReward(params) {
     var _a4, _b;
     let response;
-    let path3 = "";
+    let path5 = "";
     let queryParams = {};
     if (this.apiClient.isVertexAI()) {
       const body = validateRewardParametersToVertex(params);
-      path3 = formatMap("{parent}/tuningJobs:validateReinforcementTuningReward", body["_url"]);
+      path5 = formatMap("{parent}/tuningJobs:validateReinforcementTuningReward", body["_url"]);
       queryParams = body["_query"];
       delete body["_url"];
       delete body["_query"];
       response = this.apiClient.request({
-        path: path3,
+        path: path5,
         queryParams,
         body: JSON.stringify(body),
         httpMethod: "POST",
@@ -128439,8 +128439,8 @@ function getErrorMap() {
 
 // node_modules/zod/v3/helpers/parseUtil.js
 var makeIssue = (params) => {
-  const { data, path: path3, errorMaps, issueData } = params;
-  const fullPath = [...path3, ...issueData.path || []];
+  const { data, path: path5, errorMaps, issueData } = params;
+  const fullPath = [...path5, ...issueData.path || []];
   const fullIssue = {
     ...issueData,
     path: fullPath
@@ -128555,11 +128555,11 @@ var errorUtil;
 
 // node_modules/zod/v3/types.js
 var ParseInputLazyPath = class {
-  constructor(parent, value, path3, key) {
+  constructor(parent, value, path5, key) {
     this._cachedPath = [];
     this.parent = parent;
     this.data = value;
-    this._path = path3;
+    this._path = path5;
     this._key = key;
   }
   get path() {
@@ -132514,10 +132514,10 @@ function mergeDefs(...defs) {
 function cloneDef(schema) {
   return mergeDefs(schema._zod.def);
 }
-function getElementAtPath(obj2, path3) {
-  if (!path3)
+function getElementAtPath(obj2, path5) {
+  if (!path5)
     return obj2;
-  return path3.reduce((acc, key) => acc?.[key], obj2);
+  return path5.reduce((acc, key) => acc?.[key], obj2);
 }
 function promiseAllObject(promisesObj) {
   const keys = Object.keys(promisesObj);
@@ -132857,11 +132857,11 @@ function explicitlyAborted(x2, startIndex = 0) {
   }
   return false;
 }
-function prefixIssues(path3, issues) {
+function prefixIssues(path5, issues) {
   return issues.map((iss) => {
     var _a4;
     (_a4 = iss).path ?? (_a4.path = []);
-    iss.path.unshift(path3);
+    iss.path.unshift(path5);
     return iss;
   });
 }
@@ -133323,16 +133323,16 @@ function flattenError(error62, mapper = (issue2) => issue2.message) {
 }
 function formatError(error62, mapper = (issue2) => issue2.message) {
   const fieldErrors = { _errors: [] };
-  const processError = (error63, path3 = []) => {
+  const processError = (error63, path5 = []) => {
     for (const issue2 of error63.issues) {
       if (issue2.code === "invalid_union" && issue2.errors.length) {
-        issue2.errors.map((issues) => processError({ issues }, [...path3, ...issue2.path]));
+        issue2.errors.map((issues) => processError({ issues }, [...path5, ...issue2.path]));
       } else if (issue2.code === "invalid_key") {
-        processError({ issues: issue2.issues }, [...path3, ...issue2.path]);
+        processError({ issues: issue2.issues }, [...path5, ...issue2.path]);
       } else if (issue2.code === "invalid_element") {
-        processError({ issues: issue2.issues }, [...path3, ...issue2.path]);
+        processError({ issues: issue2.issues }, [...path5, ...issue2.path]);
       } else {
-        const fullpath = [...path3, ...issue2.path];
+        const fullpath = [...path5, ...issue2.path];
         if (fullpath.length === 0) {
           fieldErrors._errors.push(mapper(issue2));
         } else {
@@ -133371,17 +133371,17 @@ function formatError(error62, mapper = (issue2) => issue2.message) {
 }
 function treeifyError(error62, mapper = (issue2) => issue2.message) {
   const result = { errors: [] };
-  const processError = (error63, path3 = []) => {
+  const processError = (error63, path5 = []) => {
     var _a4;
     for (const issue2 of error63.issues) {
       if (issue2.code === "invalid_union" && issue2.errors.length) {
-        issue2.errors.map((issues) => processError({ issues }, [...path3, ...issue2.path]));
+        issue2.errors.map((issues) => processError({ issues }, [...path5, ...issue2.path]));
       } else if (issue2.code === "invalid_key") {
-        processError({ issues: issue2.issues }, [...path3, ...issue2.path]);
+        processError({ issues: issue2.issues }, [...path5, ...issue2.path]);
       } else if (issue2.code === "invalid_element") {
-        processError({ issues: issue2.issues }, [...path3, ...issue2.path]);
+        processError({ issues: issue2.issues }, [...path5, ...issue2.path]);
       } else {
-        const fullpath = [...path3, ...issue2.path];
+        const fullpath = [...path5, ...issue2.path];
         if (fullpath.length === 0) {
           result.errors.push(mapper(issue2));
           continue;
@@ -133420,8 +133420,8 @@ function treeifyError(error62, mapper = (issue2) => issue2.message) {
 }
 function toDotPath(_path) {
   const segs = [];
-  const path3 = _path.map((seg) => typeof seg === "object" ? seg.key : seg);
-  for (const seg of path3) {
+  const path5 = _path.map((seg) => typeof seg === "object" ? seg.key : seg);
+  for (const seg of path5) {
     if (typeof seg === "number")
       segs.push(`[${seg}]`);
     else if (typeof seg === "symbol")
@@ -148972,11 +148972,11 @@ function normalizeObjectSchema(schema) {
   }
   return void 0;
 }
-function getDotPath(path3) {
-  if (path3.length === 0) {
+function getDotPath(path5) {
+  if (path5.length === 0) {
     return "object root";
   }
-  return path3.reduce((acc, seg, index) => {
+  return path5.reduce((acc, seg, index) => {
     if (index === 0) {
       return String(seg);
     }
@@ -151203,13 +151203,13 @@ function resolveRef(ref, ctx) {
   if (!ref.startsWith("#")) {
     throw new Error("External $ref is not supported, only local refs (#/...) are allowed");
   }
-  const path3 = ref.slice(1).split("/").filter(Boolean);
-  if (path3.length === 0) {
+  const path5 = ref.slice(1).split("/").filter(Boolean);
+  if (path5.length === 0) {
     return ctx.rootSchema;
   }
   const defsKey = ctx.version === "draft-2020-12" ? "$defs" : "definitions";
-  if (path3[0] === defsKey) {
-    const key = path3[1] === void 0 ? void 0 : decodeJSONPointerSegment(path3[1]);
+  if (path5[0] === defsKey) {
+    const key = path5[1] === void 0 ? void 0 : decodeJSONPointerSegment(path5[1]);
     if (!key || !ctx.defs[key]) {
       throw new Error(`Reference not found: ${ref}`);
     }
@@ -157877,6 +157877,978 @@ function humanizeReportData(data) {
   return data;
 }
 
+// src/lib/illustrations.ts
+import fs3 from "node:fs/promises";
+import path2 from "node:path";
+var NOVEL_THEMES = [
+  {
+    id: "kedai-kopi-hujan",
+    label: "Kedai Kopi Hujan Malam",
+    settingId: "meja pojok kedai kopi kayu saat hujan malam turun di luar jendela berembun",
+    moodId: "hangat, tenang, tajam mengamati",
+    visualCueEn: "cozy corner table in an Indonesian specialty coffee shop at night with rain streaks on glass window, warm pendant lamp, notebook and steaming mug",
+    palette: {
+      skyTop: "#0F172A",
+      skyBottom: "#1E293B",
+      glow: "#F59E0B",
+      foreground: "#292524",
+      accent: "#38BDF8"
+    }
+  },
+  {
+    id: "kereta-ekspres-senja",
+    label: "Kereta Ekspres Senja",
+    settingId: "gerbong kereta eksekutif menjelang senja dengan jendela lebar menghadap sawah dan bukit",
+    moodId: "reflektif, bergerak maju, penuh kejutan obrolan",
+    visualCueEn: "panoramic executive train cabin at golden twilight overlooking misty rice fields and distant hills, warm reading lamp, tea glass and open journal",
+    palette: {
+      skyTop: "#312E81",
+      skyBottom: "#D97706",
+      glow: "#FDE68A",
+      foreground: "#1E1B4B",
+      accent: "#FB923C"
+    }
+  },
+  {
+    id: "ruang-rapat-rooftop",
+    label: "Ruang Rapat Rooftop",
+    settingId: "teras kaca lantai atas gedung kota saat lampu senja mulai menyala",
+    moodId: "cerdas, strategis, akrab namun kompetitif",
+    visualCueEn: "glass-walled rooftop terrace overlooking glowing city skyline at dusk, string lights, sleek long table with sketchpad and coffee cups",
+    palette: {
+      skyTop: "#0F172A",
+      skyBottom: "#1D4ED8",
+      glow: "#93C5FD",
+      foreground: "#172554",
+      accent: "#FBBF24"
+    }
+  },
+  {
+    id: "pasar-pagi-akhir-pekan",
+    label: "Pasar Pagi Akhir Pekan",
+    settingId: "sudut pasar pagi artisan akhir pekan dengan cahaya matahari miring dan aroma sarapan hangat",
+    moodId: "hidup, membumi, penuh detail manusiawi",
+    visualCueEn: "lively weekend morning artisan market alley with slanted golden sunbeams, canvas awnings, crates of fresh produce and steaming street breakfast stall",
+    palette: {
+      skyTop: "#0369A1",
+      skyBottom: "#FDE68A",
+      glow: "#FEF08A",
+      foreground: "#451A03",
+      accent: "#EA580C"
+    }
+  },
+  {
+    id: "studio-tengah-malam",
+    label: "Studio Tengah Malam",
+    settingId: "studio kreatif tengah malam dengan satu lampu meja hangat, papan sketsa, dan jendela tinggi",
+    moodId: "fokus, intim, penuh percikan ide tak terduga",
+    visualCueEn: "late-night creative studio lit by a single warm brass desk lamp, drafting board, vinyl shelf, headphones and high window showing crescent moon",
+    palette: {
+      skyTop: "#090D16",
+      skyBottom: "#1E293B",
+      glow: "#38BDF8",
+      foreground: "#18181B",
+      accent: "#F59E0B"
+    }
+  },
+  {
+    id: "perjalanan-darat-lintas-kota",
+    label: "Perjalanan Darat Lintas Kota",
+    settingId: "rest area tepi jalur lintas kota di bawah langit fajar menuju pegunungan",
+    moodId: "bebas, jujur, menguji ketahanan tim",
+    visualCueEn: "scenic intercity highway overlook at dawn with curving road toward misty mountains, parked hatchback silhouette, warm thermos coffee and road map",
+    palette: {
+      skyTop: "#134E4A",
+      skyBottom: "#F59E0B",
+      glow: "#FDE68A",
+      foreground: "#1C1917",
+      accent: "#2DD4BF"
+    }
+  },
+  {
+    id: "sudut-toko-buku-tua",
+    label: "Sudut Toko Buku Tua",
+    settingId: "lorong rak kayu tinggi di toko buku tua dengan lampu baca kuningan dan tangga kayu",
+    moodId: "hening, berkarakter, menyaring kebisingan",
+    visualCueEn: "quiet corner of an atmospheric vintage bookstore with tall wooden shelves, rolling ladder, warm brass reading lamp and neatly stacked hardcovers",
+    palette: {
+      skyTop: "#271710",
+      skyBottom: "#573222",
+      glow: "#FBBF24",
+      foreground: "#1C100B",
+      accent: "#34D399"
+    }
+  }
+];
+function hashPersonaSeed(input2) {
+  let hash2 = 2166136261;
+  for (let i2 = 0; i2 < input2.length; i2 += 1) {
+    hash2 ^= input2.charCodeAt(i2);
+    hash2 = Math.imul(hash2, 16777619);
+  }
+  return hash2 >>> 0;
+}
+function selectNovelTheme(profile) {
+  const normalizedName = profile.name.trim().replace(/\s+/g, " ").toLowerCase();
+  const seedKey = [
+    normalizedName,
+    profile.birthDate.trim(),
+    profile.bazi.dayMaster.stem,
+    String(profile.numerology.lifePath.value),
+    profile.zodiac.western.sign
+  ].join("|");
+  const hash2 = hashPersonaSeed(seedKey);
+  return NOVEL_THEMES[hash2 % NOVEL_THEMES.length];
+}
+function escapeXml(value) {
+  return String(value ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#39;");
+}
+var STEM_VISUAL_STYLES = {
+  Jia: {
+    skyTop: "#0F2E22",
+    skyMid: "#1F5E43",
+    skyBottom: "#A7D7B8",
+    orbColor: "#FEF3C7",
+    orbGlow: "#34D399",
+    farRidge: "#1A4D38",
+    midRidge: "#133B2B",
+    nearTerrain: "#0B241A",
+    accent: "#4ADE80",
+    mist: "#D1FAE5",
+    isNight: false
+  },
+  Yi: {
+    skyTop: "#163832",
+    skyMid: "#2D6A5B",
+    skyBottom: "#D8F3DC",
+    orbColor: "#ECFDF5",
+    orbGlow: "#6EE7B7",
+    farRidge: "#26594D",
+    midRidge: "#1B4339",
+    nearTerrain: "#0F2923",
+    accent: "#A7F3D0",
+    mist: "#ECFDF5",
+    isNight: false
+  },
+  Bing: {
+    skyTop: "#45121B",
+    skyMid: "#B93822",
+    skyBottom: "#FCD34D",
+    orbColor: "#FFFBEB",
+    orbGlow: "#F59E0B",
+    farRidge: "#7C2D12",
+    midRidge: "#4A1812",
+    nearTerrain: "#260B09",
+    accent: "#FB923C",
+    mist: "#FDE68A",
+    isNight: false
+  },
+  Ding: {
+    skyTop: "#1F1024",
+    skyMid: "#6B213A",
+    skyBottom: "#F59E0B",
+    orbColor: "#FEF08A",
+    orbGlow: "#FB7185",
+    farRidge: "#4C1D35",
+    midRidge: "#321124",
+    nearTerrain: "#1A0914",
+    accent: "#FBBF24",
+    mist: "#FDBA74",
+    isNight: true
+  },
+  Wu: {
+    skyTop: "#292018",
+    skyMid: "#854D0E",
+    skyBottom: "#FDE68A",
+    orbColor: "#FFFBEB",
+    orbGlow: "#D97706",
+    farRidge: "#713F12",
+    midRidge: "#4A2B11",
+    nearTerrain: "#291709",
+    accent: "#F59E0B",
+    mist: "#FEF3C7",
+    isNight: false
+  },
+  Ji: {
+    skyTop: "#2E261B",
+    skyMid: "#78623B",
+    skyBottom: "#EDE0C8",
+    orbColor: "#FEF9C3",
+    orbGlow: "#CA8A04",
+    farRidge: "#5C4B2E",
+    midRidge: "#3F3320",
+    nearTerrain: "#231C12",
+    accent: "#EAB308",
+    mist: "#F5EFE2",
+    isNight: false
+  },
+  Geng: {
+    skyTop: "#0F172A",
+    skyMid: "#334155",
+    skyBottom: "#CBD5E1",
+    orbColor: "#F8FAFC",
+    orbGlow: "#94A3B8",
+    farRidge: "#475569",
+    midRidge: "#1E293B",
+    nearTerrain: "#090E1A",
+    accent: "#E2E8F0",
+    mist: "#E2E8F0",
+    isNight: true
+  },
+  Xin: {
+    skyTop: "#111827",
+    skyMid: "#312E81",
+    skyBottom: "#C7D2FE",
+    orbColor: "#EEF2FF",
+    orbGlow: "#818CF8",
+    farRidge: "#3730A3",
+    midRidge: "#1E1B4B",
+    nearTerrain: "#0B0F19",
+    accent: "#A5B4FC",
+    mist: "#E0E7FF",
+    isNight: true
+  },
+  Ren: {
+    skyTop: "#081C3A",
+    skyMid: "#0369A1",
+    skyBottom: "#7DD3FC",
+    orbColor: "#F0F9FF",
+    orbGlow: "#38BDF8",
+    farRidge: "#0C4A6E",
+    midRidge: "#082F49",
+    nearTerrain: "#041624",
+    accent: "#38BDF8",
+    mist: "#BAE6FD",
+    isNight: false
+  },
+  Gui: {
+    skyTop: "#0B1424",
+    skyMid: "#164E63",
+    skyBottom: "#99F6E4",
+    orbColor: "#ECFEFF",
+    orbGlow: "#2DD4BF",
+    farRidge: "#155E75",
+    midRidge: "#0E3A4C",
+    nearTerrain: "#071B26",
+    accent: "#5EEAD4",
+    mist: "#CCFBF1",
+    isNight: true
+  }
+};
+var CONSTELLATION_NODES = {
+  Capricorn: [[0.14, 0.24], [0.22, 0.2], [0.31, 0.23], [0.28, 0.34], [0.19, 0.31], [0.14, 0.24]],
+  Aquarius: [[0.14, 0.22], [0.19, 0.18], [0.24, 0.25], [0.29, 0.2], [0.34, 0.28], [0.3, 0.35]],
+  Pisces: [[0.14, 0.2], [0.19, 0.26], [0.24, 0.32], [0.3, 0.27], [0.35, 0.21]],
+  Aries: [[0.15, 0.2], [0.23, 0.22], [0.29, 0.26], [0.31, 0.31]],
+  Taurus: [[0.14, 0.19], [0.2, 0.25], [0.26, 0.27], [0.32, 0.22], [0.24, 0.33]],
+  Gemini: [[0.15, 0.17], [0.18, 0.27], [0.2, 0.36], [0.27, 0.19], [0.29, 0.29], [0.32, 0.37]],
+  Cancer: [[0.22, 0.17], [0.23, 0.25], [0.16, 0.33], [0.3, 0.32]],
+  Leo: [[0.15, 0.23], [0.19, 0.17], [0.24, 0.2], [0.22, 0.27], [0.31, 0.29], [0.35, 0.24]],
+  Virgo: [[0.14, 0.22], [0.21, 0.26], [0.26, 0.19], [0.31, 0.28], [0.36, 0.24], [0.24, 0.34]],
+  Libra: [[0.23, 0.17], [0.15, 0.26], [0.31, 0.26], [0.23, 0.34], [0.23, 0.17]],
+  Scorpio: [[0.14, 0.2], [0.18, 0.22], [0.22, 0.26], [0.25, 0.32], [0.3, 0.35], [0.35, 0.31], [0.33, 0.27]],
+  Sagittarius: [[0.15, 0.24], [0.22, 0.19], [0.29, 0.22], [0.27, 0.31], [0.2, 0.33], [0.34, 0.27]]
+};
+var ANIMAL_SILHOUETTE_PATHS = {
+  Rat: "M-58,42 C-42,10 -10,-6 20,-4 C38,-2 50,-16 58,-28 C64,-18 60,-4 48,4 C64,8 78,22 76,38 C64,46 42,46 22,44 L-26,44 C-46,44 -68,36 -84,18 C-74,24 -64,34 -58,42 Z M42,-16 C40,-28 48,-38 56,-34 C58,-24 52,-14 42,-16 Z",
+  Ox: "M-64,44 L-58,4 C-56,-14 -36,-24 -8,-22 L28,-20 C44,-20 56,-12 66,-4 L82,-22 C84,-10 78,2 68,8 L74,24 C74,34 64,40 54,44 L44,44 L44,24 L12,24 L12,44 L-4,44 L-4,22 L-38,24 L-42,44 Z M48,-20 C44,-34 32,-42 22,-38 C30,-30 38,-24 48,-20 Z",
+  Tiger: "M-74,44 C-64,28 -52,18 -38,14 L-46,-4 C-44,-22 -24,-30 6,-26 L40,-20 C52,-22 60,-30 66,-36 L74,-22 L84,-14 C82,-2 72,6 60,10 L56,44 L40,44 L38,20 L-6,22 L-14,44 L-30,44 L-28,22 L-56,44 Z M-74,26 C-88,18 -92,2 -82,-10 C-82,4 -76,14 -64,18 Z",
+  Rabbit: "M-46,44 C-56,28 -52,4 -34,-8 C-16,-18 8,-14 22,-2 C28,-18 32,-46 22,-66 C32,-62 40,-38 38,-14 C48,-30 58,-52 68,-60 C66,-40 56,-16 46,-2 C60,4 68,18 62,32 C56,42 36,44 16,44 L-46,44 Z M-54,32 C-66,28 -70,18 -62,10 C-52,12 -46,22 -54,32 Z",
+  Dragon: "M-82,36 C-72,12 -52,-8 -28,-12 C-8,-14 4,4 22,-6 C40,-16 44,-42 64,-48 L82,-54 L72,-36 L88,-32 L70,-20 C68,-2 54,14 34,20 C14,26 -4,14 -24,22 C-42,30 -56,44 -82,36 Z M36,-30 L28,-54 L46,-40 Z M-14,-12 L-18,-36 L-2,-18 Z",
+  Snake: "M-68,42 C-66,24 -44,18 -18,22 C8,26 28,18 24,4 C20,-10 -8,-8 -16,-22 C-24,-38 0,-54 24,-52 C42,-50 56,-40 62,-28 L76,-30 L64,-18 C52,-10 30,-20 14,-24 C4,-26 -2,-16 10,-8 C28,4 48,14 44,32 C40,46 10,48 -24,44 Z",
+  Horse: "M-64,44 L-56,2 C-54,-16 -32,-24 4,-22 L28,-22 L44,-56 L54,-66 L60,-50 L82,-34 L72,-20 L54,-24 L46,4 L54,44 L38,44 L32,16 L-12,18 L-24,44 L-38,44 L-34,16 L-50,44 Z M-62,14 C-78,12 -86,26 -78,42 C-70,32 -66,22 -62,14 Z",
+  Goat: "M-58,44 L-52,6 C-48,-12 -24,-20 14,-18 L34,-18 L44,-40 C32,-54 14,-58 6,-48 C18,-66 44,-64 56,-44 L76,-30 L68,-16 L50,-16 L46,12 L52,44 L38,44 L34,18 L-10,18 L-16,44 L-30,44 L-28,18 L-44,44 Z",
+  Monkey: "M-36,44 C-46,24 -42,-4 -22,-18 C-14,-34 4,-46 22,-42 C36,-38 42,-24 38,-10 C50,-2 58,16 50,34 L40,44 L22,44 L24,22 L-4,24 L-12,44 Z M-40,24 C-68,26 -86,2 -76,-26 C-70,-40 -54,-42 -48,-28 C-58,-28 -64,-16 -60,-2 C-56,10 -46,16 -34,14 Z",
+  Rooster: "M-46,44 C-58,24 -52,-6 -30,-20 C-14,-28 8,-22 22,-12 C32,-26 36,-48 52,-52 L60,-62 L66,-50 L80,-44 L66,-34 C66,-18 58,-2 44,10 L40,30 L52,44 L26,44 L22,26 L-10,26 L-18,44 Z M-34,-18 C-54,-36 -74,-34 -80,-14 C-64,-14 -50,-8 -38,0 Z",
+  Dog: "M-62,44 L-54,4 C-50,-14 -26,-20 8,-18 L32,-20 L44,-46 L52,-58 L62,-42 L80,-34 L76,-20 L54,-16 L46,8 L50,44 L34,44 L30,18 L-10,18 L-18,44 L-34,44 L-32,18 L-48,44 Z M-58,8 C-74,-2 -80,-18 -72,-30 C-64,-16 -56,-6 -48,2 Z",
+  Pig: "M-58,44 C-68,28 -68,0 -50,-14 C-30,-28 12,-28 36,-16 C50,-10 62,-18 68,-26 C72,-14 68,-2 62,4 L80,10 L76,24 L60,24 L54,44 L36,44 L36,26 L-12,26 L-16,44 L-34,44 L-34,26 L-58,44 Z M-66,8 C-76,4 -78,-8 -68,-12 C-66,-4 -64,2 -60,6 Z"
+};
+function renderTerrainByElement(element, style) {
+  switch (element) {
+    case "water":
+      return `
+        <path d="M0,430 Q180,385 360,420 T720,405 T1080,425 L1200,410 L1200,675 L0,675 Z" fill="${style.farRidge}" opacity="0.82"/>
+        <path d="M0,485 Q240,455 480,492 T960,478 T1200,495 L1200,675 L0,675 Z" fill="${style.midRidge}" opacity="0.92"/>
+        <path d="M0,545 Q160,530 320,548 T640,542 T960,552 T1200,540 L1200,675 L0,675 Z" fill="${style.nearTerrain}"/>
+        <path d="M70,582 Q240,570 410,584 M560,596 Q740,582 920,598 M180,624 Q390,612 610,626" fill="none" stroke="${style.accent}" stroke-width="2.5" stroke-opacity="0.45"/>`;
+    case "metal":
+      return `
+        <polygon points="0,675 0,465 185,345 360,440 540,310 735,430 925,335 1110,420 1200,370 1200,675" fill="${style.farRidge}"/>
+        <polygon points="0,675 0,515 240,425 440,510 660,395 880,495 1060,435 1200,495 1200,675" fill="${style.midRidge}"/>
+        <polygon points="0,675 0,565 310,520 620,560 930,515 1200,565 1200,675" fill="${style.nearTerrain}"/>
+        <line x1="540" y1="310" x2="540" y2="560" stroke="${style.accent}" stroke-width="1.5" stroke-opacity="0.35"/>
+        <line x1="925" y1="335" x2="925" y2="545" stroke="${style.accent}" stroke-width="1.5" stroke-opacity="0.3"/>`;
+    case "wood":
+      return `
+        <path d="M0,450 C140,390 290,410 430,445 C580,485 730,365 920,395 C1060,418 1140,400 1200,430 L1200,675 L0,675 Z" fill="${style.farRidge}"/>
+        <path d="M0,505 C190,460 360,515 540,475 C720,435 890,505 1200,465 L1200,675 L0,675 Z" fill="${style.midRidge}"/>
+        <path d="M0,560 C260,540 500,570 780,545 C980,528 1100,555 1200,548 L1200,675 L0,675 Z" fill="${style.nearTerrain}"/>
+        <path d="M120,560 L132,455 L144,560 M170,562 L184,435 L198,562 M1010,552 L1026,430 L1042,552 M1065,550 L1078,465 L1091,550" fill="${style.nearTerrain}"/>`;
+    case "fire":
+      return `
+        <path d="M0,460 L210,360 L410,435 L650,335 L870,425 L1070,355 L1200,420 L1200,675 L0,675 Z" fill="${style.farRidge}"/>
+        <path d="M0,510 Q280,455 560,510 T1200,490 L1200,675 L0,675 Z" fill="${style.midRidge}"/>
+        <path d="M0,565 Q340,535 680,565 T1200,552 L1200,675 L0,675 Z" fill="${style.nearTerrain}"/>
+        <circle cx="240" cy="495" r="3" fill="${style.accent}" opacity="0.8"/>
+        <circle cx="380" cy="455" r="2.5" fill="${style.orbColor}" opacity="0.75"/>
+        <circle cx="890" cy="445" r="3" fill="${style.accent}" opacity="0.85"/>
+        <circle cx="1010" cy="485" r="2.2" fill="${style.orbColor}" opacity="0.7"/>`;
+    case "earth":
+    default:
+      return `
+        <path d="M0,440 L180,440 L230,385 L430,385 L480,435 L740,435 L800,365 L1020,365 L1080,430 L1200,430 L1200,675 L0,675 Z" fill="${style.farRidge}"/>
+        <path d="M0,505 L290,505 L340,465 L640,465 L700,515 L980,515 L1030,480 L1200,480 L1200,675 L0,675 Z" fill="${style.midRidge}"/>
+        <path d="M0,565 L420,560 L540,575 L910,555 L1200,570 L1200,675 L0,675 Z" fill="${style.nearTerrain}"/>`;
+  }
+}
+function renderConstellationOverlay(sign, accent, isNight) {
+  const pts = CONSTELLATION_NODES[sign] ?? CONSTELLATION_NODES.Scorpio;
+  const coords = pts.map(([nx, ny]) => [Math.round(nx * 1200), Math.round(ny * 675)]);
+  const polylinePoints = coords.map(([x2, y]) => `${x2},${y}`).join(" ");
+  const stars = coords.map(
+    ([x2, y], idx) => `<circle cx="${x2}" cy="${y}" r="${idx === 0 || idx === coords.length - 1 ? 4.2 : 3}" fill="#FFFFFF" opacity="${isNight ? 0.92 : 0.72}"/>`
+  ).join("\n    ");
+  return `
+    <polyline points="${polylinePoints}" fill="none" stroke="${accent}" stroke-width="1.5" stroke-opacity="${isNight ? 0.65 : 0.45}" stroke-dasharray="4 4"/>
+    ${stars}`;
+}
+function renderSubjectAtmosphere(profile, style) {
+  const lpCount = Math.min(7, Math.max(2, profile.numerology.lifePath.reduced));
+  const seed = hashPersonaSeed(`${profile.name}|${profile.birthDate}|${profile.bazi.dayPillar.display}`);
+  const stars = [];
+  for (let i2 = 0; i2 < 16 + lpCount * 2; i2 += 1) {
+    const sx = 80 + (seed + i2 * 197) % 1040;
+    const sy = 40 + (seed + i2 * 89) % 260;
+    const sr = (i2 % 3 === 0 ? 2.2 : 1.3).toFixed(1);
+    stars.push(
+      `<circle cx="${sx}" cy="${sy}" r="${sr}" fill="${style.mist}" opacity="${style.isNight ? "0.65" : "0.35"}"/>`
+    );
+  }
+  const orbX = 820 + seed % 180;
+  const orbY = 175 + seed % 65;
+  const orbR = profile.bazi.dayMaster.polarity === "Yang" ? 68 : 50;
+  const rings = Array.from({ length: lpCount }, (_2, idx) => {
+    const r2 = orbR + 24 + idx * 20;
+    return `<circle cx="${orbX}" cy="${orbY}" r="${r2}" fill="none" stroke="${style.accent}" stroke-width="1.2" stroke-opacity="${(0.42 - idx * 0.05).toFixed(2)}" ${idx % 2 === 1 ? 'stroke-dasharray="6 6"' : ""}/>`;
+  }).join("\n    ");
+  const crescentCut = profile.bazi.dayMaster.polarity === "Yin" ? `<circle cx="${orbX + 18}" cy="${orbY - 12}" r="${Math.round(orbR * 0.78)}" fill="${style.skyMid}" opacity="0.88"/>` : "";
+  return `
+    ${stars.join("\n    ")}
+    <circle cx="${orbX}" cy="${orbY}" r="${orbR * 2.2}" fill="${style.orbGlow}" opacity="0.16"/>
+    ${rings}
+    <circle cx="${orbX}" cy="${orbY}" r="${orbR}" fill="${style.orbColor}" opacity="0.94"/>
+    ${crescentCut}`;
+}
+function renderHeroIllustrationDataUri(profile) {
+  const { bazi, zodiac, numerology } = profile;
+  const style = STEM_VISUAL_STYLES[bazi.dayMaster.stem] ?? STEM_VISUAL_STYLES.Gui;
+  const animalKey = zodiac.chinese.animal;
+  const animalPath = ANIMAL_SILHOUETTE_PATHS[animalKey] ?? ANIMAL_SILHOUETTE_PATHS.Rabbit;
+  const badgeTitle = `${bazi.dayPillar.display} | ${zodiac.chinese.display}`;
+  const badgeSub = `${zodiac.western.sign} \xB7 Life Path ${numerology.lifePath.display}`;
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" width="1200" height="675" role="img" aria-label="${escapeXml(profile.name)} ${escapeXml(badgeTitle)}">
+  <defs>
+    <linearGradient id="heroSky" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="${style.skyTop}"/>
+      <stop offset="56%" stop-color="${style.skyMid}"/>
+      <stop offset="100%" stop-color="${style.skyBottom}"/>
+    </linearGradient>
+    <linearGradient id="mistBand" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="${style.mist}" stop-opacity="0.05"/>
+      <stop offset="50%" stop-color="${style.mist}" stop-opacity="0.28"/>
+      <stop offset="100%" stop-color="${style.mist}" stop-opacity="0.05"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="675" fill="url(#heroSky)"/>
+  ${renderSubjectAtmosphere(profile, style)}
+  ${renderConstellationOverlay(zodiac.western.sign, style.accent, style.isNight)}
+  ${renderTerrainByElement(bazi.dayMaster.element, style)}
+  <rect x="0" y="452" width="1200" height="44" fill="url(#mistBand)"/>
+
+  <g transform="translate(885, 495) scale(1.75)">
+    <ellipse cx="0" cy="48" rx="74" ry="10" fill="${style.accent}" opacity="0.24"/>
+    <path d="${animalPath}" fill="${style.nearTerrain}" stroke="${style.accent}" stroke-width="1.6" stroke-opacity="0.72"/>
+  </g>
+
+  <g transform="translate(64, 535)">
+    <rect x="0" y="0" width="460" height="84" fill="${style.nearTerrain}" fill-opacity="0.82" stroke="${style.accent}" stroke-opacity="0.55" stroke-width="1.5"/>
+    <text x="24" y="34" font-family="Calibri, Carlito, Segoe UI, sans-serif" font-size="22" font-weight="700" fill="#FFFFFF">${escapeXml(badgeTitle)}</text>
+    <text x="24" y="62" font-family="Calibri, Carlito, Segoe UI, sans-serif" font-size="16" fill="${style.mist}">${escapeXml(badgeSub)}</text>
+  </g>
+</svg>`;
+  return `data:image/svg+xml;base64,${Buffer.from(svg, "utf8").toString("base64")}`;
+}
+function renderNovelSceneArt(theme, profile) {
+  const { palette } = theme;
+  const dmStyle = STEM_VISUAL_STYLES[profile.bazi.dayMaster.stem] ?? STEM_VISUAL_STYLES.Gui;
+  const firstName = profile.name.split(/\s+/)[0] || profile.name;
+  switch (theme.id) {
+    case "kedai-kopi-hujan":
+      return `
+        <rect width="1200" height="675" fill="${palette.skyTop}"/>
+        <rect x="64" y="52" width="520" height="390" fill="${palette.skyBottom}" stroke="${palette.accent}" stroke-width="3" stroke-opacity="0.55"/>
+        <line x1="324" y1="52" x2="324" y2="442" stroke="#475569" stroke-width="4"/>
+        <line x1="64" y1="248" x2="584" y2="248" stroke="#475569" stroke-width="4"/>
+        <path d="M120,88 L104,160 M210,74 L190,175 M410,92 L392,188 M495,120 L478,220 M160,280 L142,375 M445,274 L426,385" stroke="#93C5FD" stroke-width="2" stroke-opacity="0.45"/>
+        <circle cx="840" cy="140" r="120" fill="${palette.glow}" opacity="0.16"/>
+        <line x1="840" y1="0" x2="840" y2="110" stroke="#94A3B8" stroke-width="3"/>
+        <polygon points="780,155 900,155 872,110 808,110" fill="${palette.glow}"/>
+        <rect x="0" y="472" width="1200" height="203" fill="${palette.foreground}"/>
+        <rect x="660" y="420" width="460" height="32" fill="#44403C"/>
+        <rect x="755" y="346" width="84" height="74" rx="4" fill="#F8FAFC"/>
+        <path d="M839,364 C862,364 862,402 839,402" fill="none" stroke="#F8FAFC" stroke-width="8"/>
+        <path d="M782,332 Q774,312 786,296 M808,332 Q800,308 812,290" fill="none" stroke="#FDE68A" stroke-width="3" stroke-opacity="0.7"/>
+        <rect x="895" y="390" width="145" height="30" fill="${dmStyle.accent}" opacity="0.9"/>
+        <rect x="905" y="378" width="125" height="12" fill="#F8FAFC"/>`;
+    case "kereta-ekspres-senja":
+      return `
+        <rect width="1200" height="675" fill="#1E1B4B"/>
+        <rect x="84" y="72" width="1032" height="330" rx="12" fill="url(#novelSky)"/>
+        <path d="M84,318 Q360,270 640,315 T1116,295 L1116,402 L84,402 Z" fill="#312E81" opacity="0.75"/>
+        <path d="M84,352 L1116,352 L1116,402 L84,402 Z" fill="#1E1B4B"/>
+        <circle cx="885" cy="182" r="54" fill="${palette.glow}" opacity="0.92"/>
+        <line x1="340" y1="72" x2="340" y2="402" stroke="#0F172A" stroke-width="10"/>
+        <line x1="760" y1="72" x2="760" y2="402" stroke="#0F172A" stroke-width="10"/>
+        <rect x="0" y="450" width="1200" height="225" fill="${palette.foreground}"/>
+        <rect x="190" y="422" width="380" height="26" fill="#475569"/>
+        <rect x="260" y="372" width="130" height="50" fill="#F8FAFC"/>
+        <rect x="440" y="362" width="44" height="60" fill="${dmStyle.accent}"/>`;
+    case "ruang-rapat-rooftop":
+      return `
+        <rect width="1200" height="675" fill="url(#novelSky)"/>
+        <rect x="90" y="210" width="85" height="260" fill="#0F172A" opacity="0.72"/>
+        <rect x="200" y="150" width="110" height="320" fill="#1E293B" opacity="0.78"/>
+        <rect x="345" y="240" width="95" height="230" fill="#0F172A" opacity="0.75"/>
+        <rect x="780" y="165" width="120" height="305" fill="#1E293B" opacity="0.82"/>
+        <rect x="935" y="220" width="115" height="250" fill="#0F172A" opacity="0.78"/>
+        <circle cx="240" cy="210" r="4" fill="#FDE68A"/>
+        <circle cx="265" cy="240" r="4" fill="#FDE68A"/>
+        <circle cx="835" cy="220" r="4" fill="#93C5FD"/>
+        <circle cx="860" cy="255" r="4" fill="#FDE68A"/>
+        <path d="M0,78 Q300,145 600,88 T1200,78" fill="none" stroke="#FDE68A" stroke-width="2.5" stroke-opacity="0.7"/>
+        <circle cx="300" cy="116" r="8" fill="#FEF08A"/>
+        <circle cx="600" cy="88" r="8" fill="#FEF08A"/>
+        <circle cx="900" cy="112" r="8" fill="#FEF08A"/>
+        <rect x="0" y="470" width="1200" height="205" fill="${palette.foreground}"/>
+        <rect x="430" y="418" width="440" height="26" fill="#334155"/>
+        <rect x="520" y="340" width="210" height="78" fill="#F8FAFC" stroke="${dmStyle.accent}" stroke-width="3"/>`;
+    case "pasar-pagi-akhir-pekan":
+      return `
+        <rect width="1200" height="675" fill="url(#novelSky)"/>
+        <polygon points="160,0 440,0 780,520 340,520" fill="#FEF9C3" opacity="0.22"/>
+        <polygon points="620,0 840,0 1160,520 820,520" fill="#FEF08A" opacity="0.16"/>
+        <polygon points="80,155 520,155 480,225 40,225" fill="#DC2626"/>
+        <polygon points="680,165 1120,165 1160,235 640,235" fill="#0284C7"/>
+        <rect x="0" y="470" width="1200" height="205" fill="${palette.foreground}"/>
+        <rect x="130" y="355" width="320" height="115" fill="#78350F"/>
+        <rect x="740" y="370" width="300" height="100" fill="#92400E"/>
+        <circle cx="240" cy="332" r="24" fill="${dmStyle.accent}"/>
+        <circle cx="295" cy="332" r="24" fill="#F59E0B"/>
+        <circle cx="350" cy="332" r="24" fill="#16A34A"/>`;
+    case "studio-tengah-malam":
+      return `
+        <rect width="1200" height="675" fill="${palette.skyTop}"/>
+        <rect x="780" y="60" width="310" height="260" fill="${palette.skyBottom}" stroke="#334155" stroke-width="4"/>
+        <circle cx="960" cy="145" r="34" fill="#E0F2FE"/>
+        <circle cx="974" cy="136" r="28" fill="${palette.skyBottom}"/>
+        <polygon points="360,150 470,150 690,480 140,480" fill="${palette.glow}" opacity="0.18"/>
+        <path d="M230,480 L230,220 L380,150" fill="none" stroke="#94A3B8" stroke-width="8"/>
+        <polygon points="345,175 435,175 415,130 365,130" fill="${palette.accent}"/>
+        <rect x="0" y="480" width="1200" height="195" fill="${palette.foreground}"/>
+        <rect x="330" y="395" width="290" height="85" fill="#1E293B" stroke="${dmStyle.accent}" stroke-width="2"/>
+        <line x1="365" y1="425" x2="540" y2="425" stroke="${dmStyle.accent}" stroke-width="4"/>
+        <line x1="365" y1="450" x2="495" y2="450" stroke="#94A3B8" stroke-width="4"/>`;
+    case "perjalanan-darat-lintas-kota":
+      return `
+        <rect width="1200" height="675" fill="url(#novelSky)"/>
+        <path d="M0,395 L250,285 L510,370 L780,255 L1020,350 L1200,315 L1200,480 L0,480 Z" fill="#0F3D39"/>
+        <circle cx="620" cy="245" r="56" fill="${palette.glow}" opacity="0.9"/>
+        <rect x="0" y="470" width="1200" height="205" fill="${palette.foreground}"/>
+        <polygon points="480,470 720,470 1050,675 150,675" fill="#292524"/>
+        <line x1="600" y1="485" x2="600" y2="665" stroke="${palette.glow}" stroke-width="6" stroke-dasharray="22 18"/>
+        <rect x="190" y="425" width="180" height="45" rx="8" fill="${dmStyle.accent}"/>`;
+    case "sudut-toko-buku-tua":
+    default:
+      return `
+        <rect width="1200" height="675" fill="url(#novelSky)"/>
+        <rect x="70" y="55" width="320" height="420" fill="#2C1810" stroke="#78350F" stroke-width="3"/>
+        <rect x="810" y="55" width="320" height="420" fill="#2C1810" stroke="#78350F" stroke-width="3"/>
+        <line x1="70" y1="165" x2="390" y2="165" stroke="#92400E" stroke-width="6"/>
+        <line x1="70" y1="275" x2="390" y2="275" stroke="#92400E" stroke-width="6"/>
+        <line x1="70" y1="385" x2="390" y2="385" stroke="#92400E" stroke-width="6"/>
+        <line x1="810" y1="165" x2="1130" y2="165" stroke="#92400E" stroke-width="6"/>
+        <line x1="810" y1="275" x2="1130" y2="275" stroke="#92400E" stroke-width="6"/>
+        <line x1="810" y1="385" x2="1130" y2="385" stroke="#92400E" stroke-width="6"/>
+        <rect x="105" y="95" width="24" height="68" fill="#D97706"/>
+        <rect x="135" y="105" width="22" height="58" fill="#0284C7"/>
+        <rect x="164" y="88" width="26" height="75" fill="${dmStyle.accent}"/>
+        <rect x="845" y="95" width="24" height="68" fill="#15803D"/>
+        <rect x="875" y="102" width="28" height="61" fill="#B45309"/>
+        <circle cx="600" cy="240" r="145" fill="${palette.glow}" opacity="0.2"/>
+        <circle cx="600" cy="240" r="46" fill="${palette.glow}" opacity="0.85"/>
+        <rect x="0" y="475" width="1200" height="200" fill="${palette.foreground}"/>
+        <rect x="460" y="425" width="280" height="28" fill="#78350F"/>
+        <rect x="520" y="388" width="160" height="37" fill="#FEF3C7"/>`;
+  }
+}
+function renderNovelIllustrationDataUri(profile, theme = selectNovelTheme(profile)) {
+  const { palette } = theme;
+  const firstName = profile.name.split(/\s+/)[0] || profile.name;
+  const captionTitle = `${theme.label}`;
+  const captionSub = `${firstName} \xB7 ${profile.bazi.dayMaster.metaphorId}`;
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" width="1200" height="675" role="img" aria-label="${escapeXml(captionTitle)} untuk ${escapeXml(profile.name)}">
+  <defs>
+    <linearGradient id="novelSky" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="${palette.skyTop}"/>
+      <stop offset="100%" stop-color="${palette.skyBottom}"/>
+    </linearGradient>
+  </defs>
+  ${renderNovelSceneArt(theme, profile)}
+  <g transform="translate(64, 540)">
+    <rect x="0" y="0" width="480" height="82" fill="#0F172A" fill-opacity="0.84" stroke="${palette.accent}" stroke-width="1.5" stroke-opacity="0.7"/>
+    <text x="24" y="33" font-family="Calibri, Carlito, Segoe UI, sans-serif" font-size="22" font-weight="700" fill="#FFFFFF">${escapeXml(captionTitle)}</text>
+    <text x="24" y="61" font-family="Calibri, Carlito, Segoe UI, sans-serif" font-size="16" fill="#CBD5E1">${escapeXml(captionSub)}</text>
+  </g>
+</svg>`;
+  return `data:image/svg+xml;base64,${Buffer.from(svg, "utf8").toString("base64")}`;
+}
+function detectMimeFromBuffer(buf, ext) {
+  if (buf.length >= 8 && buf[0] === 137 && buf[1] === 80 && buf[2] === 78 && buf[3] === 71) {
+    return "image/png";
+  }
+  if (buf.length >= 3 && buf[0] === 255 && buf[1] === 216 && buf[2] === 255) {
+    return "image/jpeg";
+  }
+  if (buf.length >= 12 && buf.subarray(0, 4).toString("ascii") === "RIFF" && buf.subarray(8, 12).toString("ascii") === "WEBP") {
+    return "image/webp";
+  }
+  if (buf.length >= 6 && buf.subarray(0, 3).toString("ascii") === "GIF") {
+    return "image/gif";
+  }
+  switch (ext) {
+    case ".png":
+      return "image/png";
+    case ".jpg":
+    case ".jpeg":
+      return "image/jpeg";
+    case ".webp":
+      return "image/webp";
+    case ".gif":
+      return "image/gif";
+    case ".svg":
+      return "image/svg+xml";
+    default:
+      return null;
+  }
+}
+async function imageFileToDataUri(filePath) {
+  const trimmed = String(filePath ?? "").trim();
+  if (!trimmed) return null;
+  try {
+    const buf = await fs3.readFile(path2.resolve(trimmed));
+    if (buf.length === 0) return null;
+    const ext = path2.extname(trimmed).toLowerCase();
+    const mime = detectMimeFromBuffer(buf, ext);
+    if (!mime) return null;
+    return `data:${mime};base64,${buf.toString("base64")}`;
+  } catch {
+    return null;
+  }
+}
+function extractImageDataUriFromInteraction(interaction) {
+  if (!interaction || typeof interaction !== "object") return void 0;
+  const record2 = interaction;
+  const candidates = [];
+  if (record2.output_image) {
+    candidates.push(record2.output_image);
+  }
+  if (Array.isArray(record2.outputs)) {
+    for (const item of record2.outputs) {
+      if (item && item.type === "image") {
+        candidates.push(item);
+      }
+    }
+  }
+  for (const img of candidates) {
+    if (typeof img.data === "string" && img.data.trim()) {
+      const trimmed = img.data.trim();
+      if (trimmed.startsWith("data:image/")) {
+        return trimmed;
+      }
+      const mime = typeof img.mime_type === "string" && img.mime_type.trim() ? img.mime_type.trim() : "image/png";
+      return `data:${mime};base64,${trimmed}`;
+    }
+    if (typeof img.uri === "string" && img.uri.trim().startsWith("data:image/")) {
+      return img.uri.trim();
+    }
+  }
+  return void 0;
+}
+async function generateGeminiImagePair(profile, apiKey, theme = selectNovelTheme(profile)) {
+  const cleanKey = String(apiKey ?? "").trim();
+  if (!cleanKey) {
+    return {};
+  }
+  const ai = new GoogleGenAI2({ apiKey: cleanKey });
+  const dm = profile.bazi.dayMaster;
+  const heroInput = [
+    `Create a warm, handcrafted editorial illustration in 16:9 widescreen composition.`,
+    `Subject symbolism: ${profile.zodiac.chinese.display} paired with ${dm.metaphorId} (${dm.elementId} ${dm.polarity}) and subtle ${profile.zodiac.western.sign} night sky constellation.`,
+    `Style: refined editorial gouache and ink printmaking, rich atmospheric lighting, layered landscape, zero text or letters anywhere in the artwork.`
+  ].join(" ");
+  const novelInput = [
+    `Create an evocative 16:9 widescreen editorial storybook illustration.`,
+    `Scene: ${theme.visualCueEn}.`,
+    `Mood: ${theme.moodId}, harmonized with subtle ${dm.elementId} element lighting.`,
+    `Style: contemporary magazine fiction illustration, warm expressive brushwork, zero text or captions anywhere in the image.`
+  ].join(" ");
+  const createImageCall = async (input2) => {
+    const interaction = await ai.interactions.create({
+      model: "gemini-nano-banana-2.1",
+      input: input2,
+      response_format: {
+        type: "image",
+        aspect_ratio: "16:9",
+        image_size: "1K"
+      }
+    });
+    return extractImageDataUriFromInteraction(interaction);
+  };
+  try {
+    const [heroRes, novelRes] = await Promise.allSettled([
+      createImageCall(heroInput),
+      createImageCall(novelInput)
+    ]);
+    const result = {};
+    if (heroRes.status === "fulfilled" && heroRes.value) {
+      result.heroDataUri = heroRes.value;
+    }
+    if (novelRes.status === "fulfilled" && novelRes.value) {
+      result.novelDataUri = novelRes.value;
+    }
+    return result;
+  } catch {
+    return {};
+  }
+}
+async function resolveIllustrationPair(profile, options = {}) {
+  const theme = options.theme ?? selectNovelTheme(profile);
+  let heroDataUri = typeof options.heroDataUri === "string" && options.heroDataUri.startsWith("data:image/") ? options.heroDataUri : void 0;
+  let heroSource = heroDataUri ? "file" : "svg";
+  let novelDataUri = typeof options.novelDataUri === "string" && options.novelDataUri.startsWith("data:image/") ? options.novelDataUri : void 0;
+  let novelSource = novelDataUri ? "file" : "svg";
+  if (!heroDataUri && options.heroImagePath) {
+    const fromFile2 = await imageFileToDataUri(options.heroImagePath);
+    if (fromFile2) {
+      heroDataUri = fromFile2;
+      heroSource = "file";
+    }
+  }
+  if (!novelDataUri && options.novelImagePath) {
+    const fromFile2 = await imageFileToDataUri(options.novelImagePath);
+    if (fromFile2) {
+      novelDataUri = fromFile2;
+      novelSource = "file";
+    }
+  }
+  if (options.apiKey && options.enableGeminiImages !== false && (!heroDataUri || !novelDataUri)) {
+    const generated = await generateGeminiImagePair(profile, options.apiKey, theme);
+    if (!heroDataUri && generated.heroDataUri) {
+      heroDataUri = generated.heroDataUri;
+      heroSource = "gemini";
+    }
+    if (!novelDataUri && generated.novelDataUri) {
+      novelDataUri = generated.novelDataUri;
+      novelSource = "gemini";
+    }
+  }
+  if (!heroDataUri) {
+    heroDataUri = renderHeroIllustrationDataUri(profile);
+    heroSource = "svg";
+  }
+  if (!novelDataUri) {
+    novelDataUri = renderNovelIllustrationDataUri(profile, theme);
+    novelSource = "svg";
+  }
+  return {
+    heroDataUri,
+    novelDataUri,
+    heroSource,
+    novelSource,
+    theme
+  };
+}
+
+// src/lib/persistence.ts
+import fs4 from "node:fs/promises";
+import path3 from "node:path";
+var INDEX_FILENAME = ".persona-index.json";
+var SOLAHUDIN_KEY = "solahudin|1987-11-20";
+var META_HEAD_BYTES = 16384;
+function normalizePersonaKey(name, birthDate) {
+  const cleanName = String(name ?? "").trim().replace(/\s+/g, " ").toLowerCase();
+  const cleanDate = String(birthDate ?? "").trim();
+  return `${cleanName}|${cleanDate}`;
+}
+function makeSafeFilename(profile) {
+  const baseSlug = profile.name.normalize("NFKD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-zA-Z0-9]+/g, "-").replace(/^-+|-+$/g, "").slice(0, 60) || "persona";
+  return `${baseSlug}-${profile.birthDate}.html`;
+}
+function isSafeHtmlFilename(outputDir, rawFilename) {
+  const trimmed = String(rawFilename ?? "").trim();
+  if (!trimmed || trimmed.includes("\0")) return null;
+  if (trimmed.includes("/") || trimmed.includes("\\") || trimmed.includes("..")) {
+    return null;
+  }
+  if (!trimmed.toLowerCase().endsWith(".html")) return null;
+  const resolvedDir = path3.resolve(outputDir);
+  const resolvedFile = path3.resolve(resolvedDir, trimmed);
+  if (resolvedFile !== path3.join(resolvedDir, trimmed) || !resolvedFile.startsWith(resolvedDir + path3.sep)) {
+    return null;
+  }
+  return resolvedFile;
+}
+function isValidTier(value) {
+  return value === "offline" || value === "full";
+}
+function isValidModeUsed(value) {
+  return value === "gemini" || value === "offline" || value === "antigravity-inline";
+}
+async function readIndexSafe(outputDir) {
+  const indexPath = path3.join(path3.resolve(outputDir), INDEX_FILENAME);
+  try {
+    const raw = await fs4.readFile(indexPath, "utf8");
+    const parsed = JSON.parse(raw);
+    if (!parsed || typeof parsed !== "object" || !parsed.entries || typeof parsed.entries !== "object") {
+      return { version: 1, entries: {} };
+    }
+    const entries = {};
+    for (const [k, v] of Object.entries(parsed.entries)) {
+      if (!v || typeof v !== "object") continue;
+      const item = v;
+      if (typeof item.key === "string" && typeof item.name === "string" && typeof item.birthDate === "string" && typeof item.filename === "string" && isValidTier(item.tier) && isValidModeUsed(item.modeUsed)) {
+        entries[k] = {
+          key: item.key,
+          name: item.name,
+          birthDate: item.birthDate,
+          filename: item.filename,
+          tier: item.tier,
+          modeUsed: item.modeUsed,
+          createdAt: typeof item.createdAt === "string" ? item.createdAt : (/* @__PURE__ */ new Date(0)).toISOString(),
+          updatedAt: typeof item.updatedAt === "string" ? item.updatedAt : (/* @__PURE__ */ new Date(0)).toISOString()
+        };
+      }
+    }
+    return {
+      version: typeof parsed.version === "number" ? parsed.version : 1,
+      entries
+    };
+  } catch {
+    return { version: 1, entries: {} };
+  }
+}
+async function readFilePrefix(filePath, maxBytes) {
+  let handle = null;
+  try {
+    handle = await fs4.open(filePath, "r");
+    const buf = Buffer.alloc(maxBytes);
+    const { bytesRead } = await handle.read(buf, 0, maxBytes, 0);
+    return buf.subarray(0, bytesRead).toString("utf8");
+  } catch {
+    return "";
+  } finally {
+    if (handle) {
+      await handle.close().catch(() => {
+      });
+    }
+  }
+}
+function extractMetaContent(htmlHead, metaName) {
+  const escapedName = metaName.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  const reA = new RegExp(
+    `<meta\\b[^>]*\\bname=["']${escapedName}["'][^>]*\\bcontent=["']([^"']*)["'][^>]*>`,
+    "i"
+  );
+  const matchA = reA.exec(htmlHead);
+  if (matchA) return matchA[1].trim();
+  const reB = new RegExp(
+    `<meta\\b[^>]*\\bcontent=["']([^"']*)["'][^>]*\\bname=["']${escapedName}["'][^>]*>`,
+    "i"
+  );
+  const matchB = reB.exec(htmlHead);
+  return matchB ? matchB[1].trim() : null;
+}
+async function inspectHtmlCandidate(filePath, filename, profile, targetKey, expectedFilename) {
+  let stat3;
+  try {
+    stat3 = await fs4.stat(filePath);
+    if (!stat3.isFile()) return null;
+  } catch {
+    return null;
+  }
+  const head = await readFilePrefix(filePath, META_HEAD_BYTES);
+  const metaKey = extractMetaContent(head, "deep-persona-key");
+  const metaTier = extractMetaContent(head, "deep-persona-tier");
+  const metaMode = extractMetaContent(head, "deep-persona-mode");
+  const isSolahudinSpecial = targetKey === SOLAHUDIN_KEY && filename.toLowerCase() === "solahudin.html";
+  const matchesFilename = filename.toLowerCase() === expectedFilename.toLowerCase();
+  const matchesMetaKey = metaKey !== null && metaKey.toLowerCase() === targetKey;
+  if (!isSolahudinSpecial && !matchesMetaKey && !matchesFilename) {
+    return null;
+  }
+  if (metaKey !== null && metaKey.toLowerCase() !== targetKey) {
+    return null;
+  }
+  let tier;
+  let modeUsed;
+  if (isValidTier(metaTier)) {
+    tier = metaTier;
+  } else if (isSolahudinSpecial) {
+    tier = "full";
+  } else {
+    let fullText = head;
+    try {
+      fullText = await fs4.readFile(filePath, "utf8");
+    } catch {
+      fullText = head;
+    }
+    const hasPromptStudioBox = fullText.includes('class="col-full sec prompt-studio-box"') || fullText.includes('id="antigravity-prompt-text"');
+    if (hasPromptStudioBox) {
+      tier = "offline";
+    } else if (/data:image\/(?:png|jpeg|webp);base64,/i.test(fullText)) {
+      tier = "full";
+    } else {
+      tier = "offline";
+    }
+  }
+  if (isValidModeUsed(metaMode)) {
+    modeUsed = metaMode;
+  } else if (tier === "offline") {
+    modeUsed = "offline";
+  } else if (isSolahudinSpecial) {
+    modeUsed = "antigravity-inline";
+  } else {
+    modeUsed = "gemini";
+  }
+  const timestamp = stat3.mtime.toISOString();
+  const entry = {
+    key: targetKey,
+    name: profile.name,
+    birthDate: profile.birthDate,
+    filename,
+    tier,
+    modeUsed,
+    createdAt: stat3.birthtime ? stat3.birthtime.toISOString() : timestamp,
+    updatedAt: timestamp
+  };
+  return {
+    filename,
+    path: filePath,
+    tier,
+    modeUsed,
+    entry
+  };
+}
+async function findPersistedReport(outputDir, profile) {
+  const resolvedDir = path3.resolve(outputDir);
+  const key = normalizePersonaKey(profile.name, profile.birthDate);
+  const expectedFilename = makeSafeFilename(profile);
+  const index = await readIndexSafe(resolvedDir);
+  const indexed = index.entries[key];
+  if (indexed) {
+    const safePath = isSafeHtmlFilename(resolvedDir, indexed.filename);
+    if (safePath) {
+      try {
+        const stat3 = await fs4.stat(safePath);
+        if (stat3.isFile()) {
+          return {
+            filename: indexed.filename,
+            path: safePath,
+            tier: indexed.tier,
+            modeUsed: indexed.modeUsed,
+            entry: indexed
+          };
+        }
+      } catch {
+      }
+    }
+  }
+  let dirEntries = [];
+  try {
+    dirEntries = await fs4.readdir(resolvedDir, { withFileTypes: true });
+  } catch {
+    return null;
+  }
+  const candidates = [];
+  for (const dirent of dirEntries) {
+    if (!dirent.isFile() || !dirent.name.toLowerCase().endsWith(".html")) {
+      continue;
+    }
+    const safePath = isSafeHtmlFilename(resolvedDir, dirent.name);
+    if (!safePath) continue;
+    const match2 = await inspectHtmlCandidate(
+      safePath,
+      dirent.name,
+      profile,
+      key,
+      expectedFilename
+    );
+    if (match2) {
+      candidates.push(match2);
+    }
+  }
+  if (candidates.length === 0) {
+    return null;
+  }
+  candidates.sort((a, b) => {
+    const tierScore = (t2) => t2 === "full" ? 2 : 1;
+    const diff = tierScore(b.tier) - tierScore(a.tier);
+    if (diff !== 0) return diff;
+    if (a.filename.toLowerCase() === "solahudin.html") return -1;
+    if (b.filename.toLowerCase() === "solahudin.html") return 1;
+    return b.entry.updatedAt.localeCompare(a.entry.updatedAt);
+  });
+  return candidates[0];
+}
+function shouldReusePersisted(existing, incomingTier) {
+  if (!existing) return false;
+  if (existing.tier === "full") return true;
+  return existing.tier === "offline" && incomingTier === "offline";
+}
+async function savePersistedEntry(outputDir, input2) {
+  const resolvedDir = path3.resolve(outputDir);
+  await fs4.mkdir(resolvedDir, { recursive: true });
+  const key = normalizePersonaKey(input2.name, input2.birthDate);
+  const index = await readIndexSafe(resolvedDir);
+  const previous = index.entries[key];
+  const now = (/* @__PURE__ */ new Date()).toISOString();
+  const entry = {
+    key,
+    name: input2.name.trim(),
+    birthDate: input2.birthDate.trim(),
+    filename: input2.filename,
+    tier: input2.tier,
+    modeUsed: input2.modeUsed,
+    createdAt: previous?.createdAt ?? now,
+    updatedAt: now
+  };
+  index.version = 1;
+  index.entries[key] = entry;
+  const indexPath = path3.join(resolvedDir, INDEX_FILENAME);
+  const tmpSuffix = `${process.pid}-${Date.now()}-${Math.random().toString(36).slice(2, 8)}`;
+  const tmpPath = path3.join(resolvedDir, `${INDEX_FILENAME}.tmp-${tmpSuffix}`);
+  try {
+    await fs4.writeFile(tmpPath, `${JSON.stringify(index, null, 2)}
+`, "utf8");
+    await fs4.rename(tmpPath, indexPath);
+  } catch (err) {
+    await fs4.unlink(tmpPath).catch(() => {
+    });
+    throw err;
+  }
+  return entry;
+}
+
 // src/lib/persona-engine.ts
 var INDONESIAN_MONTHS = [
   "Januari",
@@ -158782,6 +159754,78 @@ function buildGeminiRequestSpec(profile, options = {}) {
 }
 
 // src/lib/report-html.ts
+var DAY_MASTER_PALETTES = {
+  water: {
+    paper: "#F4F7F9",
+    ink: "#0F172A",
+    ink2: "#334155",
+    mute: "#475569",
+    hair: "#CBD5E1",
+    accent: "#0284C7",
+    accentText: "#0369A1",
+    accent2: "#D97706",
+    accent2Text: "#92400E",
+    hl: "#FDE68A",
+    hlBlue: "#BAE6FD",
+    hlBlueText: "#0C4A6E"
+  },
+  metal: {
+    paper: "#F6F7F9",
+    ink: "#111827",
+    ink2: "#374151",
+    mute: "#4B5563",
+    hair: "#CBD5E1",
+    accent: "#475569",
+    accentText: "#334155",
+    accent2: "#B45309",
+    accent2Text: "#9A3412",
+    hl: "#FDE68A",
+    hlBlue: "#E2E8F0",
+    hlBlueText: "#1E293B"
+  },
+  wood: {
+    paper: "#F6F8F5",
+    ink: "#142018",
+    ink2: "#2F3E34",
+    mute: "#46584C",
+    hair: "#C7D3C9",
+    accent: "#15803D",
+    accentText: "#166534",
+    accent2: "#D97706",
+    accent2Text: "#92400E",
+    hl: "#FEF08A",
+    hlBlue: "#DCFCE7",
+    hlBlueText: "#14532D"
+  },
+  fire: {
+    paper: "#FBF7F4",
+    ink: "#1F1412",
+    ink2: "#44322E",
+    mute: "#5C4742",
+    hair: "#E2D2CA",
+    accent: "#C2410C",
+    accentText: "#9A3412",
+    accent2: "#BE123C",
+    accent2Text: "#9F1239",
+    hl: "#FDE68A",
+    hlBlue: "#FFEDD5",
+    hlBlueText: "#7C2D12"
+  },
+  earth: {
+    paper: "#FAF7F2",
+    ink: "#1C1917",
+    ink2: "#3F3A36",
+    mute: "#57534E",
+    hair: "#D6CFC7",
+    accent: "#A16207",
+    accentText: "#854D0E",
+    accent2: "#0F766E",
+    accent2Text: "#115E59",
+    hl: "#FDE68A",
+    hlBlue: "#FEF3C7",
+    hlBlueText: "#713F12"
+  }
+};
 var ELEMENT_COLORS = {
   water: { fill: "#0284C7", text: "#0369A1" },
   metal: { fill: "#475569", text: "#0F172A" },
@@ -158806,112 +159850,343 @@ var STATUS_LABELS_ID = {
 var NUMBER_ARCHETYPES = {
   1: {
     title: "Perintis Mandiri",
-    gift: "punya inisiatif cepat, berani ambil keputusan sendiri, dan tahan banting membuka jalan baru",
-    trap: "keras kepala, susah percaya delegasi, dan gampang merasa semua harus lewat persetujuan lo dulu",
-    role: "The Autonomous Trailblazer (Penentu Arah Mandiri)"
+    gift: "punya inisiatif cepat, berani memotong kebuntuan sendiri, dan tahan banting membuka jalan baru",
+    trap: "keras kepala saat dikritik, susah percaya delegasi, dan diam-diam merasa semua keputusan harus lewat meja lo dulu",
+    role: "The Autonomous Trailblazer (Penentu Arah Mandiri)",
+    vibrationClean: "kehadiran lo langsung memberi kompas di ruangan yang bingung arah; orang mengikuti karena ketegasan lo terasa nyata",
+    vibrationMuddy: "ego kemandirian berubah jadi defensif; lo menolak bantuan lalu diam-diam marah karena merasa sendirian memikul beban",
+    pinnacleLesson: "berani berdiri di depan sambil tetap memberi ruang orang lain tumbuh tanpa dikontrol tiap menit"
   },
   2: {
     title: "Diplomat Intuitif",
-    gift: "peka membaca suasana ruangan, jago menjembatani konflik, dan detail terhadap kebutuhan orang lain",
-    trap: "terlalu sering mengalah demi harmoni lalu memendam kesal diam-diam sampai meledak atau cabut tanpa pamit",
-    role: "The Empathetic Mediator (Pengikat Harmoni Strategis)"
+    gift: "peka membaca perubahan suasana ruangan, jago menjembatani gesekan tim, dan teliti menangkap kebutuhan orang terdekat",
+    trap: "sering mengalah demi menjaga suasana lalu menumpuk kekesalan sampai akhirnya mundur dingin tanpa penjelasan",
+    role: "The Empathetic Mediator (Pengikat Harmoni Strategis)",
+    vibrationClean: "aura lo menenangkan situasi tegang; orang datang buat berdiskusi karena merasa didengar secara utuh",
+    vibrationMuddy: "antena emosi lo penuh sampah drama sekitar, membuat lo ragu mengambil sikap tegas demi menghindari konflik",
+    pinnacleLesson: "membedakan empati sehat dari kebiasaan memikul masalah emosional orang lain"
   },
   3: {
     title: "Komunikator Ekspresif",
-    gift: "cepat menangkap sudut pandang segar, hangat saat ngobrol, dan mampu bikin ide rumit jadi hidup",
-    trap: "energi gampang pecah ke terlalu banyak proyek sekaligus dan kehilangan fokus pas bagian teknis mulai membosankan",
-    role: "The Narrative Catalyst (Penggerak Ide & Cerita)"
+    gift: "cepat menangkap sudut pandang segar, hangat saat berbicara, dan mampu membuat gagasan rumit terdengar hidup",
+    trap: "fokus gampang pecah ke terlalu banyak proyek menarik dan kehilangan tenaga pas masuk fase teknis yang berulang",
+    role: "The Narrative Catalyst (Penggerak Ide & Cerita)",
+    vibrationClean: "kata-kata lo menyalakan semangat ruangan dan membuka pintu relasi baru hampir tanpa paksaan",
+    vibrationMuddy: "obrolan jadi tameng untuk menunda pekerjaan berat, atau emosi meledak lewat sindiran tajam",
+    pinnacleLesson: "mengunci satu karya sampai tuntas sebelum mengejar percikan ide berikutnya"
   },
   4: {
     title: "Arsitek Sistem",
-    gift: "rapi, konsisten, bisa diandalkan pas krisis, dan mampu mengubah wacana abstrak menjadi sistem kerja nyata",
-    trap: "terlalu kaku sama aturan buatan sendiri, curiga berlebihan pada perubahan mendadak, dan gampang kelelahan karena nanggung semuanya",
-    role: "The Quiet System Builder (Arsitek Eksekusi Andal)"
+    gift: "rapi, konsisten, bisa diandalkan saat krisis, dan mampu mengubah wacana abstrak menjadi sistem kerja yang berjalan",
+    trap: "terlalu kaku dengan aturan buatan sendiri, curiga pada perubahan mendadak, dan gampang kelelahan karena menahan semuanya sendiri",
+    role: "The Quiet System Builder (Arsitek Eksekusi Andal)",
+    vibrationClean: "orang menaruh kepercayaan besar ke lo karena janji lo selalu berujung hasil konkret dan terukur",
+    vibrationMuddy: "perfeksionisme teknis mengunci lo dalam rutinitas sempit hingga lupa melihat peluang besar di luar pagar",
+    pinnacleLesson: "membangun fondasi kokoh tanpa mengurung diri dalam jadwal kaku yang mematikan keluwesan"
   },
   5: {
     title: "Navigator Adaptif",
-    gift: "cepat belajar hal baru, gesit membaca peluang pasar, dan nggak gampang panik di situasi penuh perubahan",
-    trap: "gampang bosan sama rutinitas, tergoda ganti haluan di tengah jalan, dan kurang sabar menunggu hasil jangka panjang",
-    role: "The Agile Explorer (Navigator Perubahan Cepat)"
+    gift: "cepat membaca arah perubahan, lincah belajar keterampilan baru, dan tetap luwes di situasi yang mendadak bergeser",
+    trap: "gampang bosan saat ritme mulai datar, tergoda ganti haluan di tengah jalan, dan kurang sabar menunggu hasil jangka panjang",
+    role: "The Agile Explorer (Navigator Perubahan Cepat)",
+    vibrationClean: "energi gerak lo membawa udara segar dan menyelamatkan tim dari kebiasaan basi",
+    vibrationMuddy: "gelisah kronis bikin lo kabur dari komitmen tepat sebelum buah kerja kerasnya sempat dipanen",
+    pinnacleLesson: "menemukan kebebasan lewat penguasaan mendalam, bukan dengan terus berpindah tempat"
   },
   6: {
     title: "Penjaga Keseimbangan",
-    gift: "bertanggung jawab tinggi, protektif ke lingkaran terdekat, dan punya standar kualitas serta estetika yang rapi",
-    trap: "hobi jadi juru selamat buat masalah orang lain sampai lupa batas waktu dan energi sendiri",
-    role: "The Grounded Steward (Penjaga Kualitas & Tim)"
+    gift: "bertanggung jawab penuh, protektif ke lingkaran inti, dan punya standar mutu serta rasa estetika yang tinggi",
+    trap: "gemar menjadi penyelamat untuk urusan orang lain sampai batas waktu dan tenaga pribadi habis terpakai",
+    role: "The Grounded Steward (Penjaga Kualitas & Tim)",
+    vibrationClean: "lingkungan kerja dan rumah terasa stabil karena lo menjaga standar tanpa banyak drama",
+    vibrationMuddy: "standar tinggi berubah menjadi cerewet yang mengontrol atau rasa bersalah saat memilih istirahat",
+    pinnacleLesson: "merawat orang terdekat sambil membiarkan mereka belajar dari konsekuensi pilihannya sendiri"
   },
   7: {
     title: "Analis Kedalaman",
-    gift: "pikiran tajam, jago riset mendalam, tidak gampang ketipu pencitraan luar, dan selalu nyari akar masalah",
-    trap: "overthinking berkepanjangan, terlalu tertutup, dan menunda eksekusi karena nunggu semua variabel terasa 100% pasti",
-    role: "The Deep Investigator (Detektif Pola & Strategi)"
+    gift: "pikiran tajam, tekun membedah akar persoalan, tahan terhadap pencitraan kosong, dan jeli melihat celah data",
+    trap: "overthinking berkepanjangan, terlalu menutup pintu batin, dan menunda eksekusi karena menunggu kepastian mutlak",
+    role: "The Deep Investigator (Detektif Pola & Strategi)",
+    vibrationClean: "ketenangan berpikir lo memotong kebisingan dan menghasilkan analisis yang langsung kena sasaran",
+    vibrationMuddy: "keraguan dingin membuat lo sinis pada niat orang lain dan terisolasi di dalam menara pikiran sendiri",
+    pinnacleLesson: "membawa hasil riset tajam keluar ke dunia nyata walau risikonya tidak pernah nol"
   },
   8: {
     title: "Eksekutor Skala Besar",
-    gift: "berorientasi hasil nyata, paham nilai daya ungkit, dan punya ketahanan mental menghadapi tekanan finansial maupun kuasa",
-    trap: "terlalu keras menilai diri sendiri dan orang lain berdasarkan pencapaian materi serta susah benar-benar santai",
-    role: "The Pragmatic Commander (Pengendali Skala & Aset)"
+    gift: "berorientasi hasil nyata, paham nilai daya ungkit, dan punya nyali menghadapi tekanan finansial maupun tanggung jawab besar",
+    trap: "terlalu keras menilai harga diri dari pencapaian luar dan sulit benar-benar mematikan mode kerja",
+    role: "The Pragmatic Commander (Pengendali Skala & Aset)",
+    vibrationClean: "otoritas alami lo terasa kuat dan adil, menarik peluang bisnis serta mitra berkaliber tinggi",
+    vibrationMuddy: "ambisi berubah jadi keras hati atau perhitungan untung-rugi yang menggerus kehangatan relasi",
+    pinnacleLesson: "mengelola kuasa dan uang sebagai alat dampak jangka panjang, bukan pelarian rasa tidak aman"
   },
   9: {
     title: "Visioner Berdampak Luas",
-    gift: "berpikiran luas, mampu melihat gambaran besar lintas ego, dan punya daya tarik alami untuk misi yang bermakna",
-    trap: "terlalu idealis pada orang yang belum siap diajak maju, atau susah merelakan hal kecil yang sudah kedaluwarsa",
-    role: "The Big-Picture Humanist (Visioner Lintas Batas)"
+    gift: "berpandangan luas lintas ego, mampu merangkul gambaran besar, dan mudah menarik dukungan untuk misi bermakna",
+    trap: "terlalu sabar memaklumi orang yang jelas-jelas merugikan, atau enggan melepas bab lama yang sudah selesai",
+    role: "The Big-Picture Humanist (Visioner Lintas Batas)",
+    vibrationClean: "kebesaran hati dan wawasan luas lo membuat orang merasa diajak naik kelas bersama",
+    vibrationMuddy: "kecewa berat pada realitas yang lambat berubah, lalu menarik diri ke idealisme pahit",
+    pinnacleLesson: "melepas hal-hal receh yang sudah kedaluwarsa agar kapasitas besar lo bisa dipakai penuh"
   },
   11: {
     title: "Master Intuitive",
-    gift: "antena intuisi sangat tajam, sering menangkap sinyal sebelum bukti muncul, dan bisa membaca motif orang dengan cepat",
-    trap: "kelebihan beban saraf karena menyerap drama sekitar tanpa filter, plus bimbang antara visi besar dan keraguan diri",
-    role: "The Intuitive Strategist (Radar Tajam di Balik Layar)"
+    gift: "antena intuisi sangat tajam, sering menangkap sinyal sebelum bukti tertulis muncul, dan cepat membaca motif tersembunyi",
+    trap: "kelelahan saraf akibat menyerap ketegangan sekitar tanpa saringan, lalu bimbang antara visi besar dan keraguan diri",
+    role: "The Intuitive Strategist (Radar Tajam di Balik Layar)",
+    vibrationClean: "lo menjadi menara pemancar yang jernih; solusi lo terasa tepat waktu seakan sudah melihat tiga langkah ke depan",
+    vibrationMuddy: "overthinking dan sikap pasif-agresif muncul saat lo terus memendam hal yang seharusnya diucapkan tegas",
+    pinnacleLesson: "mempercayai kilatan intuisi lalu menguncinya dengan langkah teknis yang membumi"
   },
   22: {
     title: "Master Builder",
-    gift: "mampu menggabungkan visi skala besar dengan eksekusi teknis yang terstruktur sampai benar-benar berwujud",
-    trap: "perfeksionisme ekstrem yang bikin langkah awal terasa terlalu berat sampai akhirnya menunda proyek besar sendiri",
-    role: "The Master Architect (Pembangun Infrastruktur Nyata)"
+    gift: "mampu menyambungkan visi berskala besar dengan eksekusi teknis yang terstruktur sampai berwujud nyata",
+    trap: "standar terlalu berat di kepala membuat langkah pertama terasa menakutkan hingga proyek besar mandek di draf",
+    role: "The Master Architect (Pembangun Infrastruktur Nyata)",
+    vibrationClean: "lo sanggup mengubah gagasan raksasa menjadi lembaga, produk, atau sistem yang bertahan lama",
+    vibrationMuddy: "beban ekspektasi diri bikin lo kaku, cemas gagal, dan gampang menyalahkan ketidaksempurnaan tim",
+    pinnacleLesson: "memulai bangunan besar dari bata pertama yang sederhana tanpa menunggu kondisi ideal"
   },
   33: {
     title: "Master Mentor",
-    gift: "kapasitas empati dan bimbingan sangat kuat, mampu mengangkat kualitas orang-orang di sekitar secara alami",
-    trap: "memikul beban emosional komunitas terlalu dalam sampai mengabaikan kebutuhan pribadi yang paling mendasar",
-    role: "The Catalytic Mentor (Pembimbing Berdaya Ubah)"
+    gift: "daya empati dan bimbingan sangat kuat, mampu mengangkat mutu orang di sekitar lewat keteladanan langsung",
+    trap: "memikul krisis emosional banyak orang sekaligus sambil mengabaikan sinyal lelah tubuh sendiri",
+    role: "The Catalytic Mentor (Pembimbing Berdaya Ubah)",
+    vibrationClean: "kehadiran lo mendorong orang di sekitar bertindak lebih jujur, berani, dan bertanggung jawab",
+    vibrationMuddy: "peran penolong berubah menjadi kelelahan batin karena lupa memasang pagar batas pribadi",
+    pinnacleLesson: "mengajar lewat contoh yang sehat dan tahu kapan harus membiarkan orang lain berdiri sendiri"
   }
+};
+var STEM_TRAITS = {
+  Jia: {
+    coreNature: "seperti pohon besar yang butuh tumbuh lurus ke atas, berprinsip kuat, dan enggan membungkuk hanya demi menyenangkan suasana",
+    pressureHabit: "saat ditekan habis-habisan, lo lebih memilih bertahan kaku di tempat daripada berkompromi setengah hati",
+    cognitiveStyle: "berpikir linear dari akar ke cabang: lo selalu mencari prinsip utama sebelum setuju pada detail teknis",
+    creativeSpark: "ide muncul saat lo melihat ruang tumbuh jangka panjang atau proyek yang masih liar untuk ditata",
+    relationalPulse: "setia dan protektif sebagai tempat berteduh, meski kadang lambat menangkap kode emosi yang halus"
+  },
+  Yi: {
+    coreNature: "seperti tanaman rambat yang lentur dan cerdik mencari celah cahaya, tampak lembut namun akarnya mencengkeram kuat",
+    pressureHabit: "saat ruang gerak ditutup, lo jarang menabrak tembok frontal; lo memutar haluan dan menang lewat kesabaran panjang",
+    cognitiveStyle: "asosiatif dan diplomatis: lo membaca hubungan antarorang dan jalur alternatif yang luput dari pemain kaku",
+    creativeSpark: "ide terbaik muncul ketika lo memadukan dua referensi berbeda menjadi format baru yang luwes",
+    relationalPulse: "perhatian pada detail kecil dan suasana hati pasangan, tapi bisa lihai menghindar saat merasa terpojok"
+  },
+  Bing: {
+    coreNature: "seperti matahari siang yang hangat, terbuka, cepat menyalakan semangat ruangan, dan susah menyembunyikan isi hati terlalu lama",
+    pressureHabit: "ketika lelah atau diremehkan, cahaya hangat itu berubah cepat menjadi ketidaksabaran dan ledakan emosi sesaat",
+    cognitiveStyle: "melihat gambaran besar dengan cepat; lo menangkap inti masalah dalam hitungan menit walau detail kecil kadang terlewat",
+    creativeSpark: "gagasan paling terang lahir saat berdiskusi hidup dengan orang yang setara energinya atau di bawah cahaya pagi",
+    relationalPulse: "murah hati dan langsung terasa hangat, namun mudah tersinggung kalau ketulusan lo dibalas sikap dingin"
+  },
+  Ding: {
+    coreNature: "seperti api lilin atau lentera malam: ukurannya terfokus, hangatnya terasa intim, dan cahayanya paling jelas di situasi gelap",
+    pressureHabit: "bisa menghabiskan energi dalam diam karena terus menyalakan api untuk urusan orang lain sampai sumbu diri menipis",
+    cognitiveStyle: "fokus tajam pada satu titik; lo sanggup membedah detail halus dan suasana batin yang gagal ditangkap orang berisik",
+    creativeSpark: "kreativitas menyala di jam hening malam ketika gangguan luar mereda dan fokus lo mengumpul di satu meja",
+    relationalPulse: "hangat ke lingkaran pilihan yang kecil dan sangat peka pada perubahan niat orang di sekitar"
+  },
+  Wu: {
+    coreNature: "seperti gunung batu yang tenang dan stabil: tidak mudah goyah oleh gosip sesaat dan membuat tim merasa punya pijakan",
+    pressureHabit: "saat terlalu banyak perubahan mendadak, lo cenderung mengunci posisi dan lambat merespons peluang baru",
+    cognitiveStyle: "realistis, menimbang daya tahan jangka panjang, dan tidak mudah silau oleh janji manis tanpa bukti pondasi",
+    creativeSpark: "ide matang muncul saat lo merapikan kekacauan menjadi struktur yang bisa dipakai berulang kali",
+    relationalPulse: "loyal luar biasa dan tidak suka drama murahan, walau kadang terlalu pelit mengungkapkan isi hati lewat kata"
+  },
+  Ji: {
+    coreNature: "seperti tanah subur yang menampung benih ide dan orang dari berbagai latar, sabar merawat proses sampai berbuah",
+    pressureHabit: "kebanyakan menampung urusan orang lain sampai batas diri sendiri becek oleh kekhawatiran yang berputar",
+    cognitiveStyle: "pragmatis dan penuh pertimbangan praktis; lo memikirkan bagaimana rencana bertahan di lapangan setiap hari",
+    creativeSpark: "ide paling berguna muncul saat lo memecahkan masalah keseharian orang-orang di sekitar",
+    relationalPulse: "hangat, memelihara, dan penuh perhatian nyata, namun rawan memendam rasa kurang dihargai"
+  },
+  Geng: {
+    coreNature: "seperti logam tempaan yang lugas, tegas memotong basa-basi, dan menguji ketahanan diri lewat tantangan nyata",
+    pressureHabit: "kalau situasi berlarut tanpa keputusan, nada bicara lo langsung menajam dan terdengar terlalu keras bagi yang sensitif",
+    cognitiveStyle: "kritis, cepat memisahkan fakta dari omong kosong, dan berani mengambil keputusan pahit saat diperlukan",
+    creativeSpark: "ide tajam muncul justru di tengah krisis yang menuntut pemotongan proses bertele-tele",
+    relationalPulse: "berkomitmen lewat pembelaan nyata, meski perlu belajar melunakkan cara mengoreksi orang tercinta"
+  },
+  Xin: {
+    coreNature: "seperti permata terasah: punya standar tinggi, peka pada keindahan maupun cacat detail, dan menjaga harga diri dengan rapi",
+    pressureHabit: "kritik dalam kepala sendiri bisa lebih kejam daripada komentar siapa pun, memicu cemas terhadap kesalahan kecil",
+    cognitiveStyle: "presisi, selektif, dan cepat mendeteksi ketidaksesuaian gaya, angka, maupun motif di balik kalimat sopan",
+    creativeSpark: "karya terbaik lahir saat lo menyunting materi mentah menjadi bentuk yang jernih, ringkas, dan berkelas",
+    relationalPulse: "setia pada standar rasa yang dalam, namun mudah kecewa kalau pasangan bersikap ceroboh pada hal prinsipil"
+  },
+  Ren: {
+    coreNature: "seperti sungai deras atau samudra luas: pikirannya terus bergerak lintas batas, haus wawasan baru, dan tidak betah dikurung aturan sempit",
+    pressureHabit: "saat ruang gerak dicekik, arus lo menggelegak tidak sabar atau meluber ke terlalu banyak arah sekaligus",
+    cognitiveStyle: "strategis, lincah menghubungkan tren besar, dan sanggup melihat peluang jauh di luar kebiasaan lokal",
+    creativeSpark: "gagasan paling liar namun masuk akal datang saat bepergian, berpindah suasana, atau menatap cakrawala terbuka",
+    relationalPulse: "menarik dan penuh cerita segar, tetapi butuh pasangan yang tidak mengekang ruang bernapas intelektual lo"
+  },
+  Gui: {
+    coreNature: "seperti air embun atau hujan rintik: tampak halus dan kalem di luar, tapi pelan-pelan meresap ke setiap celah yang tidak dijaga",
+    pressureHabit: "saat kecewa berulang, lo tidak selalu berteriak; lo meresap pergi dengan senyap dan membiarkan jarak berbicara",
+    cognitiveStyle: "seperti detektif bawah air yang tenang di permukaan sementara di bawahnya memproses detail, motif, dan skenario cadangan",
+    creativeSpark: "ide paling jernih muncul saat sendirian di perjalanan malam, kamar mandi, atau ketika hujan meredam kebisingan kota",
+    relationalPulse: "perhatian pada hal-hal tak terucap, namun sering menuntut pasangan peka tanpa berani mengucapkannya lebih dulu"
+  }
+};
+var WESTERN_TRAITS = {
+  Capricorn: {
+    mask: "terlihat dewasa, terukur, dan hemat emosi di ruang publik",
+    shadow: "gampang menuntut diri sendiri terlalu keras dan menganggap istirahat sebagai kemewahan yang belum pantas dinikmati",
+    loveHabit: "menunjukkan sayang lewat keandalan jangka panjang daripada gombalan sesaat, tapi sering lupa menurunkan perisai lelahnya"
+  },
+  Aquarius: {
+    mask: "terbuka di permukaan namun menjaga jarak pengamatan yang unik dari kerumunan",
+    shadow: "bisa menjadi terlalu dingin saat logika lo berbenturan dengan kebutuhan emosional orang terdekat",
+    loveHabit: "butuh persahabatan intelektual yang setara dan ruang pribadi tanpa interogasi tiap jam"
+  },
+  Pisces: {
+    mask: "mudah berempati dan cepat menyerap nuansa tak terucap di ruangan",
+    shadow: "rawan mengaburkan batas antara menolong dan kabur dari kenyataan teknis yang terasa kering",
+    loveHabit: "romantis dan pemaaf berulang kali, sampai suatu hari menghilang karena energi batinnya habis total"
+  },
+  Aries: {
+    mask: "cepat bergerak, jujur langsung ke inti, dan pantang terlihat lembek",
+    shadow: "gampang tersulut persaingan jangka pendek dan kehabisan sabar menghadapi birokrasi lamban",
+    loveHabit: "mencintai dengan terang-terangan dan penuh inisiatif, asal tidak dikekang oleh sikap pasif-agresif"
+  },
+  Taurus: {
+    mask: "tenang, kokoh, dan punya selera tinggi pada kenyamanan nyata",
+    shadow: "keras kepala mempertahankan kebiasaan lama meski situasinya jelas sudah berubah",
+    loveHabit: "setia dan konsisten merawat kebersamaan lewat tindakan fisik, namun butuh waktu lama untuk benar-benar percaya"
+  },
+  Gemini: {
+    mask: "cepat nyambung di berbagai lingkaran obrolan dengan humor dan rasa ingin tahu tinggi",
+    shadow: "pikiran gampang melompat ke banyak tab terbuka sehingga komitmen mendalam terasa mengikat",
+    loveHabit: "jatuh cinta pada percakapan yang hidup dan pikiran yang gesit, cepat layu jika hubungan berubah menjadi monolog hambar"
+  },
+  Cancer: {
+    mask: "hangat dan penuh kepedulian pada orang yang sudah masuk lingkaran rumah",
+    shadow: "ingatan emosional yang panjang bikin lo susah melepas luka lama dan kadang menguji kesetiaan lewat diam",
+    loveHabit: "protektif dan rela berkorban untuk rasa aman keluarga, asal kepekaannya tidak dianggap remeh"
+  },
+  Leo: {
+    mask: "berani mengambil ruang, hangat, dan punya daya tarik alami saat memimpin",
+    shadow: "gampang terluka diam-diam bila kontribusi lo tidak diakui atau dikritik di depan umum",
+    loveHabit: "royal, setia, dan bangga membela pasangan, menuntut ketulusan penuh tanpa permainan tarik-ulur murah"
+  },
+  Virgo: {
+    mask: "rapi, teliti, dan langsung melihat celah perbaikan sebelum orang lain sadar ada masalah",
+    shadow: "suara pengkritik internal yang cerewet membuat lo jarang puas dengan pencapaian sendiri",
+    loveHabit: "menyatakan cinta lewat merapikan hidup pasangan, tapi harus belajar menerima ketidaksempurnaan manusiawi"
+  },
+  Libra: {
+    mask: "halus, menawan, dan piawai menjaga keseimbangan di antara kubu yang berbeda",
+    shadow: "kebiasaan menimbang semua sisi terlalu lama membuat keputusan penting sering tertunda",
+    loveHabit: "mendambakan kemitraan yang adil dan indah, tetapi rawan menghindari obrolan sulit demi menjaga kedamaian semu"
+  },
+  Scorpio: {
+    mask: "kalem, tertutup, dan menyimpan radar tajam terhadap motif asli orang lain",
+    shadow: "ingatan tajam pada pengkhianatan membuat lo sanggup melakukan silent cut-off tanpa memberi kesempatan kedua",
+    loveHabit: "loyal sampai ke tulang bila sudah percaya penuh, namun posesif halus dan benci setengah-setengah"
+  },
+  Sagittarius: {
+    mask: "optimis, jujur ceplas-ceplos, dan selalu mencari horizon pengalaman lebih luas",
+    shadow: "janji terlalu besar di awal lalu gelisah saat eksekusi menuntut rutinitas sempit",
+    loveHabit: "butuh pasangan yang siap bertumbuh dan tertawa bersama tanpa drama posesif yang mencekik"
+  }
+};
+var CHINESE_TRAITS = {
+  Rat: {
+    socialStyle: "cepat membaca peluang kecil dan cermat menyimpan cadangan di balik obrolan santai",
+    defense: "saat merasa terancam, lo mengamankan aset dan informasi lebih dulu sebelum membalas"
+  },
+  Ox: {
+    socialStyle: "tenang, tahan banting, dan tidak suka banyak gaya sebelum hasil kerjanya berdiri tegak",
+    defense: "bila didesak seenaknya, lo mengunci kaki dan hampir mustahil digeser seinci pun"
+  },
+  Tiger: {
+    socialStyle: "karismatik, berani pasang badan, dan tidak nyaman tunduk pada aturan yang tidak masuk akal",
+    defense: "reaksi pertama saat kehormatan diinjak adalah melawan langsung daripada memendam basa-basi"
+  },
+  Rabbit: {
+    socialStyle: "diplomatis, manis, halus dalam memilih kata, dan membuat lawan bicara merasa aman",
+    defense: "membenci keributan terbuka, jadi lo lebih sering menyiapkan jalur keluar diam-diam tiga langkah lebih awal"
+  },
+  Dragon: {
+    socialStyle: "berwibawa, berambisi besar, dan sulit puas bermain di target yang terlalu kecil",
+    defense: "menolak diremehkan; saat kepercayaan diri lo terusik, standar tuntutan lo naik berlipat ganda"
+  },
+  Snake: {
+    socialStyle: "mengamati dengan tenang, berbicara hemat, dan jarang membocorkan kartu utama terlalu cepat",
+    defense: "menunggu waktu paling tepat dengan sabar lalu memotong akar masalah dalam satu langkah akurat"
+  },
+  Horse: {
+    socialStyle: "energetik, ekspresif, cepat akrab, dan butuh ruang gerak yang terasa hidup",
+    defense: "kalau merasa dikurung atau dikendalikan sepihak, lo langsung menarik diri dan lari ke arena baru"
+  },
+  Goat: {
+    socialStyle: "halus rasa estetikanya, empatik, dan terlihat mudah menyesuaikan diri di kelompok",
+    defense: "di balik sikap lembutnya, lo punya sikap keras untuk menolak hal yang melukai nurani"
+  },
+  Monkey: {
+    socialStyle: "cerdik, jenaka, cepat memecahkan teka-teki rumit dengan cara yang tidak terduga",
+    defense: "mengalihkan ketegangan lewat kecerdikan kata sebelum orang sadar posisi aslinya sudah berubah"
+  },
+  Rooster: {
+    socialStyle: "rapi, jeli pada detail teknis, dan berani menyampaikan kebenaran yang tidak populer",
+    defense: "memakai ketepatan data dan ketajaman argumen untuk membungkam lawan yang asal bunyi"
+  },
+  Dog: {
+    socialStyle: "setia pada prinsip keadilan, protektif ke teman dekat, dan peka mendeteksi kepalsuan",
+    defense: "kewaspadaan tinggi bikin lo lama membuka pintu penuh ke orang baru yang baru dikenal"
+  },
+  Pig: {
+    socialStyle: "tulus, dermawan, suka menikmati hidup, dan membuat orang betah duduk lama mengobrol",
+    defense: "terlalu sering memaklumi niat buruk orang lain hingga akhirnya meledak kecewa setelah batas sabar habis"
+  }
+};
+var CHALLENGE_GUIDES = {
+  0: "Tantangan 0 menuntut kedewasaan penuh sejak dini: hampir semua hal besar terasa mungkin sekaligus rawan dijalani tanpa pagar tegas",
+  1: "Tantangan 1 menguji keberanian berdiri di atas keputusan sendiri tanpa bergantung pada restu orang lain",
+  2: "Tantangan 2 menguji kepekaan batas: berhenti terlalu gampang baper atau mengalah demi pengakuan semu",
+  3: "Tantangan 3 menguji keberanian menyuarakan isi kepala secara jujur daripada menahannya jadi sindiran",
+  4: "Tantangan 4 menguji ketekunan membangun rutinitas nyata tanpa menyerah saat pekerjaan terasa membosankan",
+  5: "Tantangan 5 menguji fokus: menahan dorongan kabur atau ganti arah setiap kali rutinitas mulai terasa menekan",
+  6: "Tantangan 6 menguji keseimbangan tanggung jawab: merawat keluarga atau tim tanpa berubah jadi pengontrol cemas",
+  7: "Tantangan 7 menguji kepercayaan diri pada analisis pribadi agar tidak tenggelam dalam keraguan dingin",
+  8: "Tantangan 8 menguji relasi dengan uang, kuasa, dan pencapaian agar tidak mengukur nilai diri dari angka semata"
 };
 var ELEMENT_BODY_GUIDE = {
   water: {
     organ: "sistem saraf, kualitas tidur, dan punggung bawah atau ginjal",
-    excessRisk: "kepala gampang muter terus sampai malam dan stamina drop diam-diam",
-    deficitFix: "hidrasi teratur, jeda hening tanpa layar, dan latihan napas dalam",
+    excessRisk: "kepala berputar terus sampai larut malam dan stamina turun diam-diam",
+    deficitFix: "hidrasi air hangat teratur, jeda hening tanpa layar, dan latihan napas dalam",
     sport: "renang ritmis, jalan cepat di ruang terbuka, atau latihan mobilitas terarah",
-    food: "kuah kaldu hangat, jahe, kunyit, dan kurangi minuman serba es saat perut kosong"
+    food: "kuah kaldu hangat, jahe, kunyit, serta membatasi minuman serba es saat perut kosong"
   },
   metal: {
-    organ: "pernapasan, sinus, kulit, dan ketegangan bahu",
-    excessRisk: "perfeksionisme dingin yang bikin dada sesak pas rencana meleset",
-    deficitFix: "bangun struktur harian tertulis dan latihan pernapasan pagi",
+    organ: "pernapasan, sinus, kulit, dan ketegangan bahu serta leher",
+    excessRisk: "perfeksionisme dingin yang membuat dada terasa sesak saat rencana meleset",
+    deficitFix: "bangun struktur harian tertulis dan latihan pernapasan pagi di udara segar",
     sport: "lari jarak menengah berirama, bersepeda stabil, atau latihan beban terukur",
-    food: "pir hangat, sup bening, rempah ringan, dan hindari gorengan larut malam"
+    food: "pir hangat, sup bening, rempah ringan, dan mengurangi gorengan larut malam"
   },
   wood: {
-    organ: "hati, ketegangan otot leher, dan mata yang cepat lelah",
-    excessRisk: "frustrasi terpendam pas ruang gerak atau ide terasa dibatasi",
-    deficitFix: "salurkan ide ke catatan visual atau proyek kecil di luar rutinitas",
-    sport: "hiking alam, bulu tangkis, atau peregangan dinamis tiap pagi",
-    food: "sayuran hijau tumis hangat, protein bersih, dan kurangi kafein berlebihan"
+    organ: "hati, ketegangan otot leher, dan mata yang cepat lelah menatap layar",
+    excessRisk: "frustrasi terpendam ketika ruang gerak atau ide lo terasa dibatasi",
+    deficitFix: "salurkan ide ke catatan visual atau proyek kecil yang memberi rasa bergerak",
+    sport: "hiking alam, bulu tangkis, atau peregangan dinamis setiap pagi",
+    food: "sayuran hijau tumis hangat, protein bersih, dan membatasi kafein berlebih"
   },
   fire: {
-    organ: "jantung, tekanan darah, dan ritme emosi yang naik turun",
-    excessRisk: "gampang kebakar semangat di awal lalu kehabisan bensin mendadak",
-    deficitFix: "cari paparan matahari pagi dan panggung sosial kecil yang hangat",
+    organ: "jantung, tekanan darah, dan ritme emosi yang naik turun cepat",
+    excessRisk: "gampang terbakar semangat di awal lalu kehabisan bahan bakar mendadak",
+    deficitFix: "cari paparan sinar matahari pagi dan ruang sosial kecil yang menghangatkan",
     sport: "latihan interval terukur, futsal santai, atau olahraga beregu ringan",
-    food: "makanan hangat berbumbu seimbang, kurangi gula cepat serap dan begadang"
+    food: "makanan hangat berbumbu seimbang, kurangi gula cepat serap dan kebiasaan begadang"
   },
   earth: {
-    organ: "pencernaan, lambung, dan kestabilan energi harian",
-    excessRisk: "kembung dan lesu kalau jam makan berantakan saat fokus kerja",
-    deficitFix: "patok jam makan tetap, jadwal tidur konsisten, dan batas kerja yang tegas",
-    sport: "latihan kekuatan inti, jalan kaki rutin 30 menit, atau yoga stabilitas",
-    food: "karbohidrat kompleks hangat, ubi, oat, dan hindari telat makan malam"
+    organ: "pencernaan, lambung, dan kestabilan energi sepanjang sore",
+    excessRisk: "perut kembung dan lesu kalau jam makan berantakan saat tenggelam dalam kerja",
+    deficitFix: "patok jam makan tetap, jadwal tidur konsisten, dan batas tutup laptop yang tegas",
+    sport: "latihan kekuatan inti, jalan kaki rutin 30 menit, atau latihan stabilitas tubuh",
+    food: "karbohidrat kompleks hangat, ubi, oat, dan hindari menunda makan malam"
   }
 };
 function escapeHtml(text) {
@@ -158925,7 +160200,235 @@ function formatEditorialInline(raw) {
 function getArchetype(num) {
   return NUMBER_ARCHETYPES[num] ?? NUMBER_ARCHETYPES[(num - 1) % 9 + 1] ?? NUMBER_ARCHETYPES[4];
 }
-function buildOfflineNarrative(profile) {
+function buildNovelStoryForTheme(profile, theme) {
+  const firstName = profile.name.split(/\s+/)[0] || profile.name;
+  const { bazi, zodiac, numerology, pinnacles } = profile;
+  const currentCycle = pinnacles.cycles[pinnacles.currentCycleIndex] ?? pinnacles.cycles[0];
+  const lpNum = numerology.lifePath.masterNumber ?? numerology.lifePath.reduced;
+  const lpArch = getArchetype(lpNum);
+  const dm = bazi.dayMaster;
+  const stories = {
+    "kedai-kopi-hujan": {
+      title: `Cerita pendek: Catatan diam di meja sudut berembun`,
+      subtitle: `${theme.label} \xB7 Terinspirasi dari cetak biru ${profile.name}`,
+      sceneCaption: `${theme.settingId}: saat obrolan meja sebelah makin bising oleh wacana mentah, ${firstName} menyusun peta paling masuk akal dalam senyap.`,
+      blocks: [
+        {
+          kind: "narration",
+          text: `Di meja pojok sebuah kedai kopi yang kacanya mulai berembun oleh hujan malam, empat teman ${firstName} berdebat panas soal rencana membuka usaha katering kantor. Ada yang sudah memilih palet warna kemasan, ada yang meributkan nama merek, sementara dapurnya saja belum disewa. ${firstName} duduk paling ujung, menyeruput teh jahe hangat sambil menulis angka kecil di buku saku.`
+        },
+        {
+          kind: "dialogue",
+          text: `"${firstName}, dari tadi lo cuma diam sambil senyum tipis," celetuk Dimas sambil mengetuk meja. "Menurut lo keren nggak konsep kita?"`
+        },
+        {
+          kind: "narration",
+          text: `${firstName} menutup pulpennya pelan. Tatapannya tenang, membawa ketajaman ${zodiac.western.sign} dan kehati-hatian ${zodiac.chinese.display} yang jarang membuka kartu sebelum hitungan matang.`
+        },
+        {
+          kind: "dialogue",
+          text: `"Konsepnya hidup, tapi ada dua lubang yang belum kalian hitung," ujar ${firstName} kalem. "Pertama, ongkos kirim jam sebelas siang bakal memakan untung menu utama kalian. Kedua, belum ada satu pun dari kalian yang sanggup pegang kontrol kas harian."`
+        },
+        {
+          kind: "highlight",
+          text: `"Gue udah bikinin kerangka jadwal dan daftar tiga pemasok di halaman sebelah, tapi syaratnya jelas: mulai Senin kita jalankan satu menu uji coba dulu, bukan menambah sepuluh ide baru sebelum tidur."`
+        },
+        {
+          kind: "narration",
+          text: `Satu meja mendadak sunyi tiga detik sebelum semuanya tertawa lega karena sadar baru saja diselamatkan oleh orang yang paling sedikit bersuara sejak awal. Di luar jendela, rintik hujan masih turun rata, dan ${firstName} kembali meneguk minumannya sambil merasa cukup karena kejelasan ${lpArch.title} akhirnya menang melawan kebisingan.`
+        }
+      ]
+    },
+    "kereta-ekspres-senja": {
+      title: `Cerita pendek: Gerbong empat sebelum lampu kota menyala`,
+      subtitle: `${theme.label} \xB7 Terinspirasi dari cetak biru ${profile.name}`,
+      sceneCaption: `${theme.settingId}: perjalanan tiga jam yang membongkar siapa yang cuma ramai di awal dan siapa yang benar-benar siap menuntaskan tujuan.`,
+      blocks: [
+        {
+          kind: "narration",
+          text: `Matahari senja memantul di jendela lebar gerbong empat saat kereta melaju meninggalkan batas kota. Di kursi seberang, dua rekan kerja ${firstName} masih sibuk memoles slide presentasi untuk rapat besok pagi dengan nada panik. ${firstName} justru menatap hamparan sawah di luar kaca sambil menyusun ulang urutan argumen di kepala, persis watak ${dm.metaphorId}.`
+        },
+        {
+          kind: "dialogue",
+          text: `"Lo kok santai banget sih, ${firstName}?" tanya Nadia sambil menunjuk layar laptopnya yang penuh grafik. "Klien kita besok terkenal galak lho."`
+        },
+        {
+          kind: "narration",
+          text: `${firstName} memutar gelas teh hangat di meja lipat, lalu menggeser selembar catatan ringkas berisi empat pertanyaan saja.`
+        },
+        {
+          kind: "dialogue",
+          text: `"Mereka nggak butuh tiga puluh slide," kata ${firstName} santai. "Mereka cuma pengen tahu kenapa biaya bulan lalu bocor dan berapa hari lagi perbaikannya kelar. Sisanya cuma hiasan buat nutupin rasa gugup kita sendiri."`
+        },
+        {
+          kind: "highlight",
+          text: `"Buang dua puluh slide pembuka, taruh solusi dan jadwal eksekusi di halaman pertama, lalu tutup rapat tepat waktu supaya mereka ingat kejelasan kita."`
+        },
+        {
+          kind: "narration",
+          text: `Nadia menatap lembar ringkas itu lama sebelum menutup dua belas tab yang sejak tadi bikin kepalanya penuh. Lampu-lampu kota tujuan mulai bermunculan di kejauhan, dan ${firstName} tersenyum tipis karena kombinasi Life Path ${numerology.lifePath.display} serta Pinnacle ${currentCycle.pinnacle} kembali bekerja di saat paling genting.`
+        }
+      ]
+    },
+    "ruang-rapat-rooftop": {
+      title: `Cerita pendek: Vonis tenang di lantai tujuh belas`,
+      subtitle: `${theme.label} \xB7 Terinspirasi dari cetak biru ${profile.name}`,
+      sceneCaption: `${theme.settingId}: ketika semua kepala ruangan beradu ego soal strategi kuartal depan, satu kalimat tenang mengubah arah keputusan.`,
+      blocks: [
+        {
+          kind: "narration",
+          text: `Angin sore berembus tipis di teras kaca lantai tujuh belas, membawa suara klakson dari jalan utama jauh di bawah. Di meja panjang, lima manajer proyek saling lempar istilah rumit tentang ekspansi pasar. ${firstName} menyimak dari kursi sudut, jari telunjuknya mengetuk pelan tepi buku catatan sambil membaca siapa yang bicara berdasar data dan siapa yang sekadar melindungi posisi.`
+        },
+        {
+          kind: "dialogue",
+          text: `"Jadi kubu lo ikut yang mana, ${firstName}?" potong Bagas yang suaranya paling dominan sejak menit pertama. "Ekspansi cepat sekarang atau nunggu kuartal tiga?"`
+        },
+        {
+          kind: "narration",
+          text: `Suasana meja seketika mengeras. Semua mata menoleh menunggu jawaban diplomatis, karena gaya ${zodiac.chinese.display} memang sering terlihat netral sebelum bertindak.`
+        },
+        {
+          kind: "dialogue",
+          text: `"Nggak keduanya," jawab ${firstName} datar tapi hangat. "Ekspansi sekarang bakal nabrak kapasitas gudang kita yang sudah 92 persen, sementara nunggu kuartal tiga bikin tim kompetitor nyolong dua klien utama."`
+        },
+        {
+          kind: "highlight",
+          text: `"Kita buka satu kota penyangga minggu depan pakai tim kecil yang gesit, uji dua minggu, lalu baru kunci anggaran penuh setelah angkanya terbukti hidup."`
+        },
+        {
+          kind: "narration",
+          text: `Bagas bersandar ke kursi dan mengangguk pelan, mengakui celah yang sedari tadi ia abaikan. Lampu kota di bawah baru saja menyala serempak, sementara ${firstName} membereskan catatannya dengan tenang karena sekali lagi, ketajaman Expression ${numerology.expression.display} bicara lebih keras daripada pidato panjang.`
+        }
+      ]
+    },
+    "pasar-pagi-akhir-pekan": {
+      title: `Cerita pendek: Negosiasi jam tujuh di lorong sarapan`,
+      subtitle: `${theme.label} \xB7 Terinspirasi dari cetak biru ${profile.name}`,
+      sceneCaption: `${theme.settingId}: situasi ramai di pagi hari justru menjadi panggung paling jujur untuk menguji insting praktis dan selera manusiawi.`,
+      blocks: [
+        {
+          kind: "narration",
+          text: `Cahaya matahari pagi menyelinap miring di antara tenda kanvas pasar akhir pekan, bercampur uap soto hangat dan suara tawar-menawar pedagang buah. ${firstName} menemani sepupunya berbelanja bahan untuk acara komunitas sore nanti, meski di kepala ${firstName} sudah tergambar daftar prioritas yang jauh lebih rapi daripada daftar belanja di ponsel sepupunya.`
+        },
+        {
+          kind: "dialogue",
+          text: `"Eh, lihat tuh diskon alpukatnya menggiurkan banget, ambil lima kilo sekalian yuk!" seru sepupunya sambil menunjuk tumpukan keranjang.`
+        },
+        {
+          kind: "narration",
+          text: `${firstName} melirik sekilas tekstur kulit buah di baris paling bawah dan langsung menangkap hal yang luput dari mata tergesa-gesa.`
+        },
+        {
+          kind: "dialogue",
+          text: `"Setengahnya baru matang empat hari lagi, sedangkan acara kita jam empat sore nanti," ucap ${firstName} sambil tersenyum. "Mending ambil dua kilo yang pas matang di lapak ujung kiri, sisanya pakai buat beli buah potong segar."`
+        },
+        {
+          kind: "highlight",
+          text: `"Murah di depan tapi nggak bisa dipakai sore nanti itu bukan hemat, cuma memindahkan repotnya ke dapur."`
+        },
+        {
+          kind: "narration",
+          text: `Pedagang di lapak sebelah ikut mengangguk sambil tertawa kecil mendengar hitungan cepat itu. Di tengah riuhnya pasar pagi, ${firstName} berjalan santai membawa dua kantong belanja yang pas takaran, membuktikan betapa membumi perpaduan ${zodiac.western.sign} dan energi ${dm.elementId} dalam urusan sehari-hari.`
+        }
+      ]
+    },
+    "studio-tengah-malam": {
+      title: `Cerita pendek: Satu draf sebelum pukul dua pagi`,
+      subtitle: `${theme.label} \xB7 Terinspirasi dari cetak biru ${profile.name}`,
+      sceneCaption: `${theme.settingId}: pertempuran paling sunyi melawan perfeksionisme kepala sendiri, di mana draf 70 persen harus berani dilepas ke dunia nyata.`,
+      blocks: [
+        {
+          kind: "narration",
+          text: `Jarum jam dinding studio hampir menyentuh pukul satu dini hari. Hanya satu lampu meja kuningan yang menyala, memantulkan bayangan papan sketsa dan cangkir kopi yang tinggal separuh. ${firstName} sudah memandangi rancangan proyek yang sama selama tiga malam berturut-turut, terus menggeser detail kecil yang sebenarnya cuma disadari oleh matanya sendiri.`
+        },
+        {
+          kind: "dialogue",
+          text: `"Masih lo poles lagi?" tanya pesan masuk dari mitra kerjanya, Rendi, disertai foto layar jam. "Klien sudah nunggu pratinjau pertamanya besok jam sembilan."`
+        },
+        {
+          kind: "narration",
+          text: `${firstName} menghela napas panjang. Di dalam dirinya, tarik-menarik antara standar tinggi ${dm.metaphorId} dan ujian Tantangan ${currentCycle.challenge} terasa sangat nyata malam itu.`
+        },
+        {
+          kind: "dialogue",
+          text: `"Jujur gue masih ngerasa bagian pembukanya kurang nendang sepuluh persen," balas ${firstName} lewat pesan suara pendek. "Tapi kalau gue tahan sampai pagi, yang ada malah nggak pernah keluar dari meja."`
+        },
+        {
+          kind: "highlight",
+          text: `"Gue kirim versi yang paling jernih sekarang. Biar dunia nyata ikut menguji, bukan terus gue tahan sendirian di dalam kepala."`
+        },
+        {
+          kind: "narration",
+          text: `Begitu tombol kirim ditekan, bahu ${firstName} yang sejak sore menegang mendadak turun lega. Bulan sabit di balik jendela tinggi studio tampak lebih tenang, dan malam itu ${firstName} belajar satu hal penting tentang siklus Pinnacle ${currentCycle.pinnacle}: keberanian menyelesaikan jauh lebih mahal daripada obsesi menyempurnakan tanpa batas.`
+        }
+      ]
+    },
+    "perjalanan-darat-lintas-kota": {
+      title: `Cerita pendek: Peta cadangan di rest area kilometer seratus`,
+      subtitle: `${theme.label} \xB7 Terinspirasi dari cetak biru ${profile.name}`,
+      sceneCaption: `${theme.settingId}: saat rute utama tersendat dan semua penumpang mulai saling menyalahkan aplikasi peta, insting pembaca pola mengambil kendali.`,
+      blocks: [
+        {
+          kind: "narration",
+          text: `Langit fajar baru saja membiru di atas jalur lintas kota ketika rombongan mobil berhenti mendadak di rest area kilometer seratus. Di depan, antrean truk panjang menutup jalur utama hampir delapan kilometer. Dua teman di kursi belakang mulai sibuk menyalahkan siapa yang tadi telat berangkat, sementara sinyal ponsel di aplikasi peta ikut berputar lambat.`
+        },
+        {
+          kind: "dialogue",
+          text: `"Kacau nih, kalau nunggu di sini bisa-bisa acara keluarga di Bandung lewat semua," gerutu Arif sambil menyender ke kap mobil.`
+        },
+        {
+          kind: "narration",
+          text: `${firstName} membuka termos kopi hitam hangat, menyodorkan gelas kertas ke sopir, lalu membuka catatan rute alternatif yang diam-diam sudah disimpan luring semalam sebelum berangkat.`
+        },
+        {
+          kind: "dialogue",
+          text: `"Tenang, jalur keluar tiga ratus meter di belakang rest area nyambung ke jalan lama lewat kebun teh," ujar ${firstName} sambil menunjuk garis biru di peta cadangan. "Memang mutar dua puluh menit, tapi jalannya lancar dan nggak macet total."`
+        },
+        {
+          kind: "highlight",
+          text: `"Pas jalan utama macet, orang panik sibuk menyalahkan jam berangkat, padahal yang dibutuhkan cuma satu rencana cadangan yang sudah disiapkan sebelum berangkat."`
+        },
+        {
+          kind: "narration",
+          text: `Tiga puluh menit kemudian mobil meluncur mulus di jalan berliku yang sejuk dengan kabut tipis pegunungan di kiri kanan. Di kursi depan, ${firstName} tersenyum puas karena naluri antisipasi ${zodiac.western.sign} dan struktur angka ${numerology.expression.display} baru saja menyelamatkan jadwal satu rombongan tanpa perlu meninggikan suara.`
+        }
+      ]
+    },
+    "sudut-toko-buku-tua": {
+      title: `Cerita pendek: Dua halaman yang terlewat di lorong rak kayu`,
+      subtitle: `${theme.label} \xB7 Terinspirasi dari cetak biru ${profile.name}`,
+      sceneCaption: `${theme.settingId}: tempat paling pas untuk melihat bagaimana ketenangan pengamatan mengalahkan kebiasaan menebak-nebak dari sampul luar.`,
+      blocks: [
+        {
+          kind: "narration",
+          text: `Di sudut paling belakang sebuah toko buku tua beraroma kertas lama dan kayu jati, lampu baca kuningan menyala temaram menerangi dua kursi kulit usang. ${firstName} sedang menemani seorang teman lama, Lita, yang kebingungan memilih arah karier baru sambil menumpuk lima buku pengembangan diri di pangkuannya.`
+        },
+        {
+          kind: "dialogue",
+          text: `"Dari lima buku ini semuanya nyuruh berani resign cepat, tapi kok dada gue malah makin sesak ya, ${firstName}?" tanya Lita jujur.`
+        },
+        {
+          kind: "narration",
+          text: `${firstName} tidak langsung menjawab. Energi ${dm.metaphorId} membuatnya terbiasa menyaring kepalsuan slogan manis sebelum memberi saran.`
+        },
+        {
+          kind: "dialogue",
+          text: `"Karena semua buku itu jualan keberanian tanpa bahas tabungan darurat dan keahlian inti lo," kata ${firstName} pelan sambil mengambil satu buku sejarah bisnis kecil dari rak tengah. "Lo nggak butuh pidato motivasi baru. Lo cuma butuh enam bulan memvalidasi klien sampingan sebelum melepas gaji tetap."`
+        },
+        {
+          kind: "highlight",
+          text: `"Keputusan besar yang tenang selalu lahir dari hitungan jujur di atas kertas, bukan dari rasa takut ketinggalan tren orang lain."`
+        },
+        {
+          kind: "narration",
+          text: `Lita menaruh kembali empat buku tebal tadi ke rak dengan senyum lega, lalu mulai mencatat rencana enam bulannya di halaman belakang buku agenda. Di sudut toko buku yang hening itu, ${firstName} kembali membuka bab bacaannya sendiri dengan perasaan utuh, persis cara ${lpArch.title} menolong orang tanpa pernah kehilangan pijakan.`
+        }
+      ]
+    }
+  };
+  return stories[theme.id] ?? stories["kedai-kopi-hujan"];
+}
+function buildOfflineNarrative(profile, explicitTheme) {
   const { numerology, bazi, zodiac, pinnacles } = profile;
   const lpNum = numerology.lifePath.masterNumber ?? numerology.lifePath.reduced;
   const expNum = numerology.expression.masterNumber ?? numerology.expression.reduced;
@@ -158939,6 +160442,9 @@ function buildOfflineNarrative(profile) {
   const matInfo = getArchetype(matNum);
   const firstName = profile.name.split(/\s+/)[0] || profile.name;
   const dm = bazi.dayMaster;
+  const stemTrait = STEM_TRAITS[dm.stem] ?? STEM_TRAITS.Gui;
+  const westTrait = WESTERN_TRAITS[zodiac.western.sign] ?? WESTERN_TRAITS.Scorpio;
+  const chineseTrait = CHINESE_TRAITS[zodiac.chinese.animal] ?? CHINESE_TRAITS.Rabbit;
   const dominantLabel = bazi.dominantElements.map((el) => bazi.elementDetails[el].labelId).join(" dan ");
   const weakList = bazi.weakOrMissingElements.map((el) => bazi.elementDetails[el].labelId);
   const weakLabel = weakList.length > 0 ? weakList.join(" dan ") : "keseimbangan sekunder";
@@ -158947,62 +160453,87 @@ function buildOfflineNarrative(profile) {
   const fixGuide = ELEMENT_BODY_GUIDE[fixEl];
   const currentCycle = pinnacles.cycles[pinnacles.currentCycleIndex] ?? pinnacles.cycles[0];
   const currentArch = getArchetype(currentCycle.pinnacle);
-  const cuspClause = zodiac.western.cuspNote ? ` (dengan sentuhan batas ${zodiac.western.cuspSign ?? "tetangga"})` : "";
-  const karmicLessonText = numerology.karmicLessons.length > 0 ? `Angka ${numerology.karmicLessons.join(" & ")} absen di huruf nama lo. Ini titik latihan jangka panjang: lo perlu belajar menyalakan kualitas angka tersebut secara sadar tanpa menunggu keadaan memaksa.` : "Semua angka 1 sampai 9 hadir di huruf nama lo, jadi modal adaptasinya lengkap asal nggak kebanyakan ragu.";
-  const karmicDebtText = numerology.karmicDebtSources.length > 0 ? ` Ada catatan Karmic Debt ${numerology.karmicDebtSources.map((k) => `${k.number} (${k.source})`).join(", ")} yang menuntut disiplin ekstra di kemandirian dan kejujuran batas.` : "";
+  const challengeGuide = CHALLENGE_GUIDES[currentCycle.challenge] ?? CHALLENGE_GUIDES[5];
+  const theme = explicitTheme ?? selectNovelTheme(profile);
+  const hash2 = hashPersonaSeed(
+    `${normalizePersonaKey(profile.name, profile.birthDate)}|${dm.stem}|${lpNum}|${zodiac.western.sign}`
+  );
+  const headlineOptions = [
+    `${profile.name}: ${lpInfo.title} dengan ketajaman ${dm.metaphorId}`,
+    `${profile.name}: Antara kendali ${expInfo.title} dan insting ${zodiac.western.sign}`,
+    `${profile.name}: Cetak biru ${dm.elementId} ${dm.polarity} di fase Pinnacle ${currentCycle.pinnacle}`,
+    `${profile.name}: Topeng kalem ${zodiac.chinese.animalId} dan mesin ${lpInfo.title}`
+  ];
+  const headline = headlineOptions[hash2 % headlineOptions.length];
+  const cuspClause = zodiac.western.cuspNote ? ` (${zodiac.western.cuspNote.replace(/\.$/, "")})` : "";
+  const karmicLessonText = numerology.karmicLessons.length > 0 ? `Angka ${numerology.karmicLessons.join(" & ")} absen di huruf nama lo. Ini titik latihan jangka panjang: lo perlu menyalakan kualitas angka tersebut secara sadar tanpa menunggu krisis memaksa.` : "Seluruh angka 1 sampai 9 hadir lengkap di susunan huruf nama lo, sehingga modal adaptasinya merata selama fokus lo tidak terpecah.";
+  const karmicDebtText = numerology.karmicDebtSources.length > 0 ? ` Catatan Karmic Debt ${numerology.karmicDebtSources.map((k) => `${k.number} (${k.source})`).join(", ")} meminta disiplin ekstra di kejujuran batas serta kemandirian.` : "";
+  const introVariant = hash2 % 3;
+  const introParagraphs = introVariant === 0 ? [
+    `${firstName}, jujur aja ya, orang luar gampang keliru membaca gerak-gerik lo di pertemuan pertama. Kesan **Personality ${numerology.personality.display}** (${persInfo.title}) berpadu dengan shio **${zodiac.chinese.display}** membuat lo tampak ${chineseTrait.socialStyle}, ==padahal di balik kepala lo sedang berjalan perhitungan cepat soal siapa yang bisa dipercaya dan ke mana arah ruangan ini bergerak.==`,
+    `Di sisi Barat lo membawa karakter **${zodiac.western.sign}**${cuspClause} yang ${westTrait.mask}, sementara nama **${profile.name}** mengunci mesin kerja di **${numerology.expression.display}** (${expInfo.title}) dengan tarikan batin **${numerology.soulUrge.display}**. Inti Bazi **${dm.metaphorId}** (${stemTrait.coreNature}) bikin lo jarang gegabah membuka semua kartu sebelum waktu yang pas.`
+  ] : introVariant === 1 ? [
+    `${firstName}, dari luar ritme lo sering kelihatan lebih santai daripada isi kepala lo yang sebenarnya. Gabungan **${zodiac.western.sign}** dan **${zodiac.chinese.display}** memberi selubung sosial yang ${chineseTrait.socialStyle}, ==sementara mesin **Life Path ${numerology.lifePath.display}** terus memantau celah dan peluang yang terlewat oleh orang berisik.==`,
+    `Nama **${profile.name}** memusatkan daya eksekusi pada **${numerology.expression.display}** (${expInfo.title}), berhadap-hadapan dengan keinginan batin **${numerology.soulUrge.display}** (${soulInfo.title}). Ditambah sifat dasar **${dm.metaphorId}** yang ${stemTrait.coreNature}, kontradiksi antara wajah tenang dan standar tinggi inilah yang membuat langkah lo susah ditebak.`
+  ] : [
+    `${firstName}, kekuatan sekaligus beban terbesar lo ada di jarak antara apa yang terlihat di permukaan dan apa yang lo hitung di dalam hati. Shio **${zodiac.chinese.display}** dan kesan pertama **${numerology.personality.display}** menampilkan sikap yang terkendali, ==namun di balik itu radar **${zodiac.western.sign}** dan **${dm.metaphorId}** sedang menyusun skenario cadangan.==`,
+    `Saat nama **${profile.name}** menarik lo ke jalur **${numerology.expression.display}** (${expInfo.title}) sementara batin lo menuntut kepuasan **${numerology.soulUrge.display}**, lo kerap berdiri di tengah: terlalu sadar untuk ikut arus sembarangan, tapi juga ${stemTrait.pressureHabit}.`
+  ];
+  const pullquoteOptions = [
+    `Kepekaan membaca situasi dan ketajaman ${dm.elementId} itu kompas buat melangkah jauh, ${firstName}, supaya lo berhenti mengorbankan tenaga sendiri demi rasa sungkan yang tidak dibalas setara.`,
+    `Standar tinggi lo di ${expInfo.title} adalah senjata utama, ${firstName}, selama lo berani menaruh draf nyata ke meja lebih cepat daripada rasa takut terlihat belum sempurna.`,
+    `Di fase Pinnacle ${currentCycle.pinnacle} usia ${profile.age} tahun ini, ${firstName}, ketenangan paling mahal lahir saat lo berani menutup pintu pada kebisingan yang menguras fokus.`
+  ];
   return {
-    headline: `${profile.name}: Kombinasi ${lpInfo.title.toLowerCase()} dan energi ${dm.metaphorId}`,
-    deck: `Bedah blak-blakan cetak biru energi lahir ==${profile.formattedBirthDate}== dan vibrasi nama **${profile.name}**, dari Life Path ${numerology.lifePath.display}, Bazi ${bazi.dayPillar.display}, sisi gelap yang jarang lo akui, sampai cerita pendek gaya novel.`,
-    emblemCaption: `Simbolisme geometris ${profile.formattedBirthDate}: ${dm.metaphorId} (${dm.elementId} ${dm.polarity}) bertemu ${zodiac.chinese.display} dan Life Path ${numerology.lifePath.display}.`,
-    introParagraphs: [
-      `${firstName}, jujur aja ya, dari luar orang gampang banget salah baca gerak-gerik lo. Kombinasi Personality **${numerology.personality.display}** (${persInfo.title}) dan shio **${zodiac.chinese.display}** bikin kesan pertama lo terlihat terkendali, ==padahal di balik kepala lo lagi jalan perhitungan cepat yang jarang lo ucapkan keras-keras.==`,
-      `Di astrologi Barat lo membawa karakter **${zodiac.western.sign}**${cuspClause} yang intens dan observatif, sementara nama **${profile.name}** mengunci jalur eksekusi di **${numerology.expression.display}** (${expInfo.title}) dengan dorongan batin **${numerology.soulUrge.display}**. Benturan antara topeng luar dan mesin batin inilah yang bikin lo sering kelihatan tenang padahal lagi menimbang langkah tiga tahap ke depan.`
-    ],
+    headline,
+    deck: `Bedah jujur cetak biru energi lahir ==${profile.formattedBirthDate}== dan vibrasi nama **${profile.name}**: dari Law of Vibration ${numerology.lifePath.display}, Bazi ${bazi.dayPillar.display}, sisi gelap yang jarang diucap, sampai cerita pendek bertema ${theme.label}.`,
+    emblemCaption: `Simbolisme 16:9 ${profile.formattedBirthDate}: ${dm.metaphorId} bertemu shio ${zodiac.chinese.display} dan konstelasi ${zodiac.western.sign}.`,
+    introParagraphs,
     lawOfVibration: {
-      heading: `Law of Vibration: Frekuensi ${numerology.lifePath.display} bertemu mesin ${numerology.expression.display}`,
+      heading: `Law of Vibration: Frekuensi ${numerology.lifePath.display} berpadu dengan mesin ${numerology.expression.display}`,
       paragraphs: [
-        `Secara hukum vibrasi, tanggal lahir **${profile.birthDate}** memancarkan frekuensi dasar ${numerology.lifePath.display} (${lpInfo.title}) yang berpasangan dengan vibrasi nama ${numerology.expression.display} (${expInfo.title}).`,
-        `Saat vibrasi lo lagi bersih dan istirahat cukup, lo ${lpInfo.gift}. Orang di sekitar gampang percaya karena aura lo terasa punya pegangan dan nggak gampang kebawa panik.`,
-        `**Tapi ini sisi brutalnya:** kalau frekuensi lo keruh gara-gara kurang tidur atau memendam kesal, ==lo gampang jatuh ke jebakan klasik: ${lpInfo.trap}.==`
+        `Secara hukum vibrasi, tanggal lahir **${profile.birthDate}** memancarkan frekuensi dasar **${numerology.lifePath.display}** (${lpInfo.title}) yang berpasangan dengan vibrasi nama **${numerology.expression.display}** (${expInfo.title}).`,
+        `Ketika frekuensi lo lagi bersih dan istirahat cukup, ${lpInfo.vibrationClean}. Di titik ini orang gampang menaruh kepercayaan karena sikap lo ${dm.polarity === "Yang" ? "terang dan tegas" : "tenang dan membaca kedalaman"}.`,
+        `**Sisi brutalnya:** saat vibrasi lo keruh oleh kurang tidur atau batas pribadi yang jebol, ==${lpInfo.vibrationMuddy}.==`
       ]
     },
     lifePathAndBirthday: {
-      heading: `Life Path ${numerology.lifePath.display} & Tanggal ${numerology.birthday.raw}: Bakat alami dan celah sabotasenya`,
+      heading: `Life Path ${numerology.lifePath.display} & Tanggal ${numerology.birthday.raw}: Bakat alami dan jebakannya`,
       paragraphs: [
-        `Penjumlahan penuh tanggal lahir lo (${numerology.lifePath.steps.join(" -> ")}) menghasilkan **Life Path ${numerology.lifePath.display}**, sementara **Birthday Number ${numerology.birthday.display}** memberi warna tambahan dalam cara lo membuka peluang sehari-hari.`,
-        `Di titik terbaiknya, gabungan dua angka ini bikin lo cepat melihat pola yang dilewatkan orang lain. ==Tantangannya cuma satu: jangan korbankan arah hidup lo sendiri demi menjaga kenyamanan orang yang bahkan nggak ikut mikul beban lo.==`
+        `Penjumlahan penuh tanggal lahir lo (${numerology.lifePath.steps.join(" -> ")}) mengunci **Life Path ${numerology.lifePath.display}**, lalu **Birthday Number ${numerology.birthday.display}** memberi warna tambahan tentang cara lo membuka pintu rezeki dan koneksi sehari-hari.`,
+        `Di kondisi terbaiknya, lo ${lpInfo.gift}. ==Titik rawannya muncul saat lo lupa menjaga batas: ${lpInfo.trap}.==`
       ]
     },
     numerologyTable: {
       heading: `Numerology lengkap nama ${profile.name}`,
-      intro: `Nama **${profile.name}** memusatkan vibrasi identitas lewat ${numerology.letterBreakdown.length} huruf dengan total nilai **${numerology.expression.raw} -> ${numerology.expression.display}**.`,
+      intro: `Nama **${profile.name}** memadatkan vibrasi identitas lewat ${numerology.letterBreakdown.length} huruf dengan total nilai **${numerology.expression.raw} -> ${numerology.expression.display}**.`,
       insights: {
-        expression: `Takdir kerja lo ada di ${expInfo.title}: lo ${expInfo.gift}. ==Uang dan kepercayaan datang saat hasil kerja lo konkret, bukan dari janji manis.==`,
-        soulUrge: `Di balik sikap luar lo, batin lo ditarik oleh ${soulInfo.title} (${numerology.soulUrge.display}). Lo butuh ruang otonomi untuk menentukan standar sendiri.${karmicDebtText}`,
+        expression: `Takdir kerja lo ada di ${expInfo.title} (${numerology.expression.display}): lo ${expInfo.gift}. ==Kepercayaan finansial datang ketika hasil nyata lo bisa dipakai orang, bukan dari presentasi kosong.==`,
+        soulUrge: `Di balik sikap luar lo, dorongan batin ditarik oleh ${soulInfo.title} (${numerology.soulUrge.display}): lo butuh otonomi menjaga standar sendiri.${karmicDebtText}`,
         personality: `Kesan pertama orang ke lo adalah ${persInfo.title} (${numerology.personality.display}): ${persInfo.gift}.`,
-        maturity: `Semakin matang usia lo, pusat gravitasi hidup lo bergeser ke angka **${numerology.maturity.display}** (${matInfo.title}): fokus jangka panjang pada ${matInfo.gift}.`,
+        maturity: `Seiring bertambahnya usia menuju fase matang, pusat gravitasi hidup lo mengarah ke angka **${numerology.maturity.display}** (${matInfo.title}): ${matInfo.gift}.`,
         karmicLessons: karmicLessonText
       }
     },
     baziAnalysis: {
       heading: `Bazi: ${dm.metaphorId} (${bazi.dayPillar.display}) dengan dominasi ${dominantLabel}`,
-      intro: `Menurut kalender solar untuk ${profile.formattedBirthDate}, tiga pilar utama lo adalah **${bazi.yearPillar.display} (${bazi.yearPillar.hanzi})** di Tahun, **${bazi.monthPillar.display} (${bazi.monthPillar.hanzi})** di Bulan, dan **${bazi.dayPillar.display} (${bazi.dayPillar.hanzi})** di Hari. (Catatan: tanpa jam lahir, Pilar Jam belum dihitung.)`,
+      intro: `Menurut kalender solar Tiongkok untuk ${profile.formattedBirthDate}, tiga pilar utama lo adalah **${bazi.yearPillar.display} (${bazi.yearPillar.hanzi})** di Tahun, **${bazi.monthPillar.display} (${bazi.monthPillar.hanzi})** di Bulan, dan **${bazi.dayPillar.display} (${bazi.dayPillar.hanzi})** di Hari. (Catatan: tanpa jam lahir, Pilar Jam belum dihitung.)`,
       pillarInsights: {
-        dayPillar: `Inti diri lo adalah **${dm.metaphorId} (${dm.elementId} ${dm.polarity})** di atas ${bazi.dayPillar.branchAnimalId} ${bazi.dayPillar.branchElement}: refleksi karakter dasar, insting bertahan, dan cara lo memproses tekanan harian.`,
-        monthPillar: `Pilar Bulan **${bazi.monthPillar.fullLabel}** mengatur ritme karier dan lingkungan sosial. Kombinasi ${bazi.monthPillar.stemElement} dan ${bazi.monthPillar.branchElement} membentuk standar kerja dan cara lo bersaing di dunia profesional.`,
-        yearPillar: `Pilar Tahun **${bazi.yearPillar.fullLabel}** menunjukkan akar keluarga dan citra publik pertama yang ditangkap dunia luar sebelum mereka mengenal lo lebih dekat.`
+        dayPillar: `Inti diri lo adalah **${dm.metaphorId}** di atas ${bazi.dayPillar.branchAnimalId} ${bazi.dayPillar.branchElement}: ${stemTrait.coreNature}.`,
+        monthPillar: `Pilar Bulan **${bazi.monthPillar.fullLabel}** mengatur ritme karier dan pergaulan kerja. Pertemuan ${bazi.monthPillar.stemElement} dan ${bazi.monthPillar.branchElement} membentuk cara lo bersaing dan menjaga mutu hasil.`,
+        yearPillar: `Pilar Tahun **${bazi.yearPillar.fullLabel}** merekam akar pola asuh dan citra publik pertama sebelum orang benar-benar masuk ke lingkaran dekat lo.`
       },
-      elementChartTitle: `Elemen ${dominantLabel} mendominasi chart, sementara ${weakLabel} perlu diperkuat sadar`,
+      elementChartTitle: `Elemen ${dominantLabel} mendominasi chart, sementara ${weakLabel} butuh penguatan sadar`,
       elementSummary: [
-        `Peta lima elemen lo menunjukkan berat di sisi **${dominantLabel}**, sedangkan sisi **${weakLabel}** tipis atau absen di tiga pilar utama. ==Artinya kecenderungan alami lo kuat di pola pikir ${dominantLabel}, tapi rawan macet di area yang diwakili ${weakLabel}.==`,
-        `Obat paling praktis buat menyeimbangkan chart ini adalah membangun rutinitas elemen **${weakLabel}** secara fisik: aturan waktu yang jelas, keberanian menutup proyek yang sudah cukup matang, dan lingkungan sosial yang menghangatkan fokus lo.`
+        `Distribusi lima elemen lo berat di sisi **${dominantLabel}**, sedangkan sisi **${weakLabel}** tipis atau absen di tiga pilar utama. ==Artinya kekuatan alami lo mengalir deras lewat karakter ${dominantLabel}, tetapi rawan macet saat situasi menuntut ketegasan ${weakLabel}.==`,
+        `Penyeimbang paling praktisnya adalah membangun kebiasaan elemen **${weakLabel}** lewat tindakan harian: ${fixGuide.deficitFix}, jadwal tutup kerja yang tegas, dan lingkungan yang menambal titik lemah energi ${dm.elementId}.`
       ]
     },
     zodiacAnalysis: {
       heading: `${zodiac.western.sign} + ${zodiac.chinese.display}: Dua lapisan strategi dalam satu kepala`,
       paragraphs: [
-        `Di astrologi Barat, ${profile.formattedBirthDate} menempatkan lo di **${zodiac.western.sign}** (${zodiac.western.element}, ${zodiac.western.modality})${cuspClause}. Di kalender solar Tionghoa, lo membawa energi **${zodiac.chinese.display}**.`,
-        `Perpaduan ini membuat cara lo bergerak jarang terbaca lurus. ==Saat orang lain sibuk menebak reaksi lo dari permukaan ${zodiac.chinese.animalId}, insting ${zodiac.western.sign} lo sebenarnya sudah mengunci kesimpulan jauh lebih awal.==`
+        `Di astrologi Barat, ${profile.formattedBirthDate} menempatkan lo di **${zodiac.western.sign}** (${zodiac.western.element}, ${zodiac.western.modality})${cuspClause}, yang membuat lo ${westTrait.mask}. Di kalender solar Tionghoa, shio **${zodiac.chinese.display}** memberi warna ${chineseTrait.socialStyle}.`,
+        `Perpaduan ini membuat reaksi lo jarang terbaca lurus dari permukaan. ==${chineseTrait.defense}, sementara naluri ${zodiac.western.sign} lo sudah mengunci kesimpulan jauh lebih awal sebelum diskusi selesai.==`
       ]
     },
     darkSide: {
@@ -159010,160 +160541,82 @@ function buildOfflineNarrative(profile) {
       bullets: [
         {
           title: `Jebakan ${lpInfo.title} (Life Path ${numerology.lifePath.display})`,
-          detail: `Saat lelah mental, lo cenderung ${lpInfo.trap}.`
+          detail: `Saat tenaga mental menipis, lo cenderung ${lpInfo.trap}.`
+        },
+        {
+          title: `Sisi bayangan ${zodiac.western.sign} & ${dm.stem}`,
+          detail: `${westTrait.shadow}. Di sisi elemen, ${stemTrait.pressureHabit}.`
         },
         {
           title: `Overload elemen ${dominantLabel}`,
-          detail: `Terlalu banyak energi ${dominantLabel} tanpa rem dari ${weakLabel} bikin lo ${bodyGuide.excessRisk}.`
+          detail: `Terlalu banyak energi ${dominantLabel} tanpa rem dari ${weakLabel} membuat ${bodyGuide.excessRisk}.`
         },
         {
-          title: `Kontradiksi Expression ${numerology.expression.display} vs Soul Urge ${numerology.soulUrge.display}`,
-          detail: `Lo bisa terlihat kooperatif di permukaan tapi menolak keras secara batin saat merasa otonomi lo dilangkahi, lalu memilih menjauh tanpa konfrontasi sehat.`
-        },
-        {
-          title: `Ujian Tantangan ${currentCycle.challenge} di fase usia ${profile.age} tahun`,
-          detail: `==Kalau lagi bosan atau tertekan oleh rutinitas yang berulang, lo rentan menunda hal penting atau kabur ke kesibukan sampingan yang terasa lebih seru.==`
+          title: `Ujian Tantangan ${currentCycle.challenge} di usia ${profile.age} tahun`,
+          detail: `==${challengeGuide}; bila dibiarkan, energi lo habis di keraguan atau pelarian singkat yang tidak membangun aset jangka panjang.==`
         }
       ]
     },
     pinnacleAnalysis: {
       heading: `Pinnacle Cycles: Peta 4 fase hidup (posisi aktif usia ${profile.age} tahun)`,
-      intro: `Dengan Life Path ${numerology.lifePath.display}, empat siklus Pinnacle lo bergerak lewat angka **${pinnacles.cycles.map((c) => c.pinnacle).join(" - ")}** dengan tantangan **${pinnacles.cycles.map((c) => c.challenge).join(" - ")}**. Saat ini di usia ${profile.age} tahun, lo berada di **Pinnacle ${currentCycle.cycleNumber} (Angka ${currentCycle.pinnacle}, Tantangan ${currentCycle.challenge})**.`,
+      intro: `Dengan Life Path ${numerology.lifePath.display}, empat siklus Pinnacle lo bergerak lewat angka **${pinnacles.cycles.map((c) => c.pinnacle).join(" - ")}** dengan tantangan **${pinnacles.cycles.map((c) => c.challenge).join(" - ")}**. Saat ini di usia ${profile.age} tahun, lo berdiri di **Pinnacle ${currentCycle.cycleNumber} (Angka ${currentCycle.pinnacle}, Tantangan ${currentCycle.challenge})**.`,
       timelineTitle: `Usia ${currentCycle.ageRangeLabel} adalah Pinnacle ${currentCycle.cycleNumber} (${currentArch.title}): fokus utama periode ${currentCycle.yearRangeLabel}`,
       cycleInsights: pinnacles.cycles.map((cycle) => {
         const arch = getArchetype(cycle.pinnacle);
-        const nowTag = cycle.isCurrent ? " (FASE LO SEKARANG)" : "";
-        return `**Pinnacle ${cycle.cycleNumber} (${cycle.ageRangeLabel} | Angka ${cycle.pinnacle}, Tantangan ${cycle.challenge}${nowTag}):** Periode ${arch.title} yang menuntut lo ${arch.gift}, sambil menjaga disiplin terhadap ujian angka ${cycle.challenge}.`;
+        const nowTag = cycle.isCurrent ? " (Fase lo sekarang)" : "";
+        const chText = CHALLENGE_GUIDES[cycle.challenge] ?? `Tantangan ${cycle.challenge}`;
+        return `**Pinnacle ${cycle.cycleNumber} (${cycle.ageRangeLabel} | Angka ${cycle.pinnacle}, Tantangan ${cycle.challenge}${nowTag}):** Periode ${arch.title} yang menuntut lo ${arch.pinnacleLesson}. ${chText}.`;
       })
     },
     vocationalCognitiveCreative: {
       vocationalHeading: "Vocational Leadership Archetype",
       vocationalParagraphs: [
-        `Arketipe kepemimpinan lo adalah **${expInfo.role}**. Kekuatan utamanya ada pada kemampuan menggabungkan insting ${lpInfo.title} dengan eksekusi ${expInfo.title}.`,
-        `==Kejujuran pahitnya:== kalau lo terlalu sungkan memasang batas kerja yang tegas ke tim atau klien, semua pekerjaan berantakan ujung-ujungnya bakal mampir lagi ke meja lo tengah malam.`
+        `Arketipe kepemimpinan lo adalah **${expInfo.role}**. Kekuatan utamanya lahir saat insting ${lpInfo.title} bertemu disiplin eksekusi ${expInfo.title}.`,
+        `==Kejujuran pahitnya:== jika lo sungkan memasang standar tegas ke tim atau rekan, masalah berantakan ujung-ujungnya kembali mampir ke meja lo sendiri pada larut malam.`
       ],
       cognitiveHeading: "Cognitive",
       cognitiveParagraphs: [
-        `Cara otak lo bekerja bertumpu pada observasi detail dan deteksi pola lintas konteks (${dm.metaphorId} + ${zodiac.western.sign}). Lo jarang puas sama jawaban permukaan.`,
-        `Risikonya adalah kelelahan analisis sebelum langkah pertama benar-benar diambil. Latih diri lo buat memisahkan keputusan besar yang butuh riset dengan keputusan kecil yang cukup dieksekusi dalam 15 menit.`
+        `Cara otak lo bekerja ${stemTrait.cognitiveStyle} (${dm.metaphorId} + ${zodiac.western.sign}). Lo jarang puas oleh jawaban cepat yang tidak punya dasar kuat.`,
+        `Risikonya adalah kelelahan analisis sebelum langkah pertama benar-benar dicoba. Pisahkan keputusan strategis yang butuh riset dalam dengan keputusan harian yang cukup diputuskan dalam lima belas menit.`
       ],
       creativeHeading: "Creative Blueprint",
       creativeParagraphs: [
-        `Kreativitas lo muncul paling jernih saat kepala nggak diganggu kebisingan rapat, terutama di momen tenang yang memberi ruang buat menghubungkan dua ide yang tadinya nggak nyambung.`,
-        `Cetak biru terbaik lo: jangan tunggu draf 100% sempurna baru dipamerkan. Rilis versi 70% yang sudah berjalan, lalu rapikan sambil bergerak.`
+        `Dalam berkarya, ${stemTrait.creativeSpark}. Suasana hening tanpa interupsi membuat dua potongan ide jauh lebih mudah tersambung utuh.`,
+        `Cetak biru terbaik lo: lepas versi 70 persen yang sudah bisa diuji, lalu sempurnakan berdasarkan umpan balik nyata di lapangan.`
       ]
     },
     healthSportsEats: {
       heading: `Healthiness, Sports & Eats: Menyeimbangkan ${dm.elementId} dengan ${bazi.elementDetails[fixEl].labelId}`,
-      intro: `Dalam Bazi, dominasi ${dominantLabel} dengan elemen ${weakLabel} yang tipis memberi sinyal jelas pada bagian tubuh mana yang paling cepat bereaksi saat stres menumpuk.`,
+      intro: `Dominasi ${dominantLabel} dengan elemen ${weakLabel} yang tipis memberi sinyal jelas pada sistem tubuh mana yang paling cepat bereaksi saat beban pikiran menumpuk.`,
       healthiness: {
-        risk: `Perhatikan ${bodyGuide.organ}; saat beban pikiran menumpuk, ${bodyGuide.excessRisk}.`,
-        recommendation: `Prioritaskan ${bodyGuide.deficitFix} serta ${fixGuide.deficitFix} secara konsisten.`
+        risk: `Perhatikan ${bodyGuide.organ}; saat stres memanjang, ${bodyGuide.excessRisk}.`,
+        recommendation: `Biasakan ${bodyGuide.deficitFix} serta ${fixGuide.deficitFix} secara konsisten.`
       },
       sports: {
-        risk: `Olahraga yang terlalu penuh benturan keras atau kompetitif berisik saat mental capek justru bikin sistem saraf makin tegang.`,
-        recommendation: `==Pilih ritme yang terukur dan mengembalikan fokus: ${bodyGuide.sport} atau ${fixGuide.sport}.==`
+        risk: `Olahraga penuh benturan keras atau kompetisi bising saat kepala lagi penuh justru memperkeruh pemulihan saraf.`,
+        recommendation: `==Pilih ritme terukur yang mengembalikan fokus: ${bodyGuide.sport} atau ${fixGuide.sport}.==`
       },
       eats: {
-        risk: `Pola makan yang acak-acakan pas lagi keasyikan kerja gampang mengganggu ritme cerna dan stabilitas energi sore.`,
-        recommendation: `Perbanyak ${bodyGuide.food}, imbangi dengan ${fixGuide.food}, dan patok jam makan utama tanpa tawar-menawar.`
+        risk: `Jadwal makan yang telat gara-gara tenggelam dalam pekerjaan gampang mengacaukan energi sore dan lambung.`,
+        recommendation: `Perbanyak ${bodyGuide.food}, imbangi dengan ${fixGuide.food}, dan kunci jam makan utama.`
       }
     },
     senseFeelingLove: {
       heading: "Sense, Feeling, Love & Relationship",
       senseFeelingHeading: "Sense & Feeling: Radar yang jarang meleset",
-      senseText: `Kombinasi Life Path ${numerology.lifePath.display} dan ${zodiac.western.sign} bikin insting lo cepat menangkap perubahan nada bicara atau ketidakkonsistenan sikap orang sebelum ada bukti tertulis.`,
-      feelingText: `Perasaan lo berjalan dalam di bawah permukaan yang kalem. ==Lo bisa terlihat santai jauh lebih lama dari orang lain, tapi sekali batas kepercayaan dilanggar berulang kali, pintu lo bisa tertutup dingin tanpa drama panjang.==`,
-      loveHeading: "Love & Relationship: Loyalitas dalam tindakan, bukan basa-basi",
+      senseText: `Gabungan Life Path ${numerology.lifePath.display} dan ${zodiac.western.sign} membuat radar lo cepat menangkap perubahan nada bicara atau ketidakkonsistenan sikap jauh sebelum bukti tertulis datang.`,
+      feelingText: `Secara batin, ${stemTrait.relationalPulse}. ==Lo bisa terlihat tenang jauh lebih lama dari kebanyakan orang, tetapi saat batas kepercayaan berulang kali dilanggar, pintu hati lo menutup rapat tanpa drama panjang.==`,
+      loveHeading: "Love & Relationship: Loyalitas nyata dan kebutuhan ruang",
       loveParagraphs: [
-        `Dalam hubungan dekat, lo menunjukkan perhatian lewat tindakan nyata dan kepekaan terhadap detail kecil kebutuhan pasangan.`,
-        `==Jebakan klasik lo:== berharap pasangan otomatis paham isi kepala lo tanpa lo ucapkan langsung. Mengungkapkan kebutuhan secara jujur dan jelas jauh lebih menyehatkan daripada menguji kepekaan diam-diam.`
+        `Dalam hubungan dekat, ${westTrait.loveHabit}.`,
+        `==Jebakan klasik lo:== berharap pasangan otomatis menebak isi kepala lo tanpa diucapkan langsung. Mengomunikasikan kebutuhan secara terang jauh lebih sehat daripada menguji kepekaan dalam diam.`
       ]
     },
-    pullquote: `Kepekaan dan kecerdasan membaca situasi itu kompas buat melangkah jauh, ${firstName}, bukan alasan buat terus menanggung beban orang lain sambil diam-diam kelelahan sendiri.`,
-    novelStory: {
-      title: `Cerita pendek: Meja pojok dan rencana yang baru mulai`,
-      subtitle: `Fiksi santai terinspirasi dari cetak biru ${profile.name}`,
-      sceneCaption: `Suasana sore menjelang malam: ketika ruangan mulai bising oleh ide tanpa arah, ${firstName} diam-diam sudah menyusun peta yang paling masuk akal.`,
-      blocks: [
-        {
-          kind: "narration",
-          text: `Di meja pojok sebuah kedai kopi yang kacanya mulai berembun, tiga teman ${firstName} lagi berdebat seru soal proyek sampingan yang bahkan namanya aja belum sepakat. Sementara yang lain sibuk berebut giliran ngomong, ${firstName} duduk tenang menyimak sambil mencoret dua garis kecil di buku catatannya.`
-        },
-        {
-          kind: "dialogue",
-          text: `"${firstName}, dari tadi lo cuma nyimak sambil senyum tipis aja," celetuk Raka sambil menunjuk gelas minumannya. "Menurut lo gimana? Keburu jalan nggak bulan depan?"`
-        },
-        {
-          kind: "narration",
-          text: `${firstName} menaruh pulpennya pelan. Tatapannya santai, khas energi ${zodiac.western.sign} dan ${dm.metaphorId} yang nggak pernah terburu-buru membongkar kartu.`
-        },
-        {
-          kind: "dialogue",
-          text: `"Idenya bagus, tapi ada dua lubang yang belum kalian hitung," ujar ${firstName} kalem. "Pertama, biaya logistik minggu pertama bakal jebol kalau pakai pola kirim yang tadi kalian sebut. Kedua, belum ada satu pun dari kalian yang mau pegang laporan kas tiap Jumat malam."`
-        },
-        {
-          kind: "highlight",
-          text: `"Gue udah bikin kerangkanya di halaman sebelah, tapi syaratnya jelas: mulai minggu ini kita eksekusi satu bagian kecil yang pasti jadi dulu, bukan nambah lima ide baru tiap malam."`
-        },
-        {
-          kind: "narration",
-          text: `Satu meja langsung terdiam dua detik, lalu tertawa bareng karena sadar mereka baru saja diselamatkan oleh orang yang paling sedikit bersuara sejak awal pertemuan. Di luar, angin sore bertiup lebih tenang, dan ${firstName} kembali menyeruput minumannya sambil tersenyum puas karena sekali lagi, kejelasan selalu menang melawan kebisingan.`
-        }
-      ]
-    }
+    pullquote: pullquoteOptions[hash2 % pullquoteOptions.length],
+    novelStory: buildNovelStoryForTheme(profile, theme)
   };
 }
-function renderDynamicHeaderSvg(profile) {
-  const { bazi, numerology, zodiac } = profile;
-  const dmColor = ELEMENT_COLORS[bazi.dayMaster.element].fill;
-  const accent2 = "#D97706";
-  const ringCount = Math.min(6, Math.max(2, numerology.lifePath.reduced % 5 + 2));
-  const lpLabel = numerology.lifePath.display;
-  const rings = Array.from({ length: ringCount }, (_2, i2) => {
-    const r2 = 42 + i2 * 22;
-    const opacity = (0.85 - i2 * 0.13).toFixed(2);
-    const dash = i2 % 2 === 1 ? ' stroke-dasharray="6 6"' : "";
-    return `<circle cx="220" cy="160" r="${r2}" fill="none" stroke="${i2 === 0 ? dmColor : "#38BDF8"}" stroke-width="${i2 === 0 ? 3 : 1.5}" stroke-opacity="${opacity}"${dash}/>`;
-  }).join("\n      ");
-  const elements = ["water", "metal", "wood", "fire", "earth"];
-  const maxScore = Math.max(1, ...elements.map((el) => bazi.elements[el]));
-  const miniBars = elements.map((el, idx) => {
-    const score = bazi.elements[el];
-    const barW = Math.max(6, Math.round(score / maxScore * 160));
-    const y = 96 + idx * 34;
-    const color = ELEMENT_COLORS[el].fill;
-    return `
-      <text x="860" y="${y + 12}" font-family="Calibri, Carlito, sans-serif" font-size="13" font-weight="700" fill="#CBD5E1">${bazi.elementDetails[el].labelId}</text>
-      <rect x="920" y="${y}" width="160" height="14" fill="#1E293B"/>
-      <rect x="920" y="${y}" width="${barW}" height="14" fill="${color}"/>
-      <text x="1092" y="${y + 12}" font-family="Calibri, Carlito, sans-serif" font-size="12" fill="#94A3B8">${score.toFixed(1)}</text>`;
-  }).join("");
-  return `<svg viewBox="0 0 1200 320" width="100%" role="img" aria-label="Emblem geometris cetak biru ${escapeHtml(profile.name)}">
-    <rect x="0" y="0" width="1200" height="320" fill="#0F172A"/>
-    <rect x="0" y="0" width="1200" height="6" fill="${dmColor}"/>
-    <rect x="0" y="314" width="1200" height="6" fill="${accent2}"/>
-    <line x1="440" y1="36" x2="440" y2="284" stroke="#334155" stroke-width="1"/>
-    <line x1="820" y1="36" x2="820" y2="284" stroke="#334155" stroke-width="1"/>
-    ${rings}
-    <polygon points="220,76 292,160 220,244 148,160" fill="none" stroke="${accent2}" stroke-width="2" stroke-opacity="0.75"/>
-    <circle cx="220" cy="160" r="30" fill="${dmColor}"/>
-    <text x="220" y="166" text-anchor="middle" font-family="Calibri, Carlito, sans-serif" font-size="22" font-weight="700" fill="#FFFFFF">${escapeHtml(bazi.dayPillar.hanzi)}</text>
-    <text x="220" y="286" text-anchor="middle" font-family="Calibri, Carlito, sans-serif" font-size="13" font-weight="700" fill="#94A3B8">LIFE PATH ${escapeHtml(lpLabel)} | ${escapeHtml(bazi.dayPillar.display.toUpperCase())}</text>
-
-    <text x="480" y="88" font-family="Calibri, Carlito, sans-serif" font-size="14" font-weight="700" fill="#38BDF8" letter-spacing="1">DEEP PERSONA BLUEPRINT</text>
-    <text x="480" y="136" font-family="Calibri, Carlito, sans-serif" font-size="38" font-weight="700" fill="#FFFFFF">${escapeHtml(profile.name)}</text>
-    <text x="480" y="172" font-family="Calibri, Carlito, sans-serif" font-size="18" fill="#CBD5E1">${escapeHtml(profile.formattedBirthDate)} (${profile.age} tahun)</text>
-    <line x1="480" y1="196" x2="780" y2="196" stroke="#334155" stroke-width="1"/>
-    <text x="480" y="224" font-family="Calibri, Carlito, sans-serif" font-size="15" fill="#FDE68A">Day Master: ${escapeHtml(bazi.dayMaster.metaphorId)} (${escapeHtml(bazi.dayMaster.elementId)} ${escapeHtml(bazi.dayMaster.polarity)})</text>
-    <text x="480" y="250" font-family="Calibri, Carlito, sans-serif" font-size="15" fill="#CBD5E1">${escapeHtml(zodiac.western.sign)} | ${escapeHtml(zodiac.chinese.display)}</text>
-    <text x="480" y="276" font-family="Calibri, Carlito, sans-serif" font-size="14" fill="#94A3B8">Tahun ${escapeHtml(bazi.yearPillar.display)} | Bulan ${escapeHtml(bazi.monthPillar.display)} | Hari ${escapeHtml(bazi.dayPillar.display)}</text>
-
-    <text x="860" y="72" font-family="Calibri, Carlito, sans-serif" font-size="14" font-weight="700" fill="#38BDF8" letter-spacing="1">LIMA ELEMEN BAZI</text>
-    ${miniBars}
-  </svg>`;
-}
-function renderElementsChartSvg(profile) {
+function renderElementsChartSvg(profile, palette) {
   const ordered = ["water", "metal", "wood", "fire", "earth"];
   const maxScore = Math.max(2.5, ...ordered.map((el) => profile.bazi.elements[el]));
   const rows = ordered.map((el, idx) => {
@@ -159172,16 +160625,16 @@ function renderElementsChartSvg(profile) {
     const yRect = 45 + idx * 55;
     const width = detail.score <= 0 ? 8 : Math.max(44, Math.round(detail.score / maxScore * 370));
     const color = detail.score <= 0 ? "#94A3B8" : ELEMENT_COLORS[el].fill;
-    const textColor = detail.score <= 0 ? "#92400E" : ELEMENT_COLORS[el].text;
+    const textColor = detail.score <= 0 ? palette.accent2Text : ELEMENT_COLORS[el].text;
     const statusText = STATUS_LABELS_ID[detail.status] ?? detail.status;
     const sourceSummary = detail.sources.length > 0 ? `${statusText} (${detail.score.toFixed(1)}: ${detail.sources.slice(0, 3).join(", ")})` : `0 (Absen di 3 pilar utama)`;
     return `
-          <text x="168" y="${yText}" text-anchor="end" font-size="13.5" font-weight="700" fill="#0F172A">${escapeHtml(ELEMENT_ROLE_LABELS[el])}</text>
+          <text x="168" y="${yText}" text-anchor="end" font-size="13.5" font-weight="700" fill="${palette.ink}">${escapeHtml(ELEMENT_ROLE_LABELS[el])}</text>
           <rect x="180" y="${yRect}" width="${width}" height="28" rx="2" fill="${color}"/>
           <text x="${180 + width + 10}" y="${yText - 1}" font-size="13.5" font-weight="700" fill="${textColor}">${escapeHtml(sourceSummary)}</text>`;
   }).join("\n");
   return `<svg viewBox="0 0 760 340" width="100%" role="img" aria-label="Grafik keseimbangan lima elemen Bazi ${escapeHtml(profile.formattedBirthDate)}">
-          <line x1="180" y1="30" x2="180" y2="295" stroke="#CBD5E1" stroke-width="1"/>
+          <line x1="180" y1="30" x2="180" y2="295" stroke="${palette.hair}" stroke-width="1"/>
           <line x1="290" y1="30" x2="290" y2="295" stroke="#E2E8F0" stroke-width="1"/>
           <line x1="400" y1="30" x2="400" y2="295" stroke="#E2E8F0" stroke-width="1"/>
           <line x1="510" y1="30" x2="510" y2="295" stroke="#E2E8F0" stroke-width="1"/>
@@ -159189,49 +160642,30 @@ function renderElementsChartSvg(profile) {
           ${rows}
         </svg>`;
 }
-function renderPinnacleTimelineSvg(profile) {
+function renderPinnacleTimelineSvg(profile, palette) {
   const xs = [100, 270, 440, 590];
   const nodes = profile.pinnacles.cycles.map((cycle, idx) => {
     const cx = xs[idx] ?? 100 + idx * 160;
     const isLast = idx === 3;
     const r2 = cycle.isCurrent ? 28 : 22;
-    const fill = cycle.isCurrent ? "#0284C7" : isLast ? "#D97706" : "#CBD5E1";
-    const labelColor = cycle.isCurrent || isLast ? "#FFFFFF" : "#0F172A";
-    const ageFill = cycle.isCurrent ? "#0F172A" : "#334155";
-    const ageWeight = cycle.isCurrent ? "700" : "700";
-    const currentCallout = cycle.isCurrent ? `<text x="${cx}" y="54" text-anchor="middle" font-size="13" font-weight="700" fill="#0369A1">Posisi sekarang (${profile.age} th)</text>` : "";
+    const fill = cycle.isCurrent ? palette.accent : isLast ? palette.accent2 : "#CBD5E1";
+    const labelColor = cycle.isCurrent || isLast ? "#FFFFFF" : palette.ink;
+    const ageFill = cycle.isCurrent ? palette.ink : palette.ink2;
+    const currentCallout = cycle.isCurrent ? `<text x="${cx}" y="54" text-anchor="middle" font-size="13" font-weight="700" fill="${palette.accentText}">Posisi sekarang (${profile.age} th)</text>` : "";
     const arch = getArchetype(cycle.pinnacle);
     return `
           <circle cx="${cx}" cy="130" r="${r2}" fill="${fill}"/>
           <text x="${cx}" y="136" text-anchor="middle" font-size="${cycle.isCurrent ? 17 : 16}" font-weight="700" fill="${labelColor}">P${cycle.cycleNumber}: ${cycle.pinnacle}</text>
           ${currentCallout}
-          <text x="${cx}" y="84" text-anchor="middle" font-size="13" font-weight="${ageWeight}" fill="${ageFill}">${escapeHtml(cycle.ageRangeLabel)}</text>
-          <text x="${cx}" y="180" text-anchor="middle" font-size="12.5" font-weight="${cycle.isCurrent ? "700" : "400"}" fill="${cycle.isCurrent ? "#0F172A" : "#475569"}">${escapeHtml(arch.title)}</text>
-          <text x="${cx}" y="200" text-anchor="middle" font-size="13" font-weight="${cycle.isCurrent ? "700" : "400"}" fill="#92400E">Tantangan: ${cycle.challenge}${cycle.isCurrent ? " (Fokus)" : ""}</text>
-          <text x="${cx}" y="220" text-anchor="middle" font-size="11.5" fill="#64748B">${escapeHtml(cycle.yearRangeLabel)}</text>`;
+          <text x="${cx}" y="84" text-anchor="middle" font-size="13" font-weight="700" fill="${ageFill}">${escapeHtml(cycle.ageRangeLabel)}</text>
+          <text x="${cx}" y="180" text-anchor="middle" font-size="12.5" font-weight="${cycle.isCurrent ? "700" : "400"}" fill="${cycle.isCurrent ? palette.ink : palette.mute}">${escapeHtml(arch.title)}</text>
+          <text x="${cx}" y="200" text-anchor="middle" font-size="13" font-weight="${cycle.isCurrent ? "700" : "400"}" fill="${palette.accent2Text}">Tantangan: ${cycle.challenge}${cycle.isCurrent ? " (Fokus)" : ""}</text>
+          <text x="${cx}" y="220" text-anchor="middle" font-size="11.5" fill="${palette.mute}">${escapeHtml(cycle.yearRangeLabel)}</text>`;
   }).join("\n");
   return `<svg viewBox="0 0 680 265" width="100%" role="img" aria-label="Timeline Pinnacle Cycles ${escapeHtml(profile.name)}">
-          <line x1="40" y1="130" x2="640" y2="130" stroke="#CBD5E1" stroke-width="3"/>
+          <line x1="40" y1="130" x2="640" y2="130" stroke="${palette.hair}" stroke-width="3"/>
           ${nodes}
         </svg>`;
-}
-function renderNovelSceneSvg(profile) {
-  const { bazi, zodiac } = profile;
-  const dmColor = ELEMENT_COLORS[bazi.dayMaster.element].fill;
-  return `<svg viewBox="0 0 960 220" width="100%" role="img" aria-label="Ilustrasi suasana cerita pendek ${escapeHtml(profile.name)}">
-    <rect x="0" y="0" width="960" height="220" fill="#1E293B"/>
-    <rect x="0" y="186" width="960" height="34" fill="#0B1220"/>
-    <circle cx="140" cy="94" r="46" fill="${dmColor}" fill-opacity="0.28"/>
-    <circle cx="140" cy="94" r="24" fill="#FDE68A"/>
-    <line x1="250" y1="38" x2="250" y2="186" stroke="#334155" stroke-width="1.5"/>
-    <rect x="300" y="56" width="180" height="106" fill="#0F172A" stroke="#38BDF8" stroke-width="1.5"/>
-    <line x1="330" y1="88" x2="450" y2="88" stroke="#38BDF8" stroke-width="2"/>
-    <line x1="330" y1="110" x2="430" y2="110" stroke="#475569" stroke-width="2"/>
-    <line x1="330" y1="132" x2="410" y2="132" stroke="#D97706" stroke-width="2"/>
-    <text x="530" y="88" font-family="Calibri, Carlito, sans-serif" font-size="13" font-weight="700" fill="#38BDF8" letter-spacing="1">NOVEL EPISODE</text>
-    <text x="530" y="122" font-family="Calibri, Carlito, sans-serif" font-size="24" font-weight="700" fill="#FFFFFF">${escapeHtml(profile.name)}</text>
-    <text x="530" y="150" font-family="Calibri, Carlito, sans-serif" font-size="14" fill="#CBD5E1">${escapeHtml(zodiac.western.sign)} | ${escapeHtml(zodiac.chinese.display)} | ${escapeHtml(bazi.dayMaster.metaphorId)}</text>
-  </svg>`;
 }
 function renderNovelBlocks(blocks) {
   return blocks.map((block) => {
@@ -159245,55 +160679,50 @@ function renderNovelBlocks(blocks) {
     return `<p>${content}</p>`;
   }).join("\n        ");
 }
-function renderPromptBox(promptText) {
-  return `
-  <section class="col-full sec prompt-studio-box" aria-label="Prompt siap dijalankan di Antigravity">
-    <div class="col-main measure">
-      <div class="prompt-head">
-        <div>
-          <h2>Siap Dijalankan di Antigravity</h2>
-          <p class="prompt-sub">Mode offline aktif. Salin prompt terstruktur di bawah ini yang sudah terisi seluruh hitungan exact Numerology, Pinnacle, Zodiac, dan Bazi untuk memperdalam cerita atau analisis di Antigravity / Gemini.</p>
-        </div>
-        <button type="button" class="copy-prompt-btn" onclick="copyReportPrompt(this)">Salin Prompt</button>
-      </div>
-      <pre id="antigravity-prompt-text" class="prompt-pre">${escapeHtml(promptText)}</pre>
-    </div>
-  </section>`;
-}
 function renderReportHtml(profile, narrative, options = { modeUsed: "offline" }) {
   const modeUsed = narrative ? options.modeUsed : "offline";
-  const rawNarrative = narrative ?? buildOfflineNarrative(profile);
+  const tier = options.tier ?? (narrative ? "full" : "offline");
+  const personaKey = normalizePersonaKey(profile.name, profile.birthDate);
+  const theme = options.illustrations?.theme ?? selectNovelTheme(profile);
+  const rawNarrative = narrative ?? buildOfflineNarrative(profile, theme);
   const data = humanizeReportData(rawNarrative);
-  const promptText = humanizeProse(options.promptText ?? buildImprovedPrompt(profile));
+  const heroDataUri = options.illustrations?.heroDataUri?.trim() || renderHeroIllustrationDataUri(profile);
+  const novelDataUri = options.illustrations?.novelDataUri?.trim() || renderNovelIllustrationDataUri(profile, theme);
+  const palette = DAY_MASTER_PALETTES[profile.bazi.dayMaster.element] ?? DAY_MASTER_PALETTES.water;
   const { numerology, bazi, zodiac, pinnacles } = profile;
   const currentCycle = pinnacles.cycles[pinnacles.currentCycleIndex] ?? pinnacles.cycles[0];
   const karmicLessonsDisplay = numerology.karmicLessons.length > 0 ? numerology.karmicLessons.join(" & ") : "Lengkap (1-9)";
   const letterBreakdownFormula = numerology.letterBreakdown.map((item) => `${item.letter}(${item.value})`).join("+");
   const vowelBreakdown = numerology.letterBreakdown.filter((item) => item.isVowel).map((item) => `${item.letter}(${item.value})`).join("+");
   const consonantBreakdown = numerology.letterBreakdown.filter((item) => !item.isVowel).map((item) => `${item.letter}(${item.value})`).join("+");
-  const promptSection = modeUsed === "offline" ? renderPromptBox(promptText) : "";
+  const heroAlt = `Ilustrasi editorial ${bazi.dayMaster.metaphorId} dan ${zodiac.chinese.display} untuk ${profile.name}`;
+  const novelAlt = `Ilustrasi cerita pendek ${data.novelStory.title} untuk ${profile.name}`;
   return `<!DOCTYPE html>
 <html lang="id">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="deep-persona-key" content="${escapeHtml(personaKey)}">
+<meta name="deep-persona-tier" content="${escapeHtml(tier)}">
+<meta name="deep-persona-mode" content="${escapeHtml(modeUsed)}">
 <title>Bedah Total ${escapeHtml(profile.name)}: ${escapeHtml(profile.formattedBirthDate)}</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Carlito:ital,wght@0,400;0,700;1,400;1,700&display=swap" rel="stylesheet">
 <style>
 :root {
-  --paper: #F4F7F9;
-  --ink: #0F172A;
-  --ink2: #334155;
-  --mute: #475569;
-  --hair: #CBD5E1;
-  --accent: #0284C7;
-  --accent-text: #0369A1;
-  --accent-2: #D97706;
-  --accent-2-text: #92400E;
-  --hl: #FDE68A;
-  --hl-blue: #BAE6FD;
+  --paper: ${palette.paper};
+  --ink: ${palette.ink};
+  --ink2: ${palette.ink2};
+  --mute: ${palette.mute};
+  --hair: ${palette.hair};
+  --accent: ${palette.accent};
+  --accent-text: ${palette.accentText};
+  --accent-2: ${palette.accent2};
+  --accent-2-text: ${palette.accent2Text};
+  --hl: ${palette.hl};
+  --hl-blue: ${palette.hlBlue};
+  --hl-blue-text: ${palette.hlBlueText};
 }
 
 * { box-sizing: border-box; }
@@ -159378,15 +160807,15 @@ mark {
   background: var(--hl);
   color: var(--ink);
   padding: 1px 5px;
-  border-radius: 0;
+  border-radius: 3px;
   font-weight: 700;
 }
 
 .hl-blue {
   background: var(--hl-blue);
-  color: #0C4A6E;
+  color: var(--hl-blue-text);
   padding: 1px 5px;
-  border-radius: 0;
+  border-radius: 3px;
   font-weight: 700;
 }
 
@@ -159407,7 +160836,7 @@ mark {
   display: block;
 }
 
-.img-wrap svg {
+.img-wrap img {
   width: 100%;
   height: auto;
   display: block;
@@ -159583,56 +161012,6 @@ ul.clean li strong {
   color: #94A3B8;
 }
 
-.prompt-studio-box {
-  margin-top: 64px;
-}
-
-.prompt-head {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  align-items: flex-start;
-  gap: 16px;
-  margin-bottom: 16px;
-}
-
-.prompt-sub {
-  font-size: 15px;
-  color: var(--mute);
-  margin: 0;
-}
-
-.copy-prompt-btn {
-  background: var(--ink);
-  color: #FFFFFF;
-  border: 1px solid var(--ink);
-  padding: 10px 18px;
-  font-family: inherit;
-  font-size: 14px;
-  font-weight: 700;
-  cursor: pointer;
-  min-height: 44px;
-}
-
-.copy-prompt-btn:hover {
-  background: var(--accent-text);
-  border-color: var(--accent-text);
-}
-
-.prompt-pre {
-  background: #FFFFFF;
-  color: var(--ink);
-  border: 1px solid var(--hair);
-  border-left: 4px solid var(--accent);
-  padding: 20px;
-  font-family: Consolas, 'Courier New', monospace;
-  font-size: 13.5px;
-  line-height: 1.55;
-  white-space: pre-wrap;
-  word-break: break-word;
-  margin: 0;
-}
-
 .sources-sec {
   margin-top: 64px;
   padding-top: 32px;
@@ -159653,7 +161032,6 @@ a:hover {
   body { padding: 18mm 16mm; font-size: 11pt; background: #FFFFFF; }
   .sec, .novel-band { break-inside: avoid-page; }
   figure, table, blockquote { break-inside: avoid; }
-  .prompt-studio-box { display: none; }
   .novel-band {
     margin: 24pt 0 0;
     padding: 20pt;
@@ -159668,11 +161046,11 @@ a:hover {
 <body>
 <div class="page">
 
-  <!-- Geometric Editorial Emblem ABOVE Headline -->
+  <!-- Hero Image ABOVE Headline -->
   <div class="col-full hero-wrap">
     <figure style="margin: 0;">
       <div class="img-wrap">
-        ${renderDynamicHeaderSvg(profile)}
+        <img src="${escapeHtml(heroDataUri)}" alt="${escapeHtml(heroAlt)}" width="1200" height="675" fetchpriority="high" />
       </div>
       <figcaption>${formatEditorialInline(data.emblemCaption)}</figcaption>
     </figure>
@@ -159827,7 +161205,7 @@ a:hover {
     <div class="col-wide">
       <figure>
         <div class="fig-title">${formatEditorialInline(data.baziAnalysis.elementChartTitle)}</div>
-        ${renderElementsChartSvg(profile)}
+        ${renderElementsChartSvg(profile, palette)}
         <figcaption>Distribusi Lima Elemen dari Pilar Tahun (${escapeHtml(bazi.yearPillar.display)}), Bulan (${escapeHtml(bazi.monthPillar.display)}), dan Hari (${escapeHtml(bazi.dayPillar.display)}).</figcaption>
       </figure>
     </div>
@@ -159865,7 +161243,7 @@ a:hover {
     <div class="col-wide">
       <figure>
         <div class="fig-title">${formatEditorialInline(data.pinnacleAnalysis.timelineTitle)}</div>
-        ${renderPinnacleTimelineSvg(profile)}
+        ${renderPinnacleTimelineSvg(profile, palette)}
         <figcaption>Empat siklus Pinnacle dan Challenge untuk kelahiran ${escapeHtml(profile.formattedBirthDate)}.</figcaption>
       </figure>
     </div>
@@ -159965,7 +161343,7 @@ a:hover {
       <div class="col-wide">
         <figure style="margin-top:0;">
           <div class="img-wrap">
-            ${renderNovelSceneSvg(profile)}
+            <img src="${escapeHtml(novelDataUri)}" alt="${escapeHtml(novelAlt)}" width="1200" height="675" />
           </div>
           <figcaption>${formatEditorialInline(data.novelStory.sceneCaption)}</figcaption>
         </figure>
@@ -159976,8 +161354,6 @@ a:hover {
       </div>
     </div>
   </section>
-
-  ${promptSection}
 
   <!-- Sources -->
   <section class="col-full sources-sec">
@@ -159990,26 +161366,13 @@ a:hover {
   </section>
 
 </div>
-${modeUsed === "offline" ? `<script>
-function copyReportPrompt(btn) {
-  var el = document.getElementById('antigravity-prompt-text');
-  if (!el) return;
-  var text = el.textContent || '';
-  if (navigator.clipboard && navigator.clipboard.writeText) {
-    navigator.clipboard.writeText(text).then(function() {
-      btn.textContent = 'Tersalin!';
-      setTimeout(function() { btn.textContent = 'Salin Prompt'; }, 1800);
-    });
-  }
-}
-</script>` : ""}
 </body>
 </html>`;
 }
 
 // src/mcp/server.ts
 var __mcpFilename = fileURLToPath(import.meta.url);
-var __mcpDirname = path2.dirname(__mcpFilename);
+var __mcpDirname = path4.dirname(__mcpFilename);
 var APP_RESOURCE_URI = "ui://deep-persona/app.html";
 var DEFAULT_MODEL = "gemini-4-hydrogen";
 var DEFAULT_SAMPLE_NAME = "Solahudin";
@@ -160020,31 +161383,37 @@ function resolveWorkspaceRoot(argv) {
     const arg = argv[i2];
     if (arg.startsWith("--workspace=")) {
       const val = arg.slice("--workspace=".length).trim();
-      if (val) return path2.resolve(val);
+      if (val) return path4.resolve(val);
     } else if (arg === "--workspace" && i2 + 1 < argv.length) {
       const val = argv[i2 + 1].trim();
-      if (val) return path2.resolve(val);
+      if (val) return path4.resolve(val);
     }
   }
   const envWorkspace = (process.env.DEEP_PERSONA_WORKSPACE ?? "").trim();
   if (envWorkspace) {
-    return path2.resolve(envWorkspace);
+    return path4.resolve(envWorkspace);
   }
-  return path2.resolve(process.cwd());
+  return path4.resolve(process.cwd());
 }
 var WORKSPACE_ROOT = resolveWorkspaceRoot(process.argv.slice(2));
-var OUTPUT_DIR = path2.resolve(WORKSPACE_ROOT, "output");
+var OUTPUT_DIR = path4.resolve(WORKSPACE_ROOT, "output");
 function resolveAppHtmlPath() {
   const envPath = (process.env.DEEP_PERSONA_APP_HTML ?? "").trim();
-  if (envPath) return path2.resolve(envPath);
-  return path2.resolve(__mcpDirname, "../dist/app.html");
+  if (envPath) return path4.resolve(envPath);
+  return path4.resolve(__mcpDirname, "../dist/app.html");
 }
 function toFileUri(filePath) {
   return pathToFileURL(filePath).href;
 }
-function makeSafeFilename(profile) {
-  const baseSlug = profile.name.normalize("NFKD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-zA-Z0-9]+/g, "-").replace(/^-+|-+$/g, "").slice(0, 60) || "persona";
-  return `${baseSlug}-${profile.birthDate}.html`;
+function formatPersistedMatchPayload(match2) {
+  return {
+    reused: true,
+    tier: match2.tier,
+    modeUsed: match2.modeUsed,
+    filename: match2.filename,
+    path: match2.path,
+    fileUri: toFileUri(match2.path)
+  };
 }
 function resolveSafeOutputPath(rawFilename) {
   const trimmed = rawFilename.trim();
@@ -160057,19 +161426,19 @@ function resolveSafeOutputPath(rawFilename) {
     return null;
   }
   const filename = `${base}.html`;
-  const resolved = path2.resolve(OUTPUT_DIR, filename);
-  if (resolved !== path2.join(OUTPUT_DIR, filename) || !resolved.startsWith(OUTPUT_DIR + path2.sep)) {
+  const resolved = path4.resolve(OUTPUT_DIR, filename);
+  if (resolved !== path4.join(OUTPUT_DIR, filename) || !resolved.startsWith(OUTPUT_DIR + path4.sep)) {
     return null;
   }
   return { filePath: resolved, filename };
 }
 async function writeOutputHtml(filename, html) {
-  await fs3.mkdir(OUTPUT_DIR, { recursive: true });
+  await fs5.mkdir(OUTPUT_DIR, { recursive: true });
   const target = resolveSafeOutputPath(filename);
   if (!target) {
     throw new Error("Nama file output tidak valid.");
   }
-  await fs3.writeFile(target.filePath, html, "utf8");
+  await fs5.writeFile(target.filePath, html, "utf8");
   return {
     filename: target.filename,
     path: target.filePath,
@@ -160077,15 +161446,15 @@ async function writeOutputHtml(filename, html) {
   };
 }
 async function listOutputFiles() {
-  await fs3.mkdir(OUTPUT_DIR, { recursive: true });
-  const entries = await fs3.readdir(OUTPUT_DIR, { withFileTypes: true });
+  await fs5.mkdir(OUTPUT_DIR, { recursive: true });
+  const entries = await fs5.readdir(OUTPUT_DIR, { withFileTypes: true });
   const htmlEntries = entries.filter(
     (entry) => entry.isFile() && entry.name.toLowerCase().endsWith(".html")
   );
   const items = await Promise.all(
     htmlEntries.map(async (entry) => {
-      const fullPath = path2.join(OUTPUT_DIR, entry.name);
-      const stat3 = await fs3.stat(fullPath);
+      const fullPath = path4.join(OUTPUT_DIR, entry.name);
+      const stat3 = await fs5.stat(fullPath);
       return {
         mtimeMs: stat3.mtimeMs,
         entry: {
@@ -160280,7 +161649,7 @@ function createDeepPersonaServer() {
     },
     async () => {
       const htmlPath = resolveAppHtmlPath();
-      const html = await fs3.readFile(htmlPath, "utf8");
+      const html = await fs5.readFile(htmlPath, "utf8");
       return {
         contents: [
           {
@@ -160375,12 +161744,41 @@ function createDeepPersonaServer() {
         const promptText = buildImprovedPrompt(profile, { tone: args.tone });
         const requestedMode = args.mode ?? "auto";
         const envKey = (process.env.GEMINI_API_KEY ?? "").trim();
+        const existing = await findPersistedReport(OUTPUT_DIR, profile);
         if (requestedMode === "offline") {
+          if (shouldReusePersisted(existing, "offline") && existing) {
+            const persisted = formatPersistedMatchPayload(existing);
+            return {
+              content: [
+                {
+                  type: "text",
+                  text: `Laporan tersimpan (konsisten) untuk ${profile.name} (${profile.birthDate}) sudah ada di ${persisted.filename} (${persisted.fileUri}).`
+                }
+              ],
+              structuredContent: {
+                ok: true,
+                saved: true,
+                ...persisted,
+                profile,
+                promptText
+              }
+            };
+          }
+          const illustrations = await resolveIllustrationPair(profile);
           const html = renderReportHtml(profile, null, {
             promptText,
-            modeUsed: "offline"
+            modeUsed: "offline",
+            tier: "offline",
+            illustrations
           });
           const saved = await writeOutputHtml(makeSafeFilename(profile), html);
+          await savePersistedEntry(OUTPUT_DIR, {
+            name: profile.name,
+            birthDate: profile.birthDate,
+            filename: saved.filename,
+            tier: "offline",
+            modeUsed: "offline"
+          });
           return {
             content: [
               {
@@ -160390,6 +161788,8 @@ function createDeepPersonaServer() {
             ],
             structuredContent: {
               ok: true,
+              reused: false,
+              tier: "offline",
               modeUsed: "offline",
               saved: true,
               ...saved,
@@ -160399,17 +161799,48 @@ function createDeepPersonaServer() {
           };
         }
         if (requestedMode === "gemini" && envKey) {
+          if (shouldReusePersisted(existing, "full") && existing) {
+            const persisted = formatPersistedMatchPayload(existing);
+            return {
+              content: [
+                {
+                  type: "text",
+                  text: `Laporan lengkap (konsisten) untuk ${profile.name} (${profile.birthDate}) sudah tersedia di ${persisted.filename} (${persisted.fileUri}).`
+                }
+              ],
+              structuredContent: {
+                ok: true,
+                saved: true,
+                ...persisted,
+                profile,
+                promptText
+              }
+            };
+          }
           const narrative = await generateViaGemini(profile, {
             apiKey: envKey,
             model: DEFAULT_MODEL,
             tone: args.tone
           });
           const sanitized = humanizeReportData(narrative);
+          const illustrations = await resolveIllustrationPair(profile, {
+            apiKey: envKey,
+            enableGeminiImages: true
+          });
           const html = renderReportHtml(profile, sanitized, {
             promptText,
-            modeUsed: "gemini"
+            modeUsed: "gemini",
+            tier: "full",
+            illustrations
           });
           const saved = await writeOutputHtml(makeSafeFilename(profile), html);
+          await savePersistedEntry(OUTPUT_DIR, {
+            name: profile.name,
+            birthDate: profile.birthDate,
+            filename: saved.filename,
+            tier: "full",
+            modeUsed: "gemini"
+          });
           return {
             content: [
               {
@@ -160419,6 +161850,8 @@ function createDeepPersonaServer() {
             ],
             structuredContent: {
               ok: true,
+              reused: false,
+              tier: "full",
               modeUsed: "gemini",
               saved: true,
               ...saved,
@@ -160427,12 +161860,40 @@ function createDeepPersonaServer() {
             }
           };
         }
+        if (requestedMode === "auto" && existing?.tier === "full") {
+          const persisted = formatPersistedMatchPayload(existing);
+          return {
+            content: [
+              {
+                type: "text",
+                text: `Laporan lengkap (konsisten) untuk ${profile.name} (${profile.birthDate}) sudah tersimpan di ${persisted.filename} (${persisted.fileUri}).`
+              }
+            ],
+            structuredContent: {
+              ok: true,
+              saved: true,
+              ...persisted,
+              profile,
+              promptText
+            }
+          };
+        }
+        const persistedStatus = existing ? {
+          exists: true,
+          tier: existing.tier,
+          modeUsed: existing.modeUsed,
+          filename: existing.filename,
+          path: existing.path,
+          fileUri: toFileUri(existing.path)
+        } : { exists: false };
+        const persistedNote = existing ? `Catatan persistensi: laporan tier '${existing.tier}' sudah ada di ${existing.filename} (${existing.path}).` : null;
         return {
           content: [
             {
               type: "text",
               text: [
                 `Data terhitung siap untuk penulisan inline Deep Persona (${profile.name}, ${profile.formattedBirthDate}).`,
+                ...persistedNote ? [persistedNote] : [],
                 `Gunakan fakta terhitung dan prompt di bawah untuk menyusun GeneratedNarrative lengkap (13 bagian + novel pendek, bahasa Indonesia non-formal, tanpa em dash), lalu panggil tool save_persona_report.`,
                 "",
                 promptText
@@ -160443,6 +161904,8 @@ function createDeepPersonaServer() {
             ok: true,
             modeUsed: "inline",
             saved: false,
+            reused: false,
+            persisted: persistedStatus,
             profile,
             promptText
           }
@@ -160458,21 +161921,53 @@ function createDeepPersonaServer() {
     "save_persona_report",
     {
       title: "Save Persona Report HTML",
-      description: "Render and save a complete standalone Calibri HTML Deep Persona report (sentence case, highlighted key phrases, zero em dashes) into output/ from a structured GeneratedNarrative written by the model.",
+      description: "Render and save a complete standalone Calibri HTML Deep Persona report (sentence case, highlighted key phrases, zero em dashes, plus Hero and Novel 16:9 illustrations) into output/ from a structured GeneratedNarrative written by the model.",
       inputSchema: external_exports.object({
         name: external_exports.string().min(1).describe("Subject full name."),
         birthDate: external_exports.string().min(1).describe("Birth date in YYYY-MM-DD format."),
-        narrative: GeneratedNarrativeSchema.describe("Full structured Indonesian narrative matching GeneratedNarrative.")
+        narrative: GeneratedNarrativeSchema.describe("Full structured Indonesian narrative matching GeneratedNarrative."),
+        heroImagePath: external_exports.string().optional().describe("Optional local file path to a 16:9 Hero illustration image."),
+        novelImagePath: external_exports.string().optional().describe("Optional local file path to a 16:9 Novel Story illustration image."),
+        forceOverwrite: external_exports.boolean().optional().describe("Set true to overwrite an existing full-tier persisted report.")
       })
     },
     async (args) => {
       try {
         const profile = computePersonaProfile(args.name, args.birthDate);
+        const existing = await findPersistedReport(OUTPUT_DIR, profile);
+        if (existing?.tier === "full" && !args.forceOverwrite) {
+          const persisted = formatPersistedMatchPayload(existing);
+          return {
+            content: [
+              {
+                type: "text",
+                text: `Laporan lengkap sudah tersedia dan dipertahankan (konsisten): ${persisted.filename} (${persisted.path}).`
+              }
+            ],
+            structuredContent: {
+              ok: true,
+              ...persisted
+            }
+          };
+        }
         const sanitizedNarrative = humanizeReportData(args.narrative);
+        const illustrations = await resolveIllustrationPair(profile, {
+          heroImagePath: args.heroImagePath,
+          novelImagePath: args.novelImagePath
+        });
         const html = renderReportHtml(profile, sanitizedNarrative, {
-          modeUsed: "gemini"
+          modeUsed: "antigravity-inline",
+          tier: "full",
+          illustrations
         });
         const saved = await writeOutputHtml(makeSafeFilename(profile), html);
+        await savePersistedEntry(OUTPUT_DIR, {
+          name: profile.name,
+          birthDate: profile.birthDate,
+          filename: saved.filename,
+          tier: "full",
+          modeUsed: "antigravity-inline"
+        });
         return {
           content: [
             {
@@ -160482,6 +161977,9 @@ function createDeepPersonaServer() {
           ],
           structuredContent: {
             ok: true,
+            reused: false,
+            tier: "full",
+            modeUsed: "antigravity-inline",
             filename: saved.filename,
             path: saved.path,
             fileUri: saved.fileUri
@@ -160570,7 +162068,21 @@ function createDeepPersonaServer() {
         tone: args.tone,
         customInstructions: args.customPrompt
       });
+      const existing = await findPersistedReport(OUTPUT_DIR, profile);
+      if (existing?.tier === "full" || mode === "offline" && existing) {
+        const payload = {
+          ok: true,
+          ...formatPersistedMatchPayload(existing),
+          promptText,
+          profile
+        };
+        return {
+          content: [{ type: "text", text: JSON.stringify(payload) }],
+          structuredContent: payload
+        };
+      }
       let modeUsed = "offline";
+      let tier = "offline";
       let narrative = null;
       let warning;
       if (mode !== "offline" && effectiveKey) {
@@ -160582,6 +162094,7 @@ function createDeepPersonaServer() {
             customPrompt: args.customPrompt
           });
           modeUsed = "gemini";
+          tier = "full";
         } catch (error62) {
           const errMsg = error62 instanceof Error ? error62.message : "Gagal memanggil Gemini API.";
           if (mode === "gemini") {
@@ -160589,19 +162102,48 @@ function createDeepPersonaServer() {
           }
           warning = `Fallback ke mode offline karena Gemini API gagal: ${errMsg}`;
           modeUsed = "offline";
+          tier = "offline";
           narrative = null;
         }
       } else if (mode === "gemini" && !effectiveKey) {
         return toolError("Gemini API key tidak tersedia di environment maupun input sesi.");
       }
-      try {
-        const html = renderReportHtml(profile, narrative, {
-          promptText,
-          modeUsed
-        });
-        const saved = await writeOutputHtml(makeSafeFilename(profile), html);
+      if (shouldReusePersisted(existing, tier) && existing) {
         const payload = {
           ok: true,
+          ...formatPersistedMatchPayload(existing),
+          promptText,
+          profile,
+          ...warning ? { warning } : {}
+        };
+        return {
+          content: [{ type: "text", text: JSON.stringify(payload) }],
+          structuredContent: payload
+        };
+      }
+      try {
+        const illustrations = await resolveIllustrationPair(profile, {
+          apiKey: modeUsed === "gemini" ? effectiveKey : void 0,
+          enableGeminiImages: modeUsed === "gemini"
+        });
+        const html = renderReportHtml(profile, narrative, {
+          promptText,
+          modeUsed,
+          tier,
+          illustrations
+        });
+        const saved = await writeOutputHtml(makeSafeFilename(profile), html);
+        await savePersistedEntry(OUTPUT_DIR, {
+          name: profile.name,
+          birthDate: profile.birthDate,
+          filename: saved.filename,
+          tier,
+          modeUsed
+        });
+        const payload = {
+          ok: true,
+          reused: false,
+          tier,
           modeUsed,
           filename: saved.filename,
           path: saved.path,
@@ -160738,8 +162280,8 @@ function createDeepPersonaServer() {
       }
       try {
         const [html, stat3] = await Promise.all([
-          fs3.readFile(target.filePath, "utf8"),
-          fs3.stat(target.filePath)
+          fs5.readFile(target.filePath, "utf8"),
+          fs5.stat(target.filePath)
         ]);
         const { title, textExcerpt: rawExcerpt } = extractTitleAndExcerpt(html);
         let textExcerpt = rawExcerpt;
@@ -160777,8 +162319,8 @@ async function main() {
   const transport = new StdioServerTransport();
   await server.connect(transport);
 }
-var resolvedArgv1 = process.argv[1] ? path2.resolve(process.argv[1]) : "";
-var resolvedSelf = path2.resolve(__mcpFilename);
+var resolvedArgv1 = process.argv[1] ? path4.resolve(process.argv[1]) : "";
+var resolvedSelf = path4.resolve(__mcpFilename);
 var isEntrypoint = Boolean(resolvedArgv1) && (process.platform === "win32" ? resolvedArgv1.toLowerCase() === resolvedSelf.toLowerCase() : resolvedArgv1 === resolvedSelf);
 if (isEntrypoint) {
   main().catch((error62) => {

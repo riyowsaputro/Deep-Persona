@@ -290,12 +290,35 @@ describe('Deep Persona MCP App bundle and stdio server', () => {
     assert.notEqual(saveRes.isError, true);
     const saved = saveRes.structuredContent;
     assert.equal(saved.ok, true);
+    assert.equal(saved.reused, false);
+    assert.equal(saved.tier, 'full');
+    assert.equal(saved.modeUsed, 'antigravity-inline');
     assert.equal(saved.filename, 'Solahudin-1987-11-20.html');
 
     const expectedFile = path.join(tempWorkspace, 'output', 'Solahudin-1987-11-20.html');
-    const html = await fs.readFile(expectedFile, 'utf8');
+    const htmlBytesFirst = await fs.readFile(expectedFile);
+    const html = htmlBytesFirst.toString('utf8');
     assert.ok(html.includes('Solahudin: radar tajam yang sering kebanyakan mikir sebelum melangkah'));
     assert.equal(html.includes('\u2014'), false, 'Saved HTML report must contain zero em dashes');
+    assert.equal(html.includes('prompt-studio-box'), false, 'Saved HTML report must not contain .prompt-studio-box');
+    assert.equal((html.match(/<div class="img-wrap">\s*<img\b/g) ?? []).length, 2);
+
+    // Second save without forceOverwrite must return reused: true with byte-identical file
+    const saveRepeatRes = await client.callTool({
+      name: 'save_persona_report',
+      arguments: {
+        name: 'Solahudin',
+        birthDate: '1987-11-20',
+        narrative: {
+          ...buildSampleNarrative(),
+          headline: 'Solahudin: judul baru yang tidak boleh menimpa laporan penuh',
+        },
+      },
+    });
+    assert.notEqual(saveRepeatRes.isError, true);
+    assert.equal(saveRepeatRes.structuredContent.reused, true);
+    const htmlBytesSecond = await fs.readFile(expectedFile);
+    assert.equal(Buffer.compare(htmlBytesFirst, htmlBytesSecond), 0);
 
     const listRes = await client.callTool({
       name: 'app_list_outputs',
@@ -349,7 +372,7 @@ describe('Deep Persona MCP App bundle and stdio server', () => {
     assert.equal(offlineRes.structuredContent.filename, 'Nadia-Kusuma-1993-04-14.html');
   });
 
-  it('generates offline report via app_generate_persona and saves to workspace output/', async () => {
+  it('generates offline report via app_generate_persona and reuses persisted file byte-identically on second call', async () => {
     const res = await client.callTool({
       name: 'app_generate_persona',
       arguments: {
@@ -362,12 +385,126 @@ describe('Deep Persona MCP App bundle and stdio server', () => {
     assert.notEqual(res.isError, true);
     const sc = res.structuredContent;
     assert.equal(sc.ok, true);
+    assert.equal(sc.reused, false);
+    assert.equal(sc.tier, 'offline');
     assert.equal(sc.modeUsed, 'offline');
     assert.equal(sc.filename, 'Bima-Pratama-1990-06-15.html');
     assert.ok(sc.fileUri.startsWith('file://'));
 
-    const savedHtml = await fs.readFile(path.join(tempWorkspace, 'output', 'Bima-Pratama-1990-06-15.html'), 'utf8');
+    const savedPath = path.join(tempWorkspace, 'output', 'Bima-Pratama-1990-06-15.html');
+    const firstBytes = await fs.readFile(savedPath);
+    const savedHtml = firstBytes.toString('utf8');
     assert.ok(savedHtml.includes('Bima Pratama'));
     assert.equal(savedHtml.includes('\u2014'), false);
+    assert.equal(savedHtml.includes('prompt-studio-box'), false);
+    assert.equal((savedHtml.match(/<div class="img-wrap">\s*<img\b/g) ?? []).length, 2);
+
+    // Second call via isolated DEEP_PERSONA_WORKSPACE env client must return reused: true with byte-identical file
+    const isolatedClient = new Client(
+      { name: 'deep-persona-env-test-client', version: '1.0.0' },
+      { capabilities: {} },
+    );
+    const isolatedTransport = new StdioClientTransport({
+      command: process.execPath,
+      args: [SERVER_BIN_PATH],
+      cwd: os.tmpdir(),
+      env: {
+        ...process.env,
+        DEEP_PERSONA_WORKSPACE: tempWorkspace,
+      },
+      stderr: 'pipe',
+    });
+
+    try {
+      await isolatedClient.connect(isolatedTransport);
+      const secondRes = await isolatedClient.callTool({
+        name: 'app_generate_persona',
+        arguments: {
+          name: 'Bima Pratama',
+          birthDate: '1990-06-15',
+          mode: 'auto',
+        },
+      });
+      assert.notEqual(secondRes.isError, true);
+      const sc2 = secondRes.structuredContent;
+      assert.equal(sc2.ok, true);
+      assert.equal(sc2.reused, true);
+      assert.equal(sc2.filename, 'Bima-Pratama-1990-06-15.html');
+
+      const secondBytes = await fs.readFile(savedPath);
+      assert.equal(Buffer.compare(firstBytes, secondBytes), 0);
+
+      // Differentiate two subjects generated in isolated workspace
+      const subjA = await isolatedClient.callTool({
+        name: 'app_generate_persona',
+        arguments: { name: 'Siti Rahmawati', birthDate: '1995-03-08', mode: 'offline' },
+      });
+      const subjB = await isolatedClient.callTool({
+        name: 'app_generate_persona',
+        arguments: { name: 'Nadia Kusuma', birthDate: '1993-04-14', mode: 'offline' },
+      });
+      const htmlA = await fs.readFile(path.join(tempWorkspace, 'output', subjA.structuredContent.filename), 'utf8');
+      const htmlB = await fs.readFile(path.join(tempWorkspace, 'output', subjB.structuredContent.filename), 'utf8');
+      const imgsA = [...htmlA.matchAll(/<div class="img-wrap">\s*<img\s+src="([^"]+)"/g)].map((m) => m[1]);
+      const imgsB = [...htmlB.matchAll(/<div class="img-wrap">\s*<img\s+src="([^"]+)"/g)].map((m) => m[1]);
+      assert.equal(imgsA.length, 2);
+      assert.equal(imgsB.length, 2);
+      assert.notEqual(imgsA[0], imgsB[0]);
+      assert.notEqual(imgsA[1], imgsB[1]);
+    } finally {
+      await isolatedClient.close();
+    }
+  });
+
+  it('detects legacy Solahudin.html in an isolated DEEP_PERSONA_WORKSPACE and reuses it on repeat calls', async () => {
+    const legacyWorkspace = await fs.mkdtemp(path.join(os.tmpdir(), 'dp-legacy-ws-'));
+    const legacyOutputDir = path.join(legacyWorkspace, 'output');
+    await fs.mkdir(legacyOutputDir, { recursive: true });
+    const legacyHtml = '<!DOCTYPE html><html><head><title>Solahudin</title></head><body>Solahudin legacy full report</body></html>';
+    const legacyPath = path.join(legacyOutputDir, 'Solahudin.html');
+    await fs.writeFile(legacyPath, legacyHtml, 'utf8');
+
+    const isolatedClient = new Client(
+      { name: 'deep-persona-legacy-test-client', version: '1.0.0' },
+      { capabilities: {} },
+    );
+    const isolatedTransport = new StdioClientTransport({
+      command: process.execPath,
+      args: [SERVER_BIN_PATH],
+      cwd: os.tmpdir(),
+      env: {
+        ...process.env,
+        DEEP_PERSONA_WORKSPACE: legacyWorkspace,
+      },
+      stderr: 'pipe',
+    });
+
+    try {
+      await isolatedClient.connect(isolatedTransport);
+
+      const inlineCheck = await isolatedClient.callTool({
+        name: 'generate_persona_inline',
+        arguments: { name: 'Solahudin', birthDate: '1987-11-20', mode: 'auto' },
+      });
+      assert.notEqual(inlineCheck.isError, true);
+      assert.equal(inlineCheck.structuredContent.reused, true);
+      assert.equal(inlineCheck.structuredContent.filename, 'Solahudin.html');
+      assert.equal(inlineCheck.structuredContent.tier, 'full');
+
+      const appGenRes = await isolatedClient.callTool({
+        name: 'app_generate_persona',
+        arguments: { name: 'Solahudin', birthDate: '1987-11-20', mode: 'auto' },
+      });
+      assert.notEqual(appGenRes.isError, true);
+      assert.equal(appGenRes.structuredContent.reused, true);
+      assert.equal(appGenRes.structuredContent.filename, 'Solahudin.html');
+      assert.equal(appGenRes.structuredContent.tier, 'full');
+
+      const afterContent = await fs.readFile(legacyPath, 'utf8');
+      assert.equal(afterContent, legacyHtml);
+    } finally {
+      await isolatedClient.close();
+      await fs.rm(legacyWorkspace, { recursive: true, force: true });
+    }
   });
 });

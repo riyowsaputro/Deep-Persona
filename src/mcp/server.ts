@@ -12,6 +12,16 @@ import { StdioServerTransport } from '@modelcontextprotocol/sdk/server/stdio.js'
 import { z } from 'zod';
 import { buildExcelTemplateBuffer, parseExcelBuffer } from '../lib/excel.ts';
 import { humanizeReportData } from '../lib/humanizer-filter.ts';
+import { resolveIllustrationPair } from '../lib/illustrations.ts';
+import {
+  findPersistedReport,
+  makeSafeFilename,
+  savePersistedEntry,
+  shouldReusePersisted,
+  type PersistedMatch,
+  type ReportModeUsed,
+  type ReportTier,
+} from '../lib/persistence.ts';
 import { computePersonaProfile, type PersonaProfile } from '../lib/persona-engine.ts';
 import {
   buildGeminiRequestSpec,
@@ -62,16 +72,15 @@ function toFileUri(filePath: string): string {
   return pathToFileURL(filePath).href;
 }
 
-function makeSafeFilename(profile: PersonaProfile): string {
-  const baseSlug =
-    profile.name
-      .normalize('NFKD')
-      .replace(/[\u0300-\u036f]/g, '')
-      .replace(/[^a-zA-Z0-9]+/g, '-')
-      .replace(/^-+|-+$/g, '')
-      .slice(0, 60) || 'persona';
-
-  return `${baseSlug}-${profile.birthDate}.html`;
+function formatPersistedMatchPayload(match: PersistedMatch) {
+  return {
+    reused: true as const,
+    tier: match.tier,
+    modeUsed: match.modeUsed,
+    filename: match.filename,
+    path: match.path,
+    fileUri: toFileUri(match.path),
+  };
 }
 
 function resolveSafeOutputPath(rawFilename: string): { filePath: string; filename: string } | null {
@@ -502,13 +511,43 @@ export function createDeepPersonaServer(): McpServer {
         const promptText = buildImprovedPrompt(profile, { tone: args.tone });
         const requestedMode = args.mode ?? 'auto';
         const envKey = (process.env.GEMINI_API_KEY ?? '').trim();
+        const existing = await findPersistedReport(OUTPUT_DIR, profile);
 
         if (requestedMode === 'offline') {
+          if (shouldReusePersisted(existing, 'offline') && existing) {
+            const persisted = formatPersistedMatchPayload(existing);
+            return {
+              content: [
+                {
+                  type: 'text',
+                  text: `Laporan tersimpan (konsisten) untuk ${profile.name} (${profile.birthDate}) sudah ada di ${persisted.filename} (${persisted.fileUri}).`,
+                },
+              ],
+              structuredContent: {
+                ok: true,
+                saved: true,
+                ...persisted,
+                profile,
+                promptText,
+              },
+            };
+          }
+
+          const illustrations = await resolveIllustrationPair(profile);
           const html = renderReportHtml(profile, null, {
             promptText,
             modeUsed: 'offline',
+            tier: 'offline',
+            illustrations,
           });
           const saved = await writeOutputHtml(makeSafeFilename(profile), html);
+          await savePersistedEntry(OUTPUT_DIR, {
+            name: profile.name,
+            birthDate: profile.birthDate,
+            filename: saved.filename,
+            tier: 'offline',
+            modeUsed: 'offline',
+          });
           return {
             content: [
               {
@@ -518,6 +557,8 @@ export function createDeepPersonaServer(): McpServer {
             ],
             structuredContent: {
               ok: true,
+              reused: false,
+              tier: 'offline',
               modeUsed: 'offline',
               saved: true,
               ...saved,
@@ -528,17 +569,49 @@ export function createDeepPersonaServer(): McpServer {
         }
 
         if (requestedMode === 'gemini' && envKey) {
+          if (shouldReusePersisted(existing, 'full') && existing) {
+            const persisted = formatPersistedMatchPayload(existing);
+            return {
+              content: [
+                {
+                  type: 'text',
+                  text: `Laporan lengkap (konsisten) untuk ${profile.name} (${profile.birthDate}) sudah tersedia di ${persisted.filename} (${persisted.fileUri}).`,
+                },
+              ],
+              structuredContent: {
+                ok: true,
+                saved: true,
+                ...persisted,
+                profile,
+                promptText,
+              },
+            };
+          }
+
           const narrative = await generateViaGemini(profile, {
             apiKey: envKey,
             model: DEFAULT_MODEL,
             tone: args.tone,
           });
           const sanitized = humanizeReportData(narrative);
+          const illustrations = await resolveIllustrationPair(profile, {
+            apiKey: envKey,
+            enableGeminiImages: true,
+          });
           const html = renderReportHtml(profile, sanitized, {
             promptText,
             modeUsed: 'gemini',
+            tier: 'full',
+            illustrations,
           });
           const saved = await writeOutputHtml(makeSafeFilename(profile), html);
+          await savePersistedEntry(OUTPUT_DIR, {
+            name: profile.name,
+            birthDate: profile.birthDate,
+            filename: saved.filename,
+            tier: 'full',
+            modeUsed: 'gemini',
+          });
           return {
             content: [
               {
@@ -548,6 +621,8 @@ export function createDeepPersonaServer(): McpServer {
             ],
             structuredContent: {
               ok: true,
+              reused: false,
+              tier: 'full',
               modeUsed: 'gemini',
               saved: true,
               ...saved,
@@ -557,12 +632,47 @@ export function createDeepPersonaServer(): McpServer {
           };
         }
 
+        if (requestedMode === 'auto' && existing?.tier === 'full') {
+          const persisted = formatPersistedMatchPayload(existing);
+          return {
+            content: [
+              {
+                type: 'text',
+                text: `Laporan lengkap (konsisten) untuk ${profile.name} (${profile.birthDate}) sudah tersimpan di ${persisted.filename} (${persisted.fileUri}).`,
+              },
+            ],
+            structuredContent: {
+              ok: true,
+              saved: true,
+              ...persisted,
+              profile,
+              promptText,
+            },
+          };
+        }
+
+        const persistedStatus = existing
+          ? {
+              exists: true,
+              tier: existing.tier,
+              modeUsed: existing.modeUsed,
+              filename: existing.filename,
+              path: existing.path,
+              fileUri: toFileUri(existing.path),
+            }
+          : { exists: false };
+
+        const persistedNote = existing
+          ? `Catatan persistensi: laporan tier '${existing.tier}' sudah ada di ${existing.filename} (${existing.path}).`
+          : null;
+
         return {
           content: [
             {
               type: 'text',
               text: [
                 `Data terhitung siap untuk penulisan inline Deep Persona (${profile.name}, ${profile.formattedBirthDate}).`,
+                ...(persistedNote ? [persistedNote] : []),
                 `Gunakan fakta terhitung dan prompt di bawah untuk menyusun GeneratedNarrative lengkap (13 bagian + novel pendek, bahasa Indonesia non-formal, tanpa em dash), lalu panggil tool save_persona_report.`,
                 '',
                 promptText,
@@ -573,6 +683,8 @@ export function createDeepPersonaServer(): McpServer {
             ok: true,
             modeUsed: 'inline',
             saved: false,
+            reused: false,
+            persisted: persistedStatus,
             profile,
             promptText,
           },
@@ -591,21 +703,64 @@ export function createDeepPersonaServer(): McpServer {
     {
       title: 'Save Persona Report HTML',
       description:
-        'Render and save a complete standalone Calibri HTML Deep Persona report (sentence case, highlighted key phrases, zero em dashes) into output/ from a structured GeneratedNarrative written by the model.',
+        'Render and save a complete standalone Calibri HTML Deep Persona report (sentence case, highlighted key phrases, zero em dashes, plus Hero and Novel 16:9 illustrations) into output/ from a structured GeneratedNarrative written by the model.',
       inputSchema: z.object({
         name: z.string().min(1).describe('Subject full name.'),
         birthDate: z.string().min(1).describe('Birth date in YYYY-MM-DD format.'),
         narrative: GeneratedNarrativeSchema.describe('Full structured Indonesian narrative matching GeneratedNarrative.'),
+        heroImagePath: z
+          .string()
+          .optional()
+          .describe('Optional local file path to a 16:9 Hero illustration image.'),
+        novelImagePath: z
+          .string()
+          .optional()
+          .describe('Optional local file path to a 16:9 Novel Story illustration image.'),
+        forceOverwrite: z
+          .boolean()
+          .optional()
+          .describe('Set true to overwrite an existing full-tier persisted report.'),
       }),
     },
     async (args) => {
       try {
         const profile = computePersonaProfile(args.name, args.birthDate);
+        const existing = await findPersistedReport(OUTPUT_DIR, profile);
+
+        if (existing?.tier === 'full' && !args.forceOverwrite) {
+          const persisted = formatPersistedMatchPayload(existing);
+          return {
+            content: [
+              {
+                type: 'text',
+                text: `Laporan lengkap sudah tersedia dan dipertahankan (konsisten): ${persisted.filename} (${persisted.path}).`,
+              },
+            ],
+            structuredContent: {
+              ok: true,
+              ...persisted,
+            },
+          };
+        }
+
         const sanitizedNarrative = humanizeReportData(args.narrative);
+        const illustrations = await resolveIllustrationPair(profile, {
+          heroImagePath: args.heroImagePath,
+          novelImagePath: args.novelImagePath,
+        });
         const html = renderReportHtml(profile, sanitizedNarrative, {
-          modeUsed: 'gemini',
+          modeUsed: 'antigravity-inline',
+          tier: 'full',
+          illustrations,
         });
         const saved = await writeOutputHtml(makeSafeFilename(profile), html);
+        await savePersistedEntry(OUTPUT_DIR, {
+          name: profile.name,
+          birthDate: profile.birthDate,
+          filename: saved.filename,
+          tier: 'full',
+          modeUsed: 'antigravity-inline',
+        });
 
         return {
           content: [
@@ -616,6 +771,9 @@ export function createDeepPersonaServer(): McpServer {
           ],
           structuredContent: {
             ok: true,
+            reused: false,
+            tier: 'full',
+            modeUsed: 'antigravity-inline',
             filename: saved.filename,
             path: saved.path,
             fileUri: saved.fileUri,
@@ -712,7 +870,22 @@ export function createDeepPersonaServer(): McpServer {
         customInstructions: args.customPrompt,
       });
 
-      let modeUsed: 'gemini' | 'offline' = 'offline';
+      const existing = await findPersistedReport(OUTPUT_DIR, profile);
+      if (existing?.tier === 'full' || (mode === 'offline' && existing)) {
+        const payload = {
+          ok: true,
+          ...formatPersistedMatchPayload(existing),
+          promptText,
+          profile,
+        };
+        return {
+          content: [{ type: 'text', text: JSON.stringify(payload) }],
+          structuredContent: payload,
+        };
+      }
+
+      let modeUsed: ReportModeUsed = 'offline';
+      let tier: ReportTier = 'offline';
       let narrative: GeneratedNarrative | null = null;
       let warning: string | undefined;
 
@@ -725,6 +898,7 @@ export function createDeepPersonaServer(): McpServer {
             customPrompt: args.customPrompt,
           });
           modeUsed = 'gemini';
+          tier = 'full';
         } catch (error) {
           const errMsg = error instanceof Error ? error.message : 'Gagal memanggil Gemini API.';
           if (mode === 'gemini') {
@@ -732,20 +906,50 @@ export function createDeepPersonaServer(): McpServer {
           }
           warning = `Fallback ke mode offline karena Gemini API gagal: ${errMsg}`;
           modeUsed = 'offline';
+          tier = 'offline';
           narrative = null;
         }
       } else if (mode === 'gemini' && !effectiveKey) {
         return toolError('Gemini API key tidak tersedia di environment maupun input sesi.');
       }
 
+      if (shouldReusePersisted(existing, tier) && existing) {
+        const payload = {
+          ok: true,
+          ...formatPersistedMatchPayload(existing),
+          promptText,
+          profile,
+          ...(warning ? { warning } : {}),
+        };
+        return {
+          content: [{ type: 'text', text: JSON.stringify(payload) }],
+          structuredContent: payload,
+        };
+      }
+
       try {
+        const illustrations = await resolveIllustrationPair(profile, {
+          apiKey: modeUsed === 'gemini' ? effectiveKey : undefined,
+          enableGeminiImages: modeUsed === 'gemini',
+        });
         const html = renderReportHtml(profile, narrative, {
           promptText,
           modeUsed,
+          tier,
+          illustrations,
         });
         const saved = await writeOutputHtml(makeSafeFilename(profile), html);
+        await savePersistedEntry(OUTPUT_DIR, {
+          name: profile.name,
+          birthDate: profile.birthDate,
+          filename: saved.filename,
+          tier,
+          modeUsed,
+        });
         const payload = {
           ok: true,
+          reused: false,
+          tier,
           modeUsed,
           filename: saved.filename,
           path: saved.path,

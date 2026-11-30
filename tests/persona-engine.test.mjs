@@ -1,8 +1,19 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import fs from 'node:fs/promises';
+import os from 'node:os';
+import path from 'node:path';
 
 import { computePersonaProfile } from '../src/lib/persona-engine.ts';
 import { humanizeProse, humanizeReportData } from '../src/lib/humanizer-filter.ts';
+import { resolveIllustrationPair } from '../src/lib/illustrations.ts';
+import {
+  findPersistedReport,
+  normalizePersonaKey,
+  savePersistedEntry,
+  shouldReusePersisted,
+} from '../src/lib/persistence.ts';
+import { buildOfflineNarrative, renderReportHtml } from '../src/lib/report-html.ts';
 
 test('Solahudin (1987-11-20) matches Solahudin.html math at 2026-11-29', () => {
   const refDate = new Date('2026-11-29');
@@ -166,4 +177,102 @@ test('humanizeReportData sanitizes nested objects and arrays without mutating in
   assert.equal(sanitized.bullets[1], 'Fase sekarang harus fokus');
   assert.equal(sanitized.meta.range, '35-43');
   assert.equal(sanitized.meta.count, 3);
+});
+
+test('normalizePersonaKey normalizes whitespace and casing deterministically', () => {
+  assert.equal(
+    normalizePersonaKey('  Solahudin  ', ' 1987-11-20 '),
+    'solahudin|1987-11-20',
+  );
+  assert.equal(
+    normalizePersonaKey('Nadia   Kusuma  Putri', '1993-04-14'),
+    'nadia kusuma putri|1993-04-14',
+  );
+});
+
+test('findPersistedReport detects Solahudin.html as full and preserves repeat persistence rules', async () => {
+  const tempOutput = await fs.mkdtemp(path.join(os.tmpdir(), 'dp-persist-test-'));
+  try {
+    const solahudinProfile = computePersonaProfile('Solahudin', '1987-11-20');
+    const missing = await findPersistedReport(tempOutput, solahudinProfile);
+    assert.equal(missing, null);
+
+    // Legacy Solahudin.html without index or meta should be detected as full
+    const legacyContent = '<!DOCTYPE html><html><head><title>Solahudin</title></head><body>Legacy full</body></html>';
+    await fs.writeFile(path.join(tempOutput, 'Solahudin.html'), legacyContent, 'utf8');
+
+    // Corrupt index file should not crash lookup
+    await fs.writeFile(path.join(tempOutput, '.persona-index.json'), '{not-valid-json', 'utf8');
+
+    const detected = await findPersistedReport(tempOutput, solahudinProfile);
+    assert.ok(detected);
+    assert.equal(detected.filename, 'Solahudin.html');
+    assert.equal(detected.tier, 'full');
+    assert.equal(shouldReusePersisted(detected, 'offline'), true);
+    assert.equal(shouldReusePersisted(detected, 'full'), true);
+
+    // Offline persisted entry can reuse offline and upgrade to full
+    const nadia = computePersonaProfile('Nadia Kusuma', '1993-04-14');
+    await fs.writeFile(path.join(tempOutput, 'Nadia-Kusuma-1993-04-14.html'), '<html>offline</html>', 'utf8');
+    await savePersistedEntry(tempOutput, {
+      name: nadia.name,
+      birthDate: nadia.birthDate,
+      filename: 'Nadia-Kusuma-1993-04-14.html',
+      tier: 'offline',
+      modeUsed: 'offline',
+    });
+
+    const nadiaMatch = await findPersistedReport(tempOutput, nadia);
+    assert.ok(nadiaMatch);
+    assert.equal(nadiaMatch.tier, 'offline');
+    assert.equal(shouldReusePersisted(nadiaMatch, 'offline'), true);
+    assert.equal(shouldReusePersisted(nadiaMatch, 'full'), false);
+  } finally {
+    await fs.rm(tempOutput, { recursive: true, force: true });
+  }
+});
+
+test('renderReportHtml and illustrations differentiate two distinct subjects cleanly', async () => {
+  const refDate = new Date('2026-11-29');
+  const p1 = computePersonaProfile('Siti Rahmawati', '1995-03-08', refDate);
+  const p2 = computePersonaProfile('Nadia Kusuma', '1993-04-14', refDate);
+
+  const n1 = buildOfflineNarrative(p1);
+  const n2 = buildOfflineNarrative(p2);
+
+  assert.notEqual(n1.headline, n2.headline);
+  assert.notEqual(n1.novelStory.title, n2.novelStory.title);
+
+  const ill1 = await resolveIllustrationPair(p1);
+  const ill2 = await resolveIllustrationPair(p2);
+
+  assert.ok(ill1.heroDataUri.startsWith('data:image/svg+xml;base64,'));
+  assert.ok(ill1.novelDataUri.startsWith('data:image/svg+xml;base64,'));
+  assert.notEqual(ill1.heroDataUri, ill2.heroDataUri);
+  assert.notEqual(ill1.novelDataUri, ill2.novelDataUri);
+
+  const html1 = renderReportHtml(p1, n1, {
+    modeUsed: 'offline',
+    tier: 'offline',
+    illustrations: ill1,
+  });
+  const html2 = renderReportHtml(p2, n2, {
+    modeUsed: 'offline',
+    tier: 'offline',
+    illustrations: ill2,
+  });
+
+  for (const [html, ill] of [
+    [html1, ill1],
+    [html2, ill2],
+  ]) {
+    const imgWrapMatches = html.match(/<div class="img-wrap">\s*<img\b/g) ?? [];
+    assert.equal(imgWrapMatches.length, 2, 'Report HTML must render Hero and Novel <div class="img-wrap"><img elements');
+    assert.ok(html.includes(ill.heroDataUri));
+    assert.ok(html.includes(ill.novelDataUri));
+    assert.equal(html.includes('prompt-studio-box'), false, 'Report HTML must not include .prompt-studio-box');
+    assert.equal(html.includes('\u2014'), false, 'Report HTML must contain zero em dashes');
+    assert.ok(html.includes('name="deep-persona-key"'));
+    assert.ok(html.includes('name="deep-persona-tier"'));
+  }
 });

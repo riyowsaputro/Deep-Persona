@@ -29,6 +29,7 @@ interface GenerateResult {
   fileUri?: string;
   promptText?: string;
   profile?: PersonaProfile;
+  reused?: boolean;
   warning?: string;
   error?: string;
 }
@@ -38,6 +39,7 @@ interface OpenToolStructuredContent {
   promptText?: string | null;
   modeUsed?: 'gemini' | 'offline' | 'inline';
   saved?: boolean;
+  reused?: boolean;
   filename?: string;
   fileUri?: string;
   warning?: string;
@@ -158,6 +160,11 @@ function renderRows(): void {
     rowEl.className = 'subject-row';
     rowEl.dataset.rowId = String(row.id);
 
+    const rowBadge = document.createElement('span');
+    rowBadge.className = 'row-index-badge';
+    rowBadge.setAttribute('aria-hidden', 'true');
+    rowBadge.textContent = String(index + 1).padStart(2, '0');
+
     const nameField = document.createElement('div');
     nameField.className = 'field';
     const nameId = `row-name-${row.id}`;
@@ -209,7 +216,7 @@ function renderRows(): void {
     });
 
     actions.append(btnRemove);
-    rowEl.append(nameField, dateField, actions);
+    rowEl.append(rowBadge, nameField, dateField, actions);
     subjectRowsContainer.appendChild(rowEl);
   });
 }
@@ -350,6 +357,7 @@ function appendOutputSuccessItem(
   filename: string,
   fileUri: string | undefined,
   detailText: string,
+  reused = false,
 ): void {
   runResults.hidden = false;
   const li = document.createElement('li');
@@ -358,15 +366,26 @@ function appendOutputSuccessItem(
   const meta = document.createElement('div');
   meta.className = 'result-meta';
 
+  const titleRow = document.createElement('div');
+  titleRow.className = 'result-title-row';
+
   const strong = document.createElement('span');
   strong.className = 'result-name';
   strong.textContent = filename;
+  titleRow.appendChild(strong);
+
+  if (reused) {
+    const reusedBadge = document.createElement('span');
+    reusedBadge.className = 'reused-badge';
+    reusedBadge.textContent = 'Tersimpan (konsisten)';
+    titleRow.appendChild(reusedBadge);
+  }
 
   const detail = document.createElement('span');
   detail.className = 'result-detail';
   detail.textContent = detailText;
 
-  meta.append(strong, detail);
+  meta.append(titleRow, detail);
   li.appendChild(meta);
 
   if (fileUri) {
@@ -600,7 +619,7 @@ async function runGeneration(): Promise<void> {
         const detailText = data.warning
           ? `Mode ${data.modeUsed ?? 'offline'} (${data.warning})`
           : `Tersimpan di output/${data.filename}`;
-        appendOutputSuccessItem(data.filename, data.fileUri, detailText);
+        appendOutputSuccessItem(data.filename, data.fileUri, detailText, data.reused === true);
       } catch (rowErr) {
         errCount++;
         const msg = rowErr instanceof Error ? rowErr.message : 'Error tidak diketahui.';
@@ -842,6 +861,7 @@ app.ontoolresult = (result) => {
       sc.warning
         ? `Mode ${sc.modeUsed ?? 'offline'} (${sc.warning})`
         : `Tersimpan di output/${sc.filename}`,
+      sc.reused === true,
     );
     setStateBox(
       runStatus,

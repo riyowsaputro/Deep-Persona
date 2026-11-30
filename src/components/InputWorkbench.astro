@@ -34,7 +34,7 @@
       >
         Unduh Template .xlsx
       </a>
-      <button type="button" id="btn-import-excel" class="btn btn-sm">
+      <button type="button" id="btn-import-excel" class="btn btn-outline btn-sm">
         Impor .xlsx
       </button>
       <input
@@ -95,7 +95,10 @@
     <div class="preview-toolbar">
       <div class="preview-file-meta">
         <span class="preview-file-caption">File tersimpan</span>
-        <span id="preview-active-file" class="preview-filename">-</span>
+        <div class="preview-file-row">
+          <span id="preview-active-file" class="preview-filename">-</span>
+          <span id="preview-reused-badge" class="reused-badge" hidden>Tersimpan (konsisten)</span>
+        </div>
       </div>
 
       <div id="result-actions" class="btn-row">
@@ -150,6 +153,7 @@
     filename: string;
     previewUrl: string;
     downloadUrl: string;
+    reused?: boolean;
     warning?: string;
     metrics: {
       lifePath: string;
@@ -177,6 +181,7 @@
 
     const previewPanel = document.getElementById('preview-panel');
     const previewActiveFile = document.getElementById('preview-active-file');
+    const previewReusedBadge = document.getElementById('preview-reused-badge');
     const btnOpenTab = document.getElementById('btn-open-tab') as HTMLAnchorElement | null;
     const btnPrintReport = document.getElementById('btn-print-report') as HTMLButtonElement | null;
     const btnDownloadHtml = document.getElementById('btn-download-html') as HTMLAnchorElement | null;
@@ -198,6 +203,7 @@
       !resultSubjects ||
       !previewPanel ||
       !previewActiveFile ||
+      !previewReusedBadge ||
       !btnOpenTab ||
       !btnPrintReport ||
       !btnDownloadHtml ||
@@ -267,6 +273,7 @@
       selectedResultId = target.id;
       previewPanel.hidden = false;
       previewActiveFile.textContent = `output/${target.filename}`;
+      previewReusedBadge.hidden = target.reused !== true;
       btnOpenTab.href = target.previewUrl;
       btnDownloadHtml.href = target.downloadUrl;
       btnDownloadHtml.setAttribute('download', target.filename);
@@ -328,11 +335,22 @@
 
       mainInfo.append(title, fileInfo);
 
+      const tags = document.createElement('span');
+      tags.className = 'result-subject-tags';
+
+      if (item.reused === true) {
+        const reusedBadge = document.createElement('span');
+        reusedBadge.className = 'reused-badge';
+        reusedBadge.textContent = 'Tersimpan (konsisten)';
+        tags.appendChild(reusedBadge);
+      }
+
       const tag = document.createElement('span');
       tag.className = 'result-state-tag';
       tag.textContent = item.id === selectedResultId ? 'Ditampilkan' : 'Lihat Pratinjau';
+      tags.appendChild(tag);
 
-      btn.append(mainInfo, tag);
+      btn.append(mainInfo, tags);
       btn.addEventListener('click', () => selectPreview(item.id));
       li.appendChild(btn);
 
@@ -377,6 +395,11 @@
       rows.forEach((row, index) => {
         const wrapper = document.createElement('div');
         wrapper.className = 'manual-row';
+
+        const rowBadge = document.createElement('span');
+        rowBadge.className = 'row-index-badge';
+        rowBadge.setAttribute('aria-hidden', 'true');
+        rowBadge.textContent = String(index + 1).padStart(2, '0');
 
         const nameField = document.createElement('div');
         nameField.className = 'field';
@@ -443,7 +466,7 @@
           renderRows();
         });
 
-        wrapper.append(nameField, dateField, removeBtn);
+        wrapper.append(rowBadge, nameField, dateField, removeBtn);
         rowsContainer.appendChild(wrapper);
       });
     }
@@ -704,6 +727,7 @@
             filename: String(data.filename || ''),
             previewUrl: String(data.previewUrl || ''),
             downloadUrl: String(data.downloadUrl || ''),
+            reused: data.reused === true,
             warning: typeof data.warning === 'string' ? data.warning : undefined,
             metrics: formatMetrics(data.profile),
           };

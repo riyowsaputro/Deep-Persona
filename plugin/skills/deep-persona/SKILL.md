@@ -26,8 +26,9 @@ Choose the right MCP tool based on what the user asked:
   - Under the hood, when running inline in chat (`caps.message`), the UI computes facts via `app_compute_persona` and sends the hidden prompt + facts via `app.sendMessage(...)` for Antigravity to write the full narrative and call `save_persona_report`. Outside chat (`aux_pane` or `global` sidebar), it automatically runs `app_generate_persona` (`mode: 'auto'`).
 - **Direct inline analysis for a named subject**:
   Call `generate_persona_inline` with `{ name, birthDate, tone?, mode? }` (where `birthDate` is `YYYY-MM-DD`).
-  - If `mode` is omitted or `'inline'`, it computes the full `PersonaProfile` and hidden prompt ready for you to author the narrative and call `save_persona_report`.
-  - If `mode` is `'offline'` or `'gemini'`, it generates and saves the HTML directly into `output/`.
+  - Checks `output/` persistence first: if a `'full'` report already exists for `(name, birthDate)` (and `mode` is not forcing regeneration), or an `'offline'` report exists when `mode === 'offline'`, it returns the persisted match metadata (`reused: true`, `filename`, `path`, `fileUri`, `tier`, `modeUsed`).
+  - If `mode` is omitted or `'inline'` and no `'full'` report is reused, it computes the full `PersonaProfile` and hidden prompt ready for you to author the narrative and call `save_persona_report`.
+  - If `mode` is `'offline'` or `'gemini'` and no matching report is reused, it generates and saves the HTML directly into `output/` with bespoke 16:9 illustrations (`reused: false`).
 
 ## 2. Handling Inline Generation Messages (`app.sendMessage`)
 
@@ -64,9 +65,16 @@ Follow this exact workflow:
    - `pullquote`: one memorable reminder directed straight at the subject.
    - `novelStory`: `{ title, subtitle, sceneCaption, blocks }` with 8-12 `{ kind: 'narration' | 'dialogue' | 'highlight', text }` blocks telling a fun-theme novel-style short story based on the explanation above.
 
-4. **Save the report with `save_persona_report`.**
-   Call `save_persona_report({ name, birthDate, narrative })` for each subject in the request.
-   The tool runs the humanizer filter, embeds the pre-computed profile, SVG Five Elements chart, SVG Pinnacle timeline, and dark Novel Story band into a standalone export-ready Calibri HTML file inside `output/`, and returns `{ ok, filename, path, fileUri }`.
+4. **Optional bespoke illustrations via `image-generator` subagent (16:9).**
+   Before calling `save_persona_report` for a new or upgraded report (unless a `'full'` report already exists in `output/` and `forceOverwrite` is not requested), you may invoke the `image-generator` subagent to create two local 16:9 image files (for example in your scratch directory):
+   - `heroImagePath`: 16:9 editorial visual metaphor reflecting the subject's Day Master element, Chinese zodiac animal, and Western zodiac atmosphere.
+   - `novelImagePath`: 16:9 storybook illustration matching `novelStory.title` and `novelStory.sceneCaption`.
+   If `image-generator` is unavailable or `heroImagePath` / `novelImagePath` are omitted, `save_persona_report` automatically generates and embeds bespoke 16:9 SVG illustrations tailored to the subject's profile and novel theme.
 
-5. **Reply concisely.**
-   Share clickable `file://` links to the saved HTML report(s) and a short takeaway of the core insight so the user can open the standalone editorial blueprint right away.
+5. **Save the report with `save_persona_report` (with persistence check).**
+   Call `save_persona_report({ name, birthDate, narrative, heroImagePath?, novelImagePath?, forceOverwrite? })` for each subject in the request.
+   - **Persistence & consistency (`reused: true`)**: If `output/` already contains a `'full'` tier report for `(name, birthDate)` (for example `Solahudin.html` or an indexed `<Slug>-<YYYY-MM-DD>.html`) and `forceOverwrite` is not `true`, `save_persona_report` preserves the existing HTML file byte-for-byte without overwriting and returns `{ ok: true, reused: true, filename, path, fileUri, tier, modeUsed }`.
+   - **New or upgraded report (`reused: false`)**: Otherwise it runs the humanizer filter, embeds the pre-computed profile, Hero & Novel 16:9 illustrations, SVG Five Elements chart, SVG Pinnacle timeline, and dark Novel Story band into a standalone export-ready Calibri HTML file inside `output/`, records `tier: 'full'` and `modeUsed: 'antigravity-inline'` in `output/.persona-index.json`, and returns `{ ok: true, reused: false, filename, path, fileUri, tier: 'full', modeUsed: 'antigravity-inline' }`.
+
+6. **Reply concisely.**
+   Share clickable `file://` links to the saved HTML report(s), note when an existing report was reused (`Tersimpan (konsisten)` / `reused: true`), and highlight a short takeaway of the core insight so the user can open the standalone editorial blueprint right away.

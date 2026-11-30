@@ -3,6 +3,15 @@ import fs from 'node:fs/promises';
 import path from 'node:path';
 import { GoogleGenAI } from '@google/genai';
 import { computePersonaProfile, type PersonaProfile } from '../../lib/persona-engine.ts';
+import { resolveIllustrationPair } from '../../lib/illustrations.ts';
+import {
+  findPersistedReport,
+  makeSafeFilename,
+  savePersistedEntry,
+  shouldReusePersisted,
+  type ReportModeUsed,
+  type ReportTier,
+} from '../../lib/persistence.ts';
 import {
   buildGeminiRequestSpec,
   buildImprovedPrompt,
@@ -13,17 +22,6 @@ import { renderReportHtml } from '../../lib/report-html.ts';
 export const prerender = false;
 
 const DEFAULT_MODEL = 'gemini-4-hydrogen';
-
-function makeSafeFilename(profile: PersonaProfile): string {
-  const baseSlug = profile.name
-    .normalize('NFKD')
-    .replace(/[\u0300-\u036f]/g, '')
-    .replace(/[^a-zA-Z0-9]+/g, '-')
-    .replace(/^-+|-+$/g, '')
-    .slice(0, 60) || 'persona';
-
-  return `${baseSlug}-${profile.birthDate}.html`;
-}
 
 function extractInteractionText(interaction: unknown): string {
   if (!interaction || typeof interaction !== 'object') return '';
@@ -123,10 +121,38 @@ export const POST: APIRoute = async ({ request }) => {
     customInstructions: customPrompt,
   });
 
+  const outputDir = path.resolve(process.cwd(), 'output');
+  const existing = await findPersistedReport(outputDir, profile);
+
+  if (existing?.tier === 'full' || (mode === 'offline' && existing)) {
+    const encoded = encodeURIComponent(existing.filename);
+    return new Response(
+      JSON.stringify({
+        ok: true,
+        reused: true,
+        modeUsed: existing.modeUsed,
+        tier: existing.tier,
+        filename: existing.filename,
+        previewUrl: `/api/outputs/${encoded}`,
+        downloadUrl: `/api/outputs/${encoded}?download=1`,
+        promptText,
+        profile,
+      }),
+      {
+        status: 200,
+        headers: {
+          'Content-Type': 'application/json; charset=utf-8',
+          'Cache-Control': 'no-store',
+        },
+      },
+    );
+  }
+
   const envKey = (process.env.GEMINI_API_KEY ?? '').trim();
   const effectiveKey = envKey || userApiKey;
 
-  let modeUsed: 'gemini' | 'offline' = 'offline';
+  let modeUsed: ReportModeUsed = 'offline';
+  let tier: ReportTier = 'offline';
   let narrative: GeneratedNarrative | null = null;
   let warning: string | undefined;
 
@@ -152,6 +178,7 @@ export const POST: APIRoute = async ({ request }) => {
 
       narrative = parseNarrativeJson(rawText);
       modeUsed = 'gemini';
+      tier = 'full';
     } catch (error) {
       const errMsg =
         error instanceof Error ? error.message : 'Gagal memanggil Gemini API.';
@@ -169,18 +196,50 @@ export const POST: APIRoute = async ({ request }) => {
       }
       warning = `Fallback ke mode offline karena Gemini API gagal: ${errMsg}`;
       modeUsed = 'offline';
+      tier = 'offline';
       narrative = null;
     }
   }
 
+  if (shouldReusePersisted(existing, tier) && existing) {
+    const encoded = encodeURIComponent(existing.filename);
+    return new Response(
+      JSON.stringify({
+        ok: true,
+        reused: true,
+        modeUsed: existing.modeUsed,
+        tier: existing.tier,
+        filename: existing.filename,
+        previewUrl: `/api/outputs/${encoded}`,
+        downloadUrl: `/api/outputs/${encoded}?download=1`,
+        promptText,
+        profile,
+        ...(warning ? { warning } : {}),
+      }),
+      {
+        status: 200,
+        headers: {
+          'Content-Type': 'application/json; charset=utf-8',
+          'Cache-Control': 'no-store',
+        },
+      },
+    );
+  }
+
   try {
+    const illustrations = await resolveIllustrationPair(profile, {
+      apiKey: modeUsed === 'gemini' ? effectiveKey : undefined,
+      enableGeminiImages: modeUsed === 'gemini',
+    });
+
     const html = renderReportHtml(profile, narrative, {
       promptText,
       modeUsed,
+      tier,
+      illustrations,
     });
 
     const safeFilename = makeSafeFilename(profile);
-    const outputDir = path.resolve(process.cwd(), 'output');
     await fs.mkdir(outputDir, { recursive: true });
     const targetPath = path.resolve(outputDir, safeFilename);
 
@@ -189,12 +248,21 @@ export const POST: APIRoute = async ({ request }) => {
     }
 
     await fs.writeFile(targetPath, html, 'utf8');
+    await savePersistedEntry(outputDir, {
+      name: profile.name,
+      birthDate: profile.birthDate,
+      filename: safeFilename,
+      tier,
+      modeUsed,
+    });
 
     const encoded = encodeURIComponent(safeFilename);
     return new Response(
       JSON.stringify({
         ok: true,
+        reused: false,
         modeUsed,
+        tier,
         filename: safeFilename,
         previewUrl: `/api/outputs/${encoded}`,
         downloadUrl: `/api/outputs/${encoded}?download=1`,
